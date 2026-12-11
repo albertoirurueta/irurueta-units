@@ -111,6 +111,45 @@ public class Energy extends Measurement<EnergyUnit> {
     }
 
     /**
+     * Adds provided energy value and unit and updates current energy instance.
+     *
+     * @param value energy value to be added.
+     * @param unit  unit of energy value.
+     */
+    public void add(final double value, final EnergyUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided energy value and unit and updates current energy instance.
+     *
+     * @param value energy value to be added.
+     * @param unit  unit of energy value.
+     */
+    public void add(final Number value, final EnergyUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided energy and updates current energy.
+     *
+     * @param energy energy to be added.
+     */
+    public void add(final Energy energy) {
+        add(this, energy, this);
+    }
+
+    /**
+     * Adds provided energy and stores the result into provided energy.
+     *
+     * @param s      energy to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Energy s, final Energy result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two energy instances.
      *
      * @param arg1 1st argument.
@@ -171,45 +210,6 @@ public class Energy extends Measurement<EnergyUnit> {
     }
 
     /**
-     * Adds provided energy value and unit and updates current energy instance.
-     *
-     * @param value energy value to be added.
-     * @param unit  unit of energy value.
-     */
-    public void add(final double value, final EnergyUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided energy value and unit and updates current energy instance.
-     *
-     * @param value energy value to be added.
-     * @param unit  unit of energy value.
-     */
-    public void add(final Number value, final EnergyUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided energy and updates current energy.
-     *
-     * @param energy energy to be added.
-     */
-    public void add(final Energy energy) {
-        add(this, energy, this);
-    }
-
-    /**
-     * Adds provided energy and stores the result into provided energy.
-     *
-     * @param s      energy to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Energy s, final Energy result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two energy values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,45 @@ public class Energy extends Measurement<EnergyUnit> {
      */
     public static void subtract(final Energy arg1, final Energy arg2, final Energy result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided energy value and unit and updates current energy instance.
+     *
+     * @param value energy value to be subtracted.
+     * @param unit  unit of energy value.
+     */
+    public void subtract(final double value, final EnergyUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided energy value and unit and updates current energy instance.
+     *
+     * @param value energy value to be subtracted.
+     * @param unit  unit of energy value.
+     */
+    public void subtract(final Number value, final EnergyUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided energy and updates current energy.
+     *
+     * @param energy energy to be subtracted.
+     */
+    public void subtract(final Energy energy) {
+        subtract(this, energy, this);
+    }
+
+    /**
+     * Subtracts provided energy and stores the result into provided energy.
+     *
+     * @param s      energy to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Energy s, final Energy result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -315,44 +354,5 @@ public class Energy extends Measurement<EnergyUnit> {
      */
     public Energy subtractAndReturnNew(final Energy s, final EnergyUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided energy value and unit and updates current energy instance.
-     *
-     * @param value energy value to be subtracted.
-     * @param unit  unit of energy value.
-     */
-    public void subtract(final double value, final EnergyUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided energy value and unit and updates current energy instance.
-     *
-     * @param value energy value to be subtracted.
-     * @param unit  unit of energy value.
-     */
-    public void subtract(final Number value, final EnergyUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided energy and updates current energy.
-     *
-     * @param energy energy to be subtracted.
-     */
-    public void subtract(final Energy energy) {
-        subtract(this, energy, this);
-    }
-
-    /**
-     * Subtracts provided energy and stores the result into provided energy.
-     *
-     * @param s      energy to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Energy s, final Energy result) {
-        subtract(this, s, result);
     }
 }

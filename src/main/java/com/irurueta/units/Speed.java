@@ -111,6 +111,45 @@ public class Speed extends Measurement<SpeedUnit> {
     }
 
     /**
+     * Adds provided speed value and unit and updates current speed instance.
+     *
+     * @param value speed value to be added.
+     * @param unit  unit of speed value.
+     */
+    public void add(final double value, final SpeedUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided speed value and unit and updates current speed instance.
+     *
+     * @param value speed value to be added.
+     * @param unit  unit of speed value.
+     */
+    public void add(final Number value, final SpeedUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided speed and updates current speed.
+     *
+     * @param speed speed to be added.
+     */
+    public void add(final Speed speed) {
+        add(this, speed, this);
+    }
+
+    /**
+     * Adds provided speed and stores the result into provided speed.
+     *
+     * @param s      speed to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Speed s, final Speed result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two speed instances.
      *
      * @param arg1 1st argument.
@@ -171,45 +210,6 @@ public class Speed extends Measurement<SpeedUnit> {
     }
 
     /**
-     * Adds provided speed value and unit and updates current speed instance.
-     *
-     * @param value speed value to be added.
-     * @param unit  unit of speed value.
-     */
-    public void add(final double value, final SpeedUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided speed value and unit and updates current speed instance.
-     *
-     * @param value speed value to be added.
-     * @param unit  unit of speed value.
-     */
-    public void add(final Number value, final SpeedUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided speed and updates current speed.
-     *
-     * @param speed speed to be added.
-     */
-    public void add(final Speed speed) {
-        add(this, speed, this);
-    }
-
-    /**
-     * Adds provided speed and stores the result into provided speed.
-     *
-     * @param s      speed to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Speed s, final Speed result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two speed values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,45 @@ public class Speed extends Measurement<SpeedUnit> {
      */
     public static void subtract(final Speed arg1, final Speed arg2, final Speed result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided speed value and unit and updates current speed instance.
+     *
+     * @param value speed value to be subtracted.
+     * @param unit  unit of speed value.
+     */
+    public void subtract(final double value, final SpeedUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided speed value and unit and updates current speed instance.
+     *
+     * @param value speed value to be subtracted.
+     * @param unit  unit of speed value.
+     */
+    public void subtract(final Number value, final SpeedUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided speed and updates current speed.
+     *
+     * @param speed speed to be subtracted.
+     */
+    public void subtract(final Speed speed) {
+        subtract(this, speed, this);
+    }
+
+    /**
+     * Subtracts provided speed and stores the result into provided speed.
+     *
+     * @param s      speed to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Speed s, final Speed result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -315,44 +354,5 @@ public class Speed extends Measurement<SpeedUnit> {
      */
     public Speed subtractAndReturnNew(final Speed s, final SpeedUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided speed value and unit and updates current speed instance.
-     *
-     * @param value speed value to be subtracted.
-     * @param unit  unit of speed value.
-     */
-    public void subtract(final double value, final SpeedUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided speed value and unit and updates current speed instance.
-     *
-     * @param value speed value to be subtracted.
-     * @param unit  unit of speed value.
-     */
-    public void subtract(final Number value, final SpeedUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided speed and updates current speed.
-     *
-     * @param speed speed to be subtracted.
-     */
-    public void subtract(final Speed speed) {
-        subtract(this, speed, this);
-    }
-
-    /**
-     * Subtracts provided speed and stores the result into provided speed.
-     *
-     * @param s      speed to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Speed s, final Speed result) {
-        subtract(this, s, result);
     }
 }

@@ -65,7 +65,7 @@ public final class UnitLocale {
      * @return unis system.
      */
     public static UnitSystem getFrom(final Locale locale) {
-        final String countryCode = locale.getCountry();
+        final var countryCode = locale.getCountry();
         if (USA.equals(countryCode)) {
             //USA
             return UnitSystem.IMPERIAL;

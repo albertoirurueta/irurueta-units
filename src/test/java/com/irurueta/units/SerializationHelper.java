@@ -1,3 +1,18 @@
+/*
+ * Copyright (C) 2026 Alberto Irurueta Carro (alberto@irurueta.com)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.irurueta.units;
 
 import java.io.ByteArrayInputStream;
@@ -7,8 +22,25 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
-public class SerializationHelper {
+/**
+ * Test helper to serialize and deserialize objects.
+ */
+public final class SerializationHelper {
 
+    /**
+     * Constructor to prevent instantiation.
+     */
+    private SerializationHelper() {
+    }
+
+    /**
+     * Serializes an object into an array of bytes.
+     *
+     * @param object object to be serialized.
+     * @param <T>    type of the object.
+     * @return serialized bytes.
+     * @throws IOException if serialization fails.
+     */
     public static <T extends Serializable> byte[] serialize(final T object) throws IOException {
         try (final var byteArrayOutputStream = new ByteArrayOutputStream()) {
             try (final var objectOutputStream = new ObjectOutputStream(byteArrayOutputStream)) {
@@ -21,6 +53,15 @@ public class SerializationHelper {
         }
     }
 
+    /**
+     * Deserializes an object from an array of bytes.
+     *
+     * @param bytes serialized bytes.
+     * @param <T>   type of the object.
+     * @return deserialized object.
+     * @throws IOException            if deserialization fails.
+     * @throws ClassNotFoundException if the class of the serialized object cannot be found.
+     */
     public static <T extends Serializable> T deserialize(final byte[] bytes)
             throws IOException, ClassNotFoundException {
         try (final var byteArrayInputStream = new ByteArrayInputStream(bytes)) {

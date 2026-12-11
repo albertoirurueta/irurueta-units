@@ -112,6 +112,45 @@ public class Volume extends Measurement<VolumeUnit> {
     }
 
     /**
+     * Adds provided volume value and unit and updates current volume instance.
+     *
+     * @param value volume value to be added.
+     * @param unit  unit of volume value.
+     */
+    public void add(final double value, final VolumeUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided volume value and unit and updates current volume instance.
+     *
+     * @param value volume value to be added.
+     * @param unit  unit of volume value.
+     */
+    public void add(final Number value, final VolumeUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided volume and updates current volume.
+     *
+     * @param volume volume to be added.
+     */
+    public void add(final Volume volume) {
+        add(this, volume, this);
+    }
+
+    /**
+     * Adds provided volume and stores the result into provided volume.
+     *
+     * @param v      volume to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Volume v, final Volume result) {
+        add(this, v, result);
+    }
+
+    /**
      * Adds two volumes.
      *
      * @param arg1 1st argument.
@@ -175,45 +214,6 @@ public class Volume extends Measurement<VolumeUnit> {
     }
 
     /**
-     * Adds provided volume value and unit and updates current volume instance.
-     *
-     * @param value volume value to be added.
-     * @param unit  unit of volume value.
-     */
-    public void add(final double value, final VolumeUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided volume value and unit and updates current volume instance.
-     *
-     * @param value volume value to be added.
-     * @param unit  unit of volume value.
-     */
-    public void add(final Number value, final VolumeUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided volume and updates current volume.
-     *
-     * @param volume volume to be added.
-     */
-    public void add(final Volume volume) {
-        add(this, volume, this);
-    }
-
-    /**
-     * Adds provided volume and stores the result into provided volume.
-     *
-     * @param v      volume to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Volume v, final Volume result) {
-        add(this, v, result);
-    }
-
-    /**
      * Subtracts two volume values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -258,6 +258,48 @@ public class Volume extends Measurement<VolumeUnit> {
      */
     public static void subtract(final Volume arg1, final Volume arg2, final Volume result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided volume value and unit and updates current volume
+     * instance.
+     *
+     * @param value volume value to be subtracted.
+     * @param unit  unit of volume value.
+     */
+    public void subtract(final double value, final VolumeUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided volume value and unit and updates current volume
+     * instance.
+     *
+     * @param value volume value to be subtracted.
+     * @param unit  unit of volume value.
+     */
+    public void subtract(final Number value, final VolumeUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided volume and updates current volume.
+     *
+     * @param volume volume to be subtracted.
+     */
+    public void subtract(final Volume volume) {
+        subtract(this, volume, this);
+    }
+
+    /**
+     * Subtracts provided volume and stores the result into provided
+     * volume.
+     *
+     * @param v      volume to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Volume v, final Volume result) {
+        subtract(this, v, result);
     }
 
     /**
@@ -317,47 +359,5 @@ public class Volume extends Measurement<VolumeUnit> {
      */
     public Volume subtractAndReturnNew(final Volume v, final VolumeUnit unit) {
         return subtractAndReturnNew(this, v, unit);
-    }
-
-    /**
-     * Subtracts provided volume value and unit and updates current volume
-     * instance.
-     *
-     * @param value volume value to be subtracted.
-     * @param unit  unit of volume value.
-     */
-    public void subtract(final double value, final VolumeUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided volume value and unit and updates current volume
-     * instance.
-     *
-     * @param value volume value to be subtracted.
-     * @param unit  unit of volume value.
-     */
-    public void subtract(final Number value, final VolumeUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided volume and updates current volume.
-     *
-     * @param volume volume to be subtracted.
-     */
-    public void subtract(final Volume volume) {
-        subtract(this, volume, this);
-    }
-
-    /**
-     * Subtracts provided volume and stores the result into provided
-     * volume.
-     *
-     * @param v      volume to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Volume v, final Volume result) {
-        subtract(this, v, result);
     }
 }

@@ -52,19 +52,6 @@ public final class AccelerationConverter {
     }
 
     /**
-     * Converts an acceleration instance to requested output unit.
-     *
-     * @param input      input acceleration to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted acceleration.
-     */
-    public static Acceleration convertAndReturnNew(final Acceleration input, final AccelerationUnit outputUnit) {
-        final var result = new Acceleration();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updated an acceleration to requested output unit.
      *
      * @param acceleration input acceleration to be converted and updated
@@ -125,6 +112,19 @@ public final class AccelerationConverter {
             case G -> metersPerSquaredSecondToGravity(metersPerSquaredSecond);
             default -> metersPerSquaredSecond;
         };
+    }
+
+    /**
+     * Converts an acceleration instance to requested output unit.
+     *
+     * @param input      input acceleration to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted acceleration.
+     */
+    public static Acceleration convertAndReturnNew(final Acceleration input, final AccelerationUnit outputUnit) {
+        final var result = new Acceleration();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

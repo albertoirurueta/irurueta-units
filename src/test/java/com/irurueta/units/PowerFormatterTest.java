@@ -41,6 +41,41 @@ class PowerFormatterTest {
     private static final double VALUE = 5.5;
 
     /**
+     * Arbitrary value to be formatted.
+     */
+    private static final double SAMPLE_VALUE = 0.5;
+
+    /**
+     * Watts formatted as kilowatts.
+     */
+    private static final double WATTS_AS_KILOWATTS = 5500.0;
+
+    /**
+     * Watts formatted as megawatts.
+     */
+    private static final double WATTS_AS_MEGAWATTS = 5.5e6;
+
+    /**
+     * Watts formatted as gigawatts.
+     */
+    private static final double WATTS_AS_GIGAWATTS = 5.5e9;
+
+    /**
+     * Gigawatts formatted as megawatts.
+     */
+    private static final double GIGAWATTS_AS_MEGAWATTS = 5.5e-3;
+
+    /**
+     * Watts formatted as thousands of gigawatts.
+     */
+    private static final double WATTS_AS_THOUSANDS_OF_GIGAWATTS = 5.5e12;
+
+    /**
+     * Value with decimals to be formatted and parsed.
+     */
+    private static final double DECIMAL_VALUE = 5.5;
+
+    /**
      * Checks default constructor.
      */
     @Test
@@ -103,7 +138,7 @@ class PowerFormatterTest {
         assertNotSame(formatter1, formatter2);
         assertEquals(formatter1, formatter2);
 
-        assertNotNull(formatter1.format(0.5, PowerUnit.WATT, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(SAMPLE_VALUE, PowerUnit.WATT, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (PowerFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);
@@ -158,15 +193,15 @@ class PowerFormatterTest {
 
         assertEquals("5,5 W", formatter.formatAndConvertMetric(VALUE, PowerUnit.WATT));
         assertEquals("-5,5 W", formatter.formatAndConvertMetric(-VALUE, PowerUnit.WATT));
-        assertEquals("5,5 kW", formatter.formatAndConvertMetric(5500.0, PowerUnit.WATT));
+        assertEquals("5,5 kW", formatter.formatAndConvertMetric(WATTS_AS_KILOWATTS, PowerUnit.WATT));
         assertEquals("5,5 kW", formatter.formatAndConvertMetric(VALUE, PowerUnit.KILOWATT));
-        assertEquals("5,5 MW", formatter.formatAndConvertMetric(5.5e6, PowerUnit.WATT));
+        assertEquals("5,5 MW", formatter.formatAndConvertMetric(WATTS_AS_MEGAWATTS, PowerUnit.WATT));
         assertEquals("5,5 MW", formatter.formatAndConvertMetric(VALUE, PowerUnit.MEGAWATT));
-        assertEquals("5,5 GW", formatter.formatAndConvertMetric(5.5e9, PowerUnit.WATT));
+        assertEquals("5,5 GW", formatter.formatAndConvertMetric(WATTS_AS_GIGAWATTS, PowerUnit.WATT));
         assertEquals("5,5 GW", formatter.formatAndConvertMetric(VALUE, PowerUnit.GIGAWATT));
-        assertEquals("5,5 MW", formatter.formatAndConvertMetric(5.5e-3, PowerUnit.GIGAWATT));
-        assertEquals("5.500 GW", formatter.formatAndConvertMetric(5.5e12, PowerUnit.WATT));
-        assertEquals("4,101 kW", formatter.formatAndConvertMetric(5.5, PowerUnit.HORSEPOWER));
+        assertEquals("5,5 MW", formatter.formatAndConvertMetric(GIGAWATTS_AS_MEGAWATTS, PowerUnit.GIGAWATT));
+        assertEquals("5.500 GW", formatter.formatAndConvertMetric(WATTS_AS_THOUSANDS_OF_GIGAWATTS, PowerUnit.WATT));
+        assertEquals("4,101 kW", formatter.formatAndConvertMetric(DECIMAL_VALUE, PowerUnit.HORSEPOWER));
     }
 
     /**
@@ -189,17 +224,19 @@ class PowerFormatterTest {
 
         assertEquals("5,5 kW", formatter.formatAndConvert(new BigDecimal("5500"), PowerUnit.WATT,
                 UnitSystem.METRIC));
-        assertEquals("5,5 kW", formatter.formatAndConvert(5500.0, PowerUnit.WATT, UnitSystem.METRIC));
-        assertEquals("5,5 kW", formatter.formatAndConvert(new Power(5500.0, PowerUnit.WATT), UnitSystem.METRIC));
+        assertEquals("5,5 kW", formatter.formatAndConvert(WATTS_AS_KILOWATTS, PowerUnit.WATT, UnitSystem.METRIC));
+        assertEquals("5,5 kW",
+                formatter.formatAndConvert(new Power(WATTS_AS_KILOWATTS, PowerUnit.WATT), UnitSystem.METRIC));
         assertEquals("5,5 hp", formatter.formatAndConvert(new BigDecimal("5.5"), PowerUnit.HORSEPOWER,
                 UnitSystem.IMPERIAL));
-        assertEquals("5,5 hp", formatter.formatAndConvert(5.5, PowerUnit.HORSEPOWER, UnitSystem.IMPERIAL));
-        assertEquals("5,5 hp", formatter.formatAndConvert(new Power(5.5, PowerUnit.HORSEPOWER), UnitSystem.IMPERIAL));
+        assertEquals("5,5 hp", formatter.formatAndConvert(DECIMAL_VALUE, PowerUnit.HORSEPOWER, UnitSystem.IMPERIAL));
+        assertEquals("5,5 hp",
+                formatter.formatAndConvert(new Power(DECIMAL_VALUE, PowerUnit.HORSEPOWER), UnitSystem.IMPERIAL));
 
         // Spain uses metric system by default
         assertEquals("5,5 kW", formatter.formatAndConvert(new BigDecimal("5500"), PowerUnit.WATT));
-        assertEquals("5,5 kW", formatter.formatAndConvert(5500.0, PowerUnit.WATT));
-        assertEquals("5,5 kW", formatter.formatAndConvert(new Power(5500.0, PowerUnit.WATT)));
+        assertEquals("5,5 kW", formatter.formatAndConvert(WATTS_AS_KILOWATTS, PowerUnit.WATT));
+        assertEquals("5,5 kW", formatter.formatAndConvert(new Power(WATTS_AS_KILOWATTS, PowerUnit.WATT)));
     }
 
     /**
@@ -232,21 +269,21 @@ class PowerFormatterTest {
     void parse_whenValidSource_returnsPower() throws ParseException, UnknownUnitException {
         final var formatter = new PowerFormatter(SPAIN);
 
-        var p = formatter.parse("5,5 W");
-        assertEquals(5.5, p.getValue().doubleValue(), 0.0);
+        final var p = formatter.parse("5,5 W");
+        assertEquals(DECIMAL_VALUE, p.getValue().doubleValue(), 0.0);
         assertEquals(PowerUnit.WATT, p.getUnit());
 
-        p = formatter.parse("5,5 kW");
-        assertEquals(5.5, p.getValue().doubleValue(), 0.0);
-        assertEquals(PowerUnit.KILOWATT, p.getUnit());
+        final var p2 = formatter.parse("5,5 kW");
+        assertEquals(DECIMAL_VALUE, p2.getValue().doubleValue(), 0.0);
+        assertEquals(PowerUnit.KILOWATT, p2.getUnit());
 
-        p = formatter.parse("5,5 MW");
-        assertEquals(5.5, p.getValue().doubleValue(), 0.0);
-        assertEquals(PowerUnit.MEGAWATT, p.getUnit());
+        final var p3 = formatter.parse("5,5 MW");
+        assertEquals(DECIMAL_VALUE, p3.getValue().doubleValue(), 0.0);
+        assertEquals(PowerUnit.MEGAWATT, p3.getUnit());
 
-        p = formatter.parse("5,5 hp");
-        assertEquals(5.5, p.getValue().doubleValue(), 0.0);
-        assertEquals(PowerUnit.HORSEPOWER, p.getUnit());
+        final var p4 = formatter.parse("5,5 hp");
+        assertEquals(DECIMAL_VALUE, p4.getValue().doubleValue(), 0.0);
+        assertEquals(PowerUnit.HORSEPOWER, p4.getUnit());
     }
 
     /**

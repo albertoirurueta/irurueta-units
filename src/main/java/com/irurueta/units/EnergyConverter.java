@@ -73,20 +73,6 @@ public final class EnergyConverter {
     }
 
     /**
-     * Converts an energy instance to requested output unit.
-     *
-     * @param input      input energy to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted energy.
-     */
-    public static Energy convertAndReturnNew(
-            final Energy input, final EnergyUnit outputUnit) {
-        final var result = new Energy();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates an energy to requested output unit.
      *
      * @param energy     input energy to be converted and updated.
@@ -152,6 +138,20 @@ public final class EnergyConverter {
             case BTU -> jouleToBtu(joules);
             default -> joules;
         };
+    }
+
+    /**
+     * Converts an energy instance to requested output unit.
+     *
+     * @param input      input energy to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted energy.
+     */
+    public static Energy convertAndReturnNew(
+            final Energy input, final EnergyUnit outputUnit) {
+        final var result = new Energy();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

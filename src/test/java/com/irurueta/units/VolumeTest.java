@@ -23,118 +23,257 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link Volume}.
+ */
 class VolumeTest {
 
-    public static final double ERROR = 1e-6;
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
+    private static final double ERROR = 1e-6;
 
+    /**
+     * Number of liters in one cubic meter.
+     */
+    private static final double LITERS_PER_CUBIC_METER = 1000.0;
+
+    /**
+     * Number of cubic centimeters in one liter.
+     */
+    private static final double CUBIC_CENTIMETERS_PER_LITER = 1000.0;
+
+    /**
+     * Volume value used to build instances in constructor tests.
+     */
+    private static final int VOLUME_VALUE = 123;
+
+    /**
+     * Value used when replacing the value of an existing volume.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance by which two values considered equal differ.
+     */
+    private static final double TOLERANCE_FRACTION = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
     @Test
-    void testConstructor() {
-        // test empty constructor
-        var v = new Volume();
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var v = new Volume();
 
-        // check
         assertNull(v.getValue());
         assertNull(v.getUnit());
-
-        // test constructor with value and unit
-        v = new Volume(123, VolumeUnit.CUBIC_METER);
-
-        // check
-        assertEquals(123, v.getValue());
-        assertEquals(VolumeUnit.CUBIC_METER, v.getUnit());
-
-        // Force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> new Volume(null, VolumeUnit.CUBIC_METER));
-        assertThrows(IllegalArgumentException.class, () -> new Volume(123, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var v = new Volume(VOLUME_VALUE, VolumeUnit.CUBIC_METER);
+
+        assertEquals(VOLUME_VALUE, v.getValue());
+        assertEquals(VolumeUnit.CUBIC_METER, v.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Volume(null, VolumeUnit.CUBIC_METER));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Volume(VOLUME_VALUE, null));
+    }
+
+    /**
+     * Checks that volumes with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var v1 = new Volume(value, VolumeUnit.LITER);
         final var v2 = new Volume(value, VolumeUnit.LITER);
-        final var v3 = new Volume(value + 1.0, VolumeUnit.LITER);
-        final var v4 = new Volume(value, VolumeUnit.CUBIC_METER);
 
         //noinspection EqualsWithItself
         assertEquals(v1, v1);
         assertEquals(v1, v2);
+    }
+
+    /**
+     * Checks that volumes with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var v1 = new Volume(value, VolumeUnit.LITER);
+        final var v3 = new Volume(value + 1.0, VolumeUnit.LITER);
+        final var v4 = new Volume(value, VolumeUnit.CUBIC_METER);
+
         assertNotEquals(v1, v3);
         assertNotEquals(v1, v4);
+    }
+
+    /**
+     * Checks that a volume is not equal to null or to an object of another type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var v1 = new Volume(value, VolumeUnit.LITER);
 
         assertNotEquals(null, v1);
         assertNotEquals(v1, new Object());
     }
 
+    /**
+     * Checks that equal volumes have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualVolumes_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var v1 = new Volume(value, VolumeUnit.LITER);
         final var v2 = new Volume(value, VolumeUnit.LITER);
-        final var v3 = new Volume(value + 1.0, VolumeUnit.LITER);
-        final var v4 = new Volume(value, VolumeUnit.CUBIC_METER);
 
         assertEquals(v1.hashCode(), v1.hashCode());
         assertEquals(v1.hashCode(), v2.hashCode());
+    }
+
+    /**
+     * Checks that volumes with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var v1 = new Volume(value, VolumeUnit.LITER);
+        final var v3 = new Volume(value + 1.0, VolumeUnit.LITER);
+        final var v4 = new Volume(value, VolumeUnit.CUBIC_METER);
+
         assertNotEquals(v1.hashCode(), v3.hashCode());
         assertNotEquals(v1.hashCode(), v4.hashCode());
     }
 
+    /**
+     * Checks that equality with tolerance holds for equivalent volumes within the tolerance.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var v1 = new Volume(value, VolumeUnit.LITER);
         final var v2 = new Volume(value, VolumeUnit.LITER);
-        final var v3 = new Volume(value + 0.5 * ERROR, VolumeUnit.LITER);
-        final var v4 = new Volume(value, VolumeUnit.CUBIC_CENTIMETER);
-        final var v5 = new Volume(value * 1000.0, VolumeUnit.CUBIC_CENTIMETER);
+        final var v3 = new Volume(value + TOLERANCE_FRACTION * ERROR, VolumeUnit.LITER);
+        final var v5 = new Volume(value * CUBIC_CENTIMETERS_PER_LITER, VolumeUnit.CUBIC_CENTIMETER);
 
         assertTrue(v1.equals(v1, 0.0));
         assertTrue(v1.equals(v2, 0.0));
-        assertFalse(v1.equals(v3, 0.0));
         assertTrue(v1.equals(v3, ERROR));
-        assertFalse(v1.equals(v4, ERROR));
         assertTrue(v1.equals(v5, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance fails when values differ more than the tolerance or units differ.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var v1 = new Volume(value, VolumeUnit.LITER);
+        final var v3 = new Volume(value + TOLERANCE_FRACTION * ERROR, VolumeUnit.LITER);
+        final var v4 = new Volume(value, VolumeUnit.CUBIC_CENTIMETER);
+
+        assertFalse(v1.equals(v3, 0.0));
+        assertFalse(v1.equals(v4, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance returns false for a null volume.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var v1 = new Volume(value, VolumeUnit.LITER);
 
         assertFalse(v1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the value provided at construction is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var v = new Volume(1.0, VolumeUnit.LITER);
 
-        // check
         assertEquals(1.0, v.getValue());
+    }
 
-        // set new value
-        v.setValue(2.5);
+    /**
+     * Checks that a valid value replaces the current one.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var v = new Volume(1.0, VolumeUnit.LITER);
 
-        // check
-        assertEquals(2.5, v.getValue());
+        v.setValue(NEW_VALUE);
 
-        // Force IllegalArgumentException
+        assertEquals(NEW_VALUE, v.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var v = new Volume(1.0, VolumeUnit.LITER);
+
         assertThrows(IllegalArgumentException.class, () -> v.setValue(null));
     }
 
+    /**
+     * Checks that the unit provided at construction is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var v = new Volume(1.0, VolumeUnit.LITER);
 
-        // check
         assertEquals(VolumeUnit.LITER, v.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a valid unit replaces the current one.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var v = new Volume(1.0, VolumeUnit.LITER);
+
         v.setUnit(VolumeUnit.CUBIC_METER);
 
-        // check
         assertEquals(VolumeUnit.CUBIC_METER, v.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var v = new Volume(1.0, VolumeUnit.LITER);
+
         assertThrows(IllegalArgumentException.class, () -> v.setUnit(null));
     }
 
+    /**
+     * Checks that two double values are added and expressed in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -142,11 +281,14 @@ class VolumeTest {
         final var result = Volume.add(value1, VolumeUnit.CUBIC_METER, value2, VolumeUnit.CUBIC_METER, VolumeUnit.LITER);
 
         // check
-        assertEquals((value1 + value2) * 1000.0, result, ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are added and expressed in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -155,11 +297,14 @@ class VolumeTest {
                 VolumeUnit.CUBIC_METER, VolumeUnit.LITER);
 
         // check
-        assertEquals((value1 + value2) * 1000.0, result.doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two volumes are added into a result volume leaving the operands unchanged.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoVolumesAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -178,11 +323,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two volumes are added into a new volume in the result unit.
+     */
     @Test
-    void testAddAndReturnNew1() {
+    void addAndReturnNew_whenTwoVolumesAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -197,14 +345,17 @@ class VolumeTest {
         assertEquals(value1, v1.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.CUBIC_METER, v2.getUnit());
-        assertEquals(value2, v2.getValue().doubleValue(),0.0);
+        assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is added to the instance returning a new volume.
+     */
     @Test
-    void testAddAndReturnNew2() {
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -218,11 +369,14 @@ class VolumeTest {
         assertEquals(value1, v1.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is added to the instance returning a new volume.
+     */
     @Test
-    void testAddAndReturnNew3() {
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -236,11 +390,14 @@ class VolumeTest {
         assertEquals(value1, v1.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a volume is added to the instance returning a new volume in the result unit.
+     */
     @Test
-    void testAddAndReturnNew4() {
+    void addAndReturnNew_whenVolumeAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -258,11 +415,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is added to the instance.
+     */
     @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -276,8 +436,11 @@ class VolumeTest {
         assertEquals(value1 + value2, v1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is added to the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -291,8 +454,11 @@ class VolumeTest {
         assertEquals(value1 + value2, v1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a volume is added to the instance leaving the operand unchanged.
+     */
     @Test
-    void testAdd6() {
+    void add_whenVolume_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -310,8 +476,11 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a volume is added to the instance and the sum stored in a result volume.
+     */
     @Test
-    void testAdd7() {
+    void add_whenVolumeAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -330,11 +499,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two double values are subtracted and expressed in the result unit.
+     */
     @Test
-    void testSubtract1() {
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -343,11 +515,14 @@ class VolumeTest {
                 VolumeUnit.LITER);
 
         // check
-        assertEquals((value1 - value2) * 1000.0, result, ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are subtracted and expressed in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -356,11 +531,14 @@ class VolumeTest {
                 VolumeUnit.CUBIC_METER, VolumeUnit.LITER);
 
         // check
-        assertEquals((value1 - value2) * 1000.0, result.doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two volumes are subtracted into a result volume leaving the operands unchanged.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoVolumesAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -379,11 +557,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two volumes are subtracted into a new volume in the result unit.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
+    void subtractAndReturnNew_whenTwoVolumesAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -401,11 +582,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is subtracted from the instance returning a new volume.
+     */
     @Test
-    void testSubtractAndReturnNew2() {
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -419,11 +603,14 @@ class VolumeTest {
         assertEquals(value1, v1.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance returning a new volume.
+     */
     @Test
-    void testSubtractAndReturnNew3() {
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -437,11 +624,14 @@ class VolumeTest {
         assertEquals(value1, v1.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a volume is subtracted from the instance returning a new volume in the result unit.
+     */
     @Test
-    void testSubtractAndReturnNew4() {
+    void subtractAndReturnNew_whenVolumeAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -459,11 +649,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is subtracted from the instance.
+     */
     @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -477,8 +670,11 @@ class VolumeTest {
         assertEquals(value1 - value2, v1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -492,8 +688,11 @@ class VolumeTest {
         assertEquals(value1 - value2, v1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a volume is subtracted from the instance leaving the operand unchanged.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenVolume_subtractsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -511,8 +710,11 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a volume is subtracted from the instance and the difference stored in a result volume.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenVolumeAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -531,11 +733,14 @@ class VolumeTest {
         assertEquals(value2, v2.getValue().doubleValue(), 0.0);
 
         assertEquals(VolumeUnit.LITER, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * LITERS_PER_CUBIC_METER, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a volume survives a serialization round trip.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var v1 = new Volume(value, VolumeUnit.LITER);
 

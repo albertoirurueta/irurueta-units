@@ -23,119 +23,254 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link AngularAcceleration}.
+ */
 class AngularAccelerationTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var a = new AngularAcceleration();
+    /**
+     * Number of degrees in half a turn, used to convert degrees to radians.
+     */
+    private static final double DEGREES_PER_HALF_TURN = 180.0;
 
-        // check
+    /**
+     * Value used to build instances in constructor tests.
+     */
+    private static final int VALUE = 323;
+
+    /**
+     * Value used when replacing the value of an existing angular acceleration.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance by which two values considered equal differ.
+     */
+    private static final double TOLERANCE_FRACTION = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var a = new AngularAcceleration();
+
         assertNull(a.getValue());
         assertNull(a.getUnit());
-
-        // test constructor with value and unit
-        a = new AngularAcceleration(323, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(323, a.getValue());
-        assertEquals(AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, a.getUnit());
-
-        // force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> new AngularAcceleration(null,
-                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND));
-        assertThrows(IllegalArgumentException.class, () -> new AngularAcceleration(323, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var a = new AngularAcceleration(VALUE, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+
+        assertEquals(VALUE, a.getValue());
+        assertEquals(AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, a.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new AngularAcceleration(null,
+                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new AngularAcceleration(VALUE, null));
+    }
+
+    /**
+     * Checks that angular accelerations with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a2 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+
+        assertEquals(a1, a2);
+    }
+
+    /**
+     * Checks that angular accelerations with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a3 = new AngularAcceleration(value + 1.0, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a4 = new AngularAcceleration(value, AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
-        assertEquals(a1, a2);
         assertNotEquals(a1, a3);
         assertNotEquals(a1, a4);
+    }
+
+    /**
+     * Checks that an angular acceleration is not equal to null or to an object of another type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
 
         assertNotEquals(null, a1);
         assertNotEquals(a1, new Object());
     }
 
+    /**
+     * Checks that equal angular accelerations have the same hash code and different ones do not.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualAngularAccelerations_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a2 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-        final var a3 = new AngularAcceleration(value + 1.0, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-        final var a4 = new AngularAcceleration(value, AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
         assertEquals(a1.hashCode(), a1.hashCode());
         assertEquals(a1.hashCode(), a2.hashCode());
+    }
+
+    /**
+     * Checks that angular accelerations with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+        final var a3 = new AngularAcceleration(value + 1.0, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+        final var a4 = new AngularAcceleration(value, AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
+
         assertNotEquals(a1.hashCode(), a3.hashCode());
         assertNotEquals(a1.hashCode(), a4.hashCode());
     }
 
+    /**
+     * Checks equality with tolerance for equivalent angular accelerations.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a2 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-        final var a3 = new AngularAcceleration(value + 0.5 * ERROR,
+        final var a3 = new AngularAcceleration(value + TOLERANCE_FRACTION * ERROR,
                 AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-        final var a4 = new AngularAcceleration(value, AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
-        final var a5 = new AngularAcceleration(value * Math.PI / 180.0,
+        final var a5 = new AngularAcceleration(value * Math.PI / DEGREES_PER_HALF_TURN,
                 AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
         assertTrue(a1.equals(a1, 0.0));
         assertTrue(a1.equals(a2, 0.0));
-        assertFalse(a1.equals(a3, 0.0));
         assertTrue(a1.equals(a3, ERROR));
-        assertFalse(a1.equals(a4, ERROR));
         assertTrue(a1.equals(a5, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance fails when values differ more than the tolerance or units differ.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+        final var a3 = new AngularAcceleration(value + TOLERANCE_FRACTION * ERROR,
+                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+        final var a4 = new AngularAcceleration(value, AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
+
+        assertFalse(a1.equals(a3, 0.0));
+        assertFalse(a1.equals(a4, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance returns false for a null angular acceleration.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
 
         assertFalse(a1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the initial value is returned and a new value can be set.
+     */
     @Test
-    void testGetSetValue() {
+    void setValue_whenValidValue_updatesValue() {
         final var a = new AngularAcceleration(1, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
 
-        // check
+        a.setValue(NEW_VALUE);
+
+        assertEquals(NEW_VALUE, a.getValue());
+    }
+
+    /**
+     * Checks that the initial value is returned.
+     */
+    @Test
+    void getValue_whenCreated_returnsInitialValue() {
+        final var a = new AngularAcceleration(1, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+
         assertEquals(1, a.getValue());
+    }
 
-        // set new value
-        a.setValue(2.5);
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var a = new AngularAcceleration(1, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
 
-        // check
-        assertEquals(2.5, a.getValue());
-
-        // force IllegalArgumentException
         assertThrows(IllegalArgumentException.class, () -> a.setValue(null));
     }
 
+    /**
+     * Checks that the initial unit is returned and a new unit can be set.
+     */
     @Test
-    void testGetSetUnit() {
+    void setUnit_whenValidUnit_updatesUnit() {
         final var a = new AngularAcceleration(1, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
 
-        // check
-        assertEquals(AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, a.getUnit());
-
-        // set new value
         a.setUnit(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
-        // check
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, a.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that the initial unit is returned.
+     */
+    @Test
+    void getUnit_whenCreated_returnsInitialUnit() {
+        final var a = new AngularAcceleration(1, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+
+        assertEquals(AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, a.getUnit());
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var a = new AngularAcceleration(1, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
+
         assertThrows(IllegalArgumentException.class, () -> a.setUnit(null));
     }
 
+    /**
+     * Checks that two double values are added and returned in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -145,11 +280,14 @@ class AngularAccelerationTest {
                 AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
         // check
-        assertEquals((value1 + value2) * Math.PI / 180.0, result, ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are added and returned in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -160,11 +298,14 @@ class AngularAccelerationTest {
                 AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
         // check
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two angular accelerations are added and the sum is stored in the result.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoAngularAccelerationsAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -183,11 +324,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two angular accelerations are added into a new instance with the result unit.
+     */
     @Test
-    void testAddAndReturnNew1() {
+    void addAndReturnNew_whenTwoAngularAccelerationsAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -206,11 +350,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is added to an instance into a new instance.
+     */
     @Test
-    void testAddAndReturnNew2() {
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -225,11 +372,14 @@ class AngularAccelerationTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is added to an instance into a new instance.
+     */
     @Test
-    void testAddAndReturnNew3() {
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -245,11 +395,14 @@ class AngularAccelerationTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an angular acceleration is added to an instance into a new instance.
+     */
     @Test
-    void testAddAndReturnNew4() {
+    void addAndReturnNew_whenAngularAccelerationAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -267,11 +420,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is added to the instance.
+     */
     @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -285,8 +441,11 @@ class AngularAccelerationTest {
         assertEquals(value1 + value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is added to the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -300,8 +459,11 @@ class AngularAccelerationTest {
         assertEquals(value1 + value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an angular acceleration is added to the instance.
+     */
     @Test
-    void testAdd6() {
+    void add_whenAngularAcceleration_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -319,8 +481,11 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the sum of the instance and another angular acceleration is stored in the result.
+     */
     @Test
-    void testAdd7() {
+    void add_whenAngularAccelerationAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -339,11 +504,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two double values are subtracted and returned in the result unit.
+     */
     @Test
-    void testSubtract1() {
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -353,11 +521,14 @@ class AngularAccelerationTest {
                 AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
         // check
-        assertEquals((value1 - value2) * Math.PI / 180.0, result, ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are subtracted and returned in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -368,11 +539,14 @@ class AngularAccelerationTest {
                 AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 
         // check
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two angular accelerations are subtracted and the difference is stored in the result.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoAngularAccelerationsAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -391,11 +565,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two angular accelerations are subtracted into a new instance with the result unit.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
+    void subtractAndReturnNew_whenTwoAngularAccelerationsAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -414,11 +591,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is subtracted from an instance into a new instance.
+     */
     @Test
-    void testSubtractAndReturnNew2() {
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -433,11 +613,14 @@ class AngularAccelerationTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is subtracted from an instance into a new instance.
+     */
     @Test
-    void testSubtractAndReturnNew3() {
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -452,11 +635,14 @@ class AngularAccelerationTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an angular acceleration is subtracted from an instance into a new instance.
+     */
     @Test
-    void testSubtractAndReturnNew4() {
+    void subtractAndReturnNew_whenAngularAccelerationAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -474,11 +660,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value is subtracted from the instance.
+     */
     @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -492,8 +681,11 @@ class AngularAccelerationTest {
         assertEquals(value1 - value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -507,8 +699,11 @@ class AngularAccelerationTest {
         assertEquals(value1 - value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an angular acceleration is subtracted from the instance.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenAngularAcceleration_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -526,8 +721,11 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the difference of the instance and another angular acceleration is stored in the result.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenAngularAccelerationAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -546,11 +744,14 @@ class AngularAccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / DEGREES_PER_HALF_TURN, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an angular acceleration is equal to its deserialized copy.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
 

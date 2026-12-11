@@ -111,6 +111,45 @@ public class Force extends Measurement<ForceUnit> {
     }
 
     /**
+     * Adds provided force value and unit and updates current force instance.
+     *
+     * @param value force value to be added.
+     * @param unit  unit of force value.
+     */
+    public void add(final double value, final ForceUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided force value and unit and updates current force instance.
+     *
+     * @param value force value to be added.
+     * @param unit  unit of force value.
+     */
+    public void add(final Number value, final ForceUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided force and updates current force.
+     *
+     * @param force force to be added.
+     */
+    public void add(final Force force) {
+        add(this, force, this);
+    }
+
+    /**
+     * Adds provided force and stores the result into provided force.
+     *
+     * @param s      force to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Force s, final Force result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two force instances.
      *
      * @param arg1 1st argument.
@@ -171,45 +210,6 @@ public class Force extends Measurement<ForceUnit> {
     }
 
     /**
-     * Adds provided force value and unit and updates current force instance.
-     *
-     * @param value force value to be added.
-     * @param unit  unit of force value.
-     */
-    public void add(final double value, final ForceUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided force value and unit and updates current force instance.
-     *
-     * @param value force value to be added.
-     * @param unit  unit of force value.
-     */
-    public void add(final Number value, final ForceUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided force and updates current force.
-     *
-     * @param force force to be added.
-     */
-    public void add(final Force force) {
-        add(this, force, this);
-    }
-
-    /**
-     * Adds provided force and stores the result into provided force.
-     *
-     * @param s      force to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Force s, final Force result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two force values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,45 @@ public class Force extends Measurement<ForceUnit> {
      */
     public static void subtract(final Force arg1, final Force arg2, final Force result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided force value and unit and updates current force instance.
+     *
+     * @param value force value to be subtracted.
+     * @param unit  unit of force value.
+     */
+    public void subtract(final double value, final ForceUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided force value and unit and updates current force instance.
+     *
+     * @param value force value to be subtracted.
+     * @param unit  unit of force value.
+     */
+    public void subtract(final Number value, final ForceUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided force and updates current force.
+     *
+     * @param force force to be subtracted.
+     */
+    public void subtract(final Force force) {
+        subtract(this, force, this);
+    }
+
+    /**
+     * Subtracts provided force and stores the result into provided force.
+     *
+     * @param s      force to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Force s, final Force result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -315,44 +354,5 @@ public class Force extends Measurement<ForceUnit> {
      */
     public Force subtractAndReturnNew(final Force s, final ForceUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided force value and unit and updates current force instance.
-     *
-     * @param value force value to be subtracted.
-     * @param unit  unit of force value.
-     */
-    public void subtract(final double value, final ForceUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided force value and unit and updates current force instance.
-     *
-     * @param value force value to be subtracted.
-     * @param unit  unit of force value.
-     */
-    public void subtract(final Number value, final ForceUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided force and updates current force.
-     *
-     * @param force force to be subtracted.
-     */
-    public void subtract(final Force force) {
-        subtract(this, force, this);
-    }
-
-    /**
-     * Subtracts provided force and stores the result into provided force.
-     *
-     * @param s      force to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Force s, final Force result) {
-        subtract(this, s, result);
     }
 }

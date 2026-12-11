@@ -19,10 +19,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link SurfaceUnit}.
+ */
 class SurfaceUnitTest {
 
+    /**
+     * Checks that every unit maps to its expected unit system.
+     */
     @Test
-    void testGetUnitSystem() {
+    void getUnitSystem_whenValidUnit_returnsExpectedSystem() {
         assertEquals(UnitSystem.METRIC, SurfaceUnit.getUnitSystem(SurfaceUnit.SQUARE_MILLIMETER));
         assertEquals(UnitSystem.METRIC, SurfaceUnit.getUnitSystem(SurfaceUnit.SQUARE_CENTIMETER));
         assertEquals(UnitSystem.METRIC, SurfaceUnit.getUnitSystem(SurfaceUnit.SQUARE_METER));
@@ -36,13 +42,21 @@ class SurfaceUnitTest {
         assertEquals(UnitSystem.METRIC, SurfaceUnit.getUnitSystem(SurfaceUnit.DECARE));
         assertEquals(UnitSystem.METRIC, SurfaceUnit.getUnitSystem(SurfaceUnit.HECTARE));
         assertEquals(UnitSystem.IMPERIAL, SurfaceUnit.getUnitSystem(SurfaceUnit.ACRE));
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void getUnitSystem_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> SurfaceUnit.getUnitSystem(null));
     }
 
+    /**
+     * Checks that metric units are metric and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetMetricUnits() {
+    void getMetricUnits_whenCalled_returnsOnlyMetricUnits() {
         final var metricUnits = SurfaceUnit.getMetricUnits();
         final var imperialUnits = SurfaceUnit.getImperialUnits();
 
@@ -54,8 +68,11 @@ class SurfaceUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, SurfaceUnit.values().length);
     }
 
+    /**
+     * Checks that imperial units are imperial and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetImperialUnits() {
+    void getImperialUnits_whenCalled_returnsOnlyImperialUnits() {
         final var metricUnits = SurfaceUnit.getMetricUnits();
         final var imperialUnits = SurfaceUnit.getImperialUnits();
 
@@ -67,8 +84,11 @@ class SurfaceUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, SurfaceUnit.values().length);
     }
 
+    /**
+     * Checks metric detection for every unit.
+     */
     @Test
-    void testIsMetric() {
+    void isMetric_whenValidUnit_returnsExpectedResult() {
         assertTrue(SurfaceUnit.isMetric(SurfaceUnit.SQUARE_MILLIMETER));
         assertTrue(SurfaceUnit.isMetric(SurfaceUnit.SQUARE_CENTIMETER));
         assertTrue(SurfaceUnit.isMetric(SurfaceUnit.SQUARE_METER));
@@ -82,13 +102,21 @@ class SurfaceUnitTest {
         assertTrue(SurfaceUnit.isMetric(SurfaceUnit.DECARE));
         assertTrue(SurfaceUnit.isMetric(SurfaceUnit.HECTARE));
         assertFalse(SurfaceUnit.isMetric(SurfaceUnit.ACRE));
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isMetric_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> SurfaceUnit.isMetric(null));
     }
 
+    /**
+     * Checks imperial detection for every unit.
+     */
     @Test
-    void testIsImperial() {
+    void isImperial_whenValidUnit_returnsExpectedResult() {
         assertFalse(SurfaceUnit.isImperial(SurfaceUnit.SQUARE_MILLIMETER));
         assertFalse(SurfaceUnit.isImperial(SurfaceUnit.SQUARE_CENTIMETER));
         assertFalse(SurfaceUnit.isImperial(SurfaceUnit.SQUARE_METER));
@@ -102,8 +130,13 @@ class SurfaceUnitTest {
         assertFalse(SurfaceUnit.isImperial(SurfaceUnit.DECARE));
         assertFalse(SurfaceUnit.isImperial(SurfaceUnit.HECTARE));
         assertTrue(SurfaceUnit.isImperial(SurfaceUnit.ACRE));
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isImperial_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> SurfaceUnit.isImperial(null));
     }
 }

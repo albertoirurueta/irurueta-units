@@ -111,19 +111,6 @@ public final class SurfaceConverter {
     }
 
     /**
-     * Converts a surface to requested output unit.
-     *
-     * @param input      input surface to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted surface unit.
-     */
-    public static Surface convertAndReturnNew(final Surface input, final SurfaceUnit outputUnit) {
-        final var result = new Surface();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a surface to requested output unit.
      *
      * @param surface    input surface to be converted and updated.
@@ -200,6 +187,19 @@ public final class SurfaceConverter {
             case ACRE -> squareMeterToAcre(squareMeters);
             default -> squareMeters;
         };
+    }
+
+    /**
+     * Converts a surface to requested output unit.
+     *
+     * @param input      input surface to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted surface unit.
+     */
+    public static Surface convertAndReturnNew(final Surface input, final SurfaceUnit outputUnit) {
+        final var result = new Surface();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

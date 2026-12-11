@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Java library (`com.irurueta:irurueta-units`) for representing, converting, formatting, and parsing physical
 measurement units (Distance, Speed, Temperature, Time, Volume, Weight, Surface, Acceleration, Angle,
-AngularSpeed, AngularAcceleration, Frequency, MagneticFluxDensity). No runtime third-party dependencies;
-Java 21 target; Maven build.
+AngularSpeed, AngularAcceleration, Frequency, MagneticFluxDensity, Force, Pressure, Energy, Power). No runtime
+third-party dependencies; Java 21 target; Maven build.
 
 ## Commands
 
@@ -39,9 +39,9 @@ lifecycle and configured in `pom.xml` and `checkstyle.xml`.
 
 All production code lives in a single package: `com.irurueta.units`. Each measurement family (Distance,
 Speed, Temperature, Volume, Weight, Time, Surface, Acceleration, Angle, AngularSpeed,
-AngularAcceleration, Frequency, MagneticFluxDensity) is implemented as a self-contained quadruplet of
-classes following the exact same shape. When adding or modifying a measurement family, mirror an existing
-one (e.g. Distance) rather than inventing a new pattern:
+AngularAcceleration, Frequency, MagneticFluxDensity, Force, Pressure, Energy, Power) is implemented as a
+self-contained quadruplet of classes following the exact same shape. When adding or modifying a measurement family,
+mirror an existing one (e.g. Distance) rather than inventing a new pattern:
 
 - **`<X>Unit`** — an enum of the recognized units for that family (e.g. `DistanceUnit.METER`,
   `DistanceUnit.MILE`). Exposes static helpers like `getUnitSystem(unit)`, `getMetricUnits()`,
@@ -72,6 +72,31 @@ Cross-cutting pieces:
 
 Tests mirror this 1:1: `src/test/java/com/irurueta/units/<X>Test.java`,
 `<X>ConverterTest.java`, `<X>FormatterTest.java`, `<X>UnitTest.java`.
+
+## Code conventions
+
+These apply to production and test code alike. The full rules live in
+`.claude/skills/iru-java-code-one-task/reference/` (`mandatory-rules.md`, `code-style.md`,
+`class-member-ordering.md`, `testing.md`, `javadoc.md`).
+
+- **Member order**: static constants, static fields, instance fields, constructors, methods, nested types; within
+  each kind, ordered by visibility `public`, `protected`, package-private, `private`. A private helper goes in the
+  private band, not next to the method it serves.
+- **Overloads are contiguous**: all methods (or constructors) sharing a name form one group, ordered by visibility,
+  placed where the most visible member would go.
+- **`final var`** for locals whenever the type is inferable (keep an explicit type when `var` hides it).
+- **`final` parameters** on every method and constructor.
+- **Test names** follow `methodBeingTested_whenCondition_expectedResult`, using `constructor` for constructors,
+  e.g. `convert_whenNullUnit_throwsIllegalArgumentException`.
+- **One behaviour per test**, in arrange/act/assert order.
+- **Javadoc on tests**: the test class, every test method, lifecycle method, field, constant and helper.
+- **Named constants in tests**: expected values, ids and sizes are `static final` constants, not magic numbers.
+- **JUnit assertions** (`org.junit.jupiter.api.Assertions`) only; no AssertJ.
+- **Mockito instead of fakes**: use `mock`/`spy`; never hand-written `Fake*`/`Stub*` classes or anonymous test
+  implementations. Abstract classes are tested through a `CALLS_REAL_METHODS` mock.
+
+Checkstyle enforces overload grouping and `final` parameters, but it does not check method visibility order, test
+names or test sources, so those need review.
 
 ## Conventions enforced by Checkstyle (`checkstyle.xml`)
 

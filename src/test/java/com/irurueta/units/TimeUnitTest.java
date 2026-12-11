@@ -19,16 +19,27 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link TimeUnit}.
+ */
 class TimeUnitTest {
 
+    /**
+     * Checks that every metric unit maps to the metric unit system.
+     */
     @Test
-    void testGetUnitSystem() {
+    void getUnitSystem_whenMetricUnit_returnsMetric() {
         assertEquals(UnitSystem.METRIC, TimeUnit.getUnitSystem(TimeUnit.NANOSECOND));
         assertEquals(UnitSystem.METRIC, TimeUnit.getUnitSystem(TimeUnit.MICROSECOND));
         assertEquals(UnitSystem.METRIC, TimeUnit.getUnitSystem(TimeUnit.MILLISECOND));
         assertEquals(UnitSystem.METRIC, TimeUnit.getUnitSystem(TimeUnit.SECOND));
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that units outside the international system are rejected.
+     */
+    @Test
+    void getUnitSystem_whenNonInternationalSystemUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(TimeUnit.MINUTE));
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(TimeUnit.HOUR));
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(TimeUnit.DAY));
@@ -36,11 +47,21 @@ class TimeUnitTest {
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(TimeUnit.MONTH));
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(TimeUnit.YEAR));
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(TimeUnit.CENTURY));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void getUnitSystem_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.getUnitSystem(null));
     }
 
+    /**
+     * Checks that metric units are metric and that metric and non international system units cover all units.
+     */
     @Test
-    void testGetMetricUnits() {
+    void getMetricUnits_whenCalled_returnsOnlyMetricUnits() {
         final var metricUnits = TimeUnit.getMetricUnits();
         final var nonISUnits = TimeUnit.getNonInternationalSystemUnits();
 
@@ -52,8 +73,12 @@ class TimeUnitTest {
         assertEquals(metricUnits.length + nonISUnits.length, TimeUnit.values().length);
     }
 
+    /**
+     * Checks that non international system units are not metric and that metric and non international system units
+     * cover all units.
+     */
     @Test
-    void testGetNonInternationalSystemUnits() {
+    void getNonInternationalSystemUnits_whenCalled_returnsOnlyNonInternationalSystemUnits() {
         final var metricUnits = TimeUnit.getMetricUnits();
         final var nonISUnits = TimeUnit.getNonInternationalSystemUnits();
 
@@ -65,8 +90,11 @@ class TimeUnitTest {
         assertEquals(metricUnits.length + nonISUnits.length, TimeUnit.values().length);
     }
 
+    /**
+     * Checks metric detection for every unit.
+     */
     @Test
-    void testIsMetric() {
+    void isMetric_whenValidUnit_returnsExpectedResult() {
         assertTrue(TimeUnit.isMetric(TimeUnit.NANOSECOND));
         assertTrue(TimeUnit.isMetric(TimeUnit.MICROSECOND));
         assertTrue(TimeUnit.isMetric(TimeUnit.MILLISECOND));
@@ -78,13 +106,21 @@ class TimeUnitTest {
         assertFalse(TimeUnit.isMetric(TimeUnit.MONTH));
         assertFalse(TimeUnit.isMetric(TimeUnit.YEAR));
         assertFalse(TimeUnit.isMetric(TimeUnit.CENTURY));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isMetric_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.isMetric(null));
     }
 
+    /**
+     * Checks non international system detection for every unit.
+     */
     @Test
-    void testIsNonInternationalSystem() {
+    void isNonInternationalSystem_whenValidUnit_returnsExpectedResult() {
         assertFalse(TimeUnit.isNonInternationalSystem(TimeUnit.NANOSECOND));
         assertFalse(TimeUnit.isNonInternationalSystem(TimeUnit.MICROSECOND));
         assertFalse(TimeUnit.isNonInternationalSystem(TimeUnit.MILLISECOND));
@@ -96,8 +132,13 @@ class TimeUnitTest {
         assertTrue(TimeUnit.isNonInternationalSystem(TimeUnit.MONTH));
         assertTrue(TimeUnit.isNonInternationalSystem(TimeUnit.YEAR));
         assertTrue(TimeUnit.isNonInternationalSystem(TimeUnit.CENTURY));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isNonInternationalSystem_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TimeUnit.isNonInternationalSystem(null));
     }
 }

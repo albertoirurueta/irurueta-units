@@ -111,6 +111,46 @@ public class Surface extends Measurement<SurfaceUnit> {
     }
 
     /**
+     * Adds provided surface value and unit and updates current surface instance.
+     *
+     * @param value surface value to be added.
+     * @param unit  unit of surface value.
+     */
+    public void add(final double value, final SurfaceUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided surface value and unit and updates current surface instance.
+     *
+     * @param value surface value to be added.
+     * @param unit  unit of surface value.
+     */
+    public void add(final Number value, final SurfaceUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided surface and updates current distance.
+     *
+     * @param surface surface to be added.
+     */
+    public void add(final Surface surface) {
+        add(this, surface, this);
+    }
+
+    /**
+     * Adds provided surface and stores the result into provided
+     * surface.
+     *
+     * @param s      surface to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Surface s, final Surface result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two surfaces.
      *
      * @param arg1 1st argument.
@@ -171,46 +211,6 @@ public class Surface extends Measurement<SurfaceUnit> {
     }
 
     /**
-     * Adds provided surface value and unit and updates current surface instance.
-     *
-     * @param value surface value to be added.
-     * @param unit  unit of surface value.
-     */
-    public void add(final double value, final SurfaceUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided surface value and unit and updates current surface instance.
-     *
-     * @param value surface value to be added.
-     * @param unit  unit of surface value.
-     */
-    public void add(final Number value, final SurfaceUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided surface and updates current distance.
-     *
-     * @param surface surface to be added.
-     */
-    public void add(final Surface surface) {
-        add(this, surface, this);
-    }
-
-    /**
-     * Adds provided surface and stores the result into provided
-     * surface.
-     *
-     * @param s      surface to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Surface s, final Surface result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two surface values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -255,6 +255,46 @@ public class Surface extends Measurement<SurfaceUnit> {
      */
     public static void subtract(final Surface arg1, final Surface arg2, final Surface result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided surface value and unit and updates current surface instance.
+     *
+     * @param value surface value to be subtracted.
+     * @param unit  unit of surface value.
+     */
+    public void subtract(final double value, final SurfaceUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided surface value and unit and updates current surface instance.
+     *
+     * @param value surface value to be subtracted.
+     * @param unit  unit of surface value.
+     */
+    public void subtract(final Number value, final SurfaceUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided surface and updates current surface.
+     *
+     * @param surface surface to be subtracted.
+     */
+    public void subtract(final Surface surface) {
+        subtract(this, surface, this);
+    }
+
+    /**
+     * Subtracts provided surface and stores the result into provided
+     * surface.
+     *
+     * @param s      surface to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Surface s, final Surface result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -314,45 +354,5 @@ public class Surface extends Measurement<SurfaceUnit> {
      */
     public Surface subtractAndReturnNew(final Surface s, final SurfaceUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided surface value and unit and updates current surface instance.
-     *
-     * @param value surface value to be subtracted.
-     * @param unit  unit of surface value.
-     */
-    public void subtract(final double value, final SurfaceUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided surface value and unit and updates current surface instance.
-     *
-     * @param value surface value to be subtracted.
-     * @param unit  unit of surface value.
-     */
-    public void subtract(final Number value, final SurfaceUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided surface and updates current surface.
-     *
-     * @param surface surface to be subtracted.
-     */
-    public void subtract(final Surface surface) {
-        subtract(this, surface, this);
-    }
-
-    /**
-     * Subtracts provided surface and stores the result into provided
-     * surface.
-     *
-     * @param s      surface to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Surface s, final Surface result) {
-        subtract(this, s, result);
     }
 }

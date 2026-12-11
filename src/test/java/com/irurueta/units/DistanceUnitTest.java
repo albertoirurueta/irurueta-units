@@ -19,10 +19,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link DistanceUnit}.
+ */
 class DistanceUnitTest {
 
+    /**
+     * Checks that every unit maps to its expected unit system.
+     */
     @Test
-    void testGetUnitSystem() {
+    void getUnitSystem_whenValidUnit_returnsExpectedSystem() {
         assertEquals(UnitSystem.METRIC, DistanceUnit.getUnitSystem(DistanceUnit.MILLIMETER));
         assertEquals(UnitSystem.METRIC, DistanceUnit.getUnitSystem(DistanceUnit.CENTIMETER));
         assertEquals(UnitSystem.METRIC, DistanceUnit.getUnitSystem(DistanceUnit.METER));
@@ -31,13 +37,21 @@ class DistanceUnitTest {
         assertEquals(UnitSystem.IMPERIAL, DistanceUnit.getUnitSystem(DistanceUnit.FOOT));
         assertEquals(UnitSystem.IMPERIAL, DistanceUnit.getUnitSystem(DistanceUnit.YARD));
         assertEquals(UnitSystem.IMPERIAL, DistanceUnit.getUnitSystem(DistanceUnit.MILE));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void getUnitSystem_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> DistanceUnit.getUnitSystem(null));
     }
 
+    /**
+     * Checks that metric units are metric and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetMetricUnits() {
+    void getMetricUnits_whenCalled_returnsOnlyMetricUnits() {
         final var metricUnits = DistanceUnit.getMetricUnits();
         final var imperialUnits = DistanceUnit.getImperialUnits();
 
@@ -49,8 +63,11 @@ class DistanceUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, DistanceUnit.values().length);
     }
 
+    /**
+     * Checks that imperial units are imperial and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetImperialUnits() {
+    void getImperialUnits_whenCalled_returnsOnlyImperialUnits() {
         final var metricUnits = DistanceUnit.getMetricUnits();
         final var imperialUnits = DistanceUnit.getImperialUnits();
 
@@ -62,8 +79,11 @@ class DistanceUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, DistanceUnit.values().length);
     }
 
+    /**
+     * Checks metric detection for every unit.
+     */
     @Test
-    void testIsMetric() {
+    void isMetric_whenValidUnit_returnsExpectedResult() {
         assertTrue(DistanceUnit.isMetric(DistanceUnit.MILLIMETER));
         assertTrue(DistanceUnit.isMetric(DistanceUnit.CENTIMETER));
         assertTrue(DistanceUnit.isMetric(DistanceUnit.METER));
@@ -72,13 +92,21 @@ class DistanceUnitTest {
         assertFalse(DistanceUnit.isMetric(DistanceUnit.FOOT));
         assertFalse(DistanceUnit.isMetric(DistanceUnit.YARD));
         assertFalse(DistanceUnit.isMetric(DistanceUnit.MILE));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isMetric_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> DistanceUnit.isMetric(null));
     }
 
+    /**
+     * Checks imperial detection for every unit.
+     */
     @Test
-    void testIsImperial() {
+    void isImperial_whenValidUnit_returnsExpectedResult() {
         assertFalse(DistanceUnit.isImperial(DistanceUnit.MILLIMETER));
         assertFalse(DistanceUnit.isImperial(DistanceUnit.CENTIMETER));
         assertFalse(DistanceUnit.isImperial(DistanceUnit.METER));
@@ -87,8 +115,13 @@ class DistanceUnitTest {
         assertTrue(DistanceUnit.isImperial(DistanceUnit.FOOT));
         assertTrue(DistanceUnit.isImperial(DistanceUnit.YARD));
         assertTrue(DistanceUnit.isImperial(DistanceUnit.MILE));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isImperial_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> DistanceUnit.isImperial(null));
     }
 }

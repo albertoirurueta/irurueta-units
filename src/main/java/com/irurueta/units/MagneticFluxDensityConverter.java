@@ -73,20 +73,6 @@ public final class MagneticFluxDensityConverter {
     }
 
     /**
-     * Converts a magnetic flux density to requested output unit.
-     *
-     * @param input      input magnetic flux density to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted magnetic flux density.
-     */
-    public static MagneticFluxDensity convertAndReturnNew(
-            final MagneticFluxDensity input, final MagneticFluxDensityUnit outputUnit) {
-        final var result = new MagneticFluxDensity();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a magnetic flux density to requested output unit.
      *
      * @param magneticFluxDensity input magnetic flux density to be converted
@@ -159,6 +145,20 @@ public final class MagneticFluxDensityConverter {
             case GIGATESLA -> teslaToGigaTesla(tesla);
             default -> tesla;
         };
+    }
+
+    /**
+     * Converts a magnetic flux density to requested output unit.
+     *
+     * @param input      input magnetic flux density to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted magnetic flux density.
+     */
+    public static MagneticFluxDensity convertAndReturnNew(
+            final MagneticFluxDensity input, final MagneticFluxDensityUnit outputUnit) {
+        final var result = new MagneticFluxDensity();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

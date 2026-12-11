@@ -115,68 +115,6 @@ public class AngularAcceleration extends Measurement<AngularAccelerationUnit> {
     }
 
     /**
-     * Adds two angular accelerations.
-     *
-     * @param arg1 1st argument.
-     * @param arg2 2nd argument.
-     * @param unit unit of returned angular acceleration.
-     * @return a new instance containing result.
-     */
-    public static AngularAcceleration addAndReturnNew(
-            final AngularAcceleration arg1, final AngularAcceleration arg2, final AngularAccelerationUnit unit) {
-        final var result = new AngularAcceleration();
-        result.setUnit(unit);
-        add(arg1, arg2, result);
-        return result;
-    }
-
-    /**
-     * Adds provided angular acceleration value and unit and returns a new angular
-     * acceleration instance using provided unit.
-     *
-     * @param value      value to be added.
-     * @param unit       unit of value to be added.
-     * @param resultUnit unit of returned angular acceleration.
-     * @return a new angular acceleration containing result.
-     */
-    public AngularAcceleration addAndReturnNew(
-            final double value, final AngularAccelerationUnit unit, final AngularAccelerationUnit resultUnit) {
-        final AngularAcceleration result = new AngularAcceleration();
-        result.setUnit(resultUnit);
-        result.setValue(add(getValue().doubleValue(), getUnit(), value, unit, resultUnit));
-        return result;
-    }
-
-    /**
-     * Adds provided angular acceleration value and unit and returns a new angular
-     * acceleration instance using provided unit.
-     *
-     * @param value      value to be added.
-     * @param unit       unit of value to be added.
-     * @param resultUnit unit of returned angular acceleration.
-     * @return a new angular acceleration containing result.
-     */
-    public AngularAcceleration addAndReturnNew(
-            final Number value, final AngularAccelerationUnit unit, final AngularAccelerationUnit resultUnit) {
-        final var result = new AngularAcceleration();
-        result.setUnit(resultUnit);
-        result.setValue(add(getValue(), getUnit(), value, unit, resultUnit));
-        return result;
-    }
-
-    /**
-     * Adds provided angular acceleration to current instance and returns a new angular
-     * acceleration.
-     *
-     * @param a    angular acceleration to be added.
-     * @param unit unit of returned angular acceleration.
-     * @return a new angular acceleration containing result.
-     */
-    public AngularAcceleration addAndReturnNew(final AngularAcceleration a, final AngularAccelerationUnit unit) {
-        return addAndReturnNew(this, a, unit);
-    }
-
-    /**
      * Adds provided angular acceleration value and unit and updates current angular
      * acceleration instance.
      *
@@ -216,6 +154,68 @@ public class AngularAcceleration extends Measurement<AngularAccelerationUnit> {
      */
     public void add(final AngularAcceleration a, final AngularAcceleration result) {
         add(this, a, result);
+    }
+
+    /**
+     * Adds two angular accelerations.
+     *
+     * @param arg1 1st argument.
+     * @param arg2 2nd argument.
+     * @param unit unit of returned angular acceleration.
+     * @return a new instance containing result.
+     */
+    public static AngularAcceleration addAndReturnNew(
+            final AngularAcceleration arg1, final AngularAcceleration arg2, final AngularAccelerationUnit unit) {
+        final var result = new AngularAcceleration();
+        result.setUnit(unit);
+        add(arg1, arg2, result);
+        return result;
+    }
+
+    /**
+     * Adds provided angular acceleration value and unit and returns a new angular
+     * acceleration instance using provided unit.
+     *
+     * @param value      value to be added.
+     * @param unit       unit of value to be added.
+     * @param resultUnit unit of returned angular acceleration.
+     * @return a new angular acceleration containing result.
+     */
+    public AngularAcceleration addAndReturnNew(
+            final double value, final AngularAccelerationUnit unit, final AngularAccelerationUnit resultUnit) {
+        final var result = new AngularAcceleration();
+        result.setUnit(resultUnit);
+        result.setValue(add(getValue().doubleValue(), getUnit(), value, unit, resultUnit));
+        return result;
+    }
+
+    /**
+     * Adds provided angular acceleration value and unit and returns a new angular
+     * acceleration instance using provided unit.
+     *
+     * @param value      value to be added.
+     * @param unit       unit of value to be added.
+     * @param resultUnit unit of returned angular acceleration.
+     * @return a new angular acceleration containing result.
+     */
+    public AngularAcceleration addAndReturnNew(
+            final Number value, final AngularAccelerationUnit unit, final AngularAccelerationUnit resultUnit) {
+        final var result = new AngularAcceleration();
+        result.setUnit(resultUnit);
+        result.setValue(add(getValue(), getUnit(), value, unit, resultUnit));
+        return result;
+    }
+
+    /**
+     * Adds provided angular acceleration to current instance and returns a new angular
+     * acceleration.
+     *
+     * @param a    angular acceleration to be added.
+     * @param unit unit of returned angular acceleration.
+     * @return a new angular acceleration containing result.
+     */
+    public AngularAcceleration addAndReturnNew(final AngularAcceleration a, final AngularAccelerationUnit unit) {
+        return addAndReturnNew(this, a, unit);
     }
 
     /**
@@ -265,6 +265,48 @@ public class AngularAcceleration extends Measurement<AngularAccelerationUnit> {
             final AngularAcceleration arg1, final AngularAcceleration arg2,
             final AngularAcceleration result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided angular acceleration value and unit and updates current
+     * angular acceleration instance.
+     *
+     * @param value angular acceleration value to be subtracted.
+     * @param unit  unit of angular acceleration value.
+     */
+    public void subtract(final double value, final AngularAccelerationUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided angular acceleration value and unit and updates current
+     * angular acceleration instance.
+     *
+     * @param value angular acceleration to be subtracted.
+     * @param unit  unit of angular acceleration value.
+     */
+    public void subtract(final Number value, final AngularAccelerationUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided angular acceleration and updates current angular acceleration.
+     *
+     * @param a angular acceleration to be subtracted.
+     */
+    public void subtract(final AngularAcceleration a) {
+        subtract(this, a, this);
+    }
+
+    /**
+     * Subtracts provided angular acceleration and stores the result into provided
+     * angular acceleration.
+     *
+     * @param a      angular acceleration to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final AngularAcceleration a, final AngularAcceleration result) {
+        subtract(this, a, result);
     }
 
     /**
@@ -329,47 +371,5 @@ public class AngularAcceleration extends Measurement<AngularAccelerationUnit> {
      */
     public AngularAcceleration subtractAndReturnNew(final AngularAcceleration a, final AngularAccelerationUnit unit) {
         return subtractAndReturnNew(this, a, unit);
-    }
-
-    /**
-     * Subtracts provided angular acceleration value and unit and updates current
-     * angular acceleration instance.
-     *
-     * @param value angular acceleration value to be subtracted.
-     * @param unit  unit of angular acceleration value.
-     */
-    public void subtract(final double value, final AngularAccelerationUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided angular acceleration value and unit and updates current
-     * angular acceleration instance.
-     *
-     * @param value angular acceleration to be subtracted.
-     * @param unit  unit of angular acceleration value.
-     */
-    public void subtract(final Number value, final AngularAccelerationUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided angular acceleration and updates current angular acceleration.
-     *
-     * @param a angular acceleration to be subtracted.
-     */
-    public void subtract(final AngularAcceleration a) {
-        subtract(this, a, this);
-    }
-
-    /**
-     * Subtracts provided angular acceleration and stores the result into provided
-     * angular acceleration.
-     *
-     * @param a      angular acceleration to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final AngularAcceleration a, final AngularAcceleration result) {
-        subtract(this, a, result);
     }
 }

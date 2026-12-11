@@ -3,6 +3,12 @@
 
 NOTE: This documentation was generated with the assistance of AI. Please report any inaccuracies.
 
+== 1.4.2
+
+* 🐛 Formatters now use a pattern set with `setValueAndUnitFormatPattern` when appending to a `StringBuffer`, even if they had already formatted into one.
+* 🐛 Equal formatters now always have the same hash code; previously it changed after formatting into a `StringBuffer`.
+* ♻️ Code and tests follow the project's Java conventions, with no behavior or public API change.
+
 == 1.4.1
 
 * ✨ New measurement families: `Force`, `Pressure`, `Energy` and `Power`, each with its unit enum, measurement class, converter and formatter.

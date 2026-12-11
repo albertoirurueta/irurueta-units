@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Formatters now use a pattern set with `setValueAndUnitFormatPattern` when appending to a `StringBuffer`, even if they
+  had already formatted into one.
+- Equal formatters now always have the same hash code; previously it changed after formatting into a `StringBuffer`.
+
 ## [1.4.1] - 2026-11-12
 
 ### Added

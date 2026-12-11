@@ -893,4 +893,32 @@ class DistanceFormatterTest {
         assertEquals(DistanceFormatter.YARD, formatter.getUnitSymbol(DistanceUnit.YARD));
         assertEquals(DistanceFormatter.MILE, formatter.getUnitSymbol(DistanceUnit.MILE));
     }
+
+    /**
+     * Checks that a new pattern is also used when appending to a buffer after another pattern was already used.
+     */
+    @Test
+    void setValueAndUnitFormatPattern_whenBufferAlreadyFormatted_usesNewPattern() {
+        final var formatter = new DistanceFormatter(Locale.ENGLISH);
+        formatter.format(1, DistanceUnit.METER, new StringBuffer(), new FieldPosition(0));
+
+        formatter.setValueAndUnitFormatPattern("{1} {0}");
+
+        final var buffer = formatter.format(1, DistanceUnit.METER, new StringBuffer(), new FieldPosition(0));
+        assertEquals("m 1", buffer.toString());
+    }
+
+    /**
+     * Checks that equal formatters have the same hash code even if only one of them has formatted into a buffer.
+     */
+    @Test
+    void hashCode_whenBufferAlreadyFormatted_returnsSameHashCodeAsEqualFormatter() {
+        final var formatter1 = new DistanceFormatter(Locale.ENGLISH);
+        final var formatter2 = new DistanceFormatter(Locale.ENGLISH);
+
+        formatter1.format(1, DistanceUnit.METER, new StringBuffer(), new FieldPosition(0));
+
+        assertEquals(formatter1, formatter2);
+        assertEquals(formatter1.hashCode(), formatter2.hashCode());
+    }
 }

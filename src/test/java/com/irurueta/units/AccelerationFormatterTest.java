@@ -236,7 +236,7 @@ class AccelerationFormatterTest {
         final var buffer1 = new StringBuffer();
         assertEquals("5,5 m/s²",
                 formatter.format(new BigDecimal(VALUE), AccelerationUnit.METERS_PER_SQUARED_SECOND, buffer1,
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
 
         final var buffer2 = new StringBuffer();
         assertEquals("5,5 g₀", formatter.format(new BigDecimal(VALUE), AccelerationUnit.G, buffer2,
@@ -245,7 +245,7 @@ class AccelerationFormatterTest {
         final var buffer3 = new StringBuffer();
         assertEquals("5,5 ft/s²",
                 formatter.format(new BigDecimal(VALUE), AccelerationUnit.FEET_PER_SQUARED_SECOND, buffer3,
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
     }
 
     /**
@@ -303,7 +303,7 @@ class AccelerationFormatterTest {
         final var buffer1 = new StringBuffer();
         assertEquals("5,5 m/s²",
                 formatter.format(new Acceleration(VALUE, AccelerationUnit.METERS_PER_SQUARED_SECOND), buffer1,
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
 
         final var buffer2 = new StringBuffer();
         assertEquals("5,5 g₀", formatter.format(new Acceleration(VALUE, AccelerationUnit.G), buffer2,
@@ -312,7 +312,7 @@ class AccelerationFormatterTest {
         final var buffer3 = new StringBuffer();
         assertEquals("5,5 ft/s²",
                 formatter.format(new Acceleration(VALUE, AccelerationUnit.FEET_PER_SQUARED_SECOND), buffer3,
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
     }
 
     /**

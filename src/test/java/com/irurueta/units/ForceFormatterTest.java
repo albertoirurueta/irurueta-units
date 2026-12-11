@@ -609,8 +609,9 @@ class ForceFormatterTest {
     void parse_whenValidSource_returnsValueAndUnit() throws ParseException, UnknownUnitException {
         final var formatter = new ForceFormatter(SPAIN);
 
-        final var expectedUnits = new ForceUnit[]{ForceUnit.NEWTON, ForceUnit.KILONEWTON, ForceUnit.POUND_FORCE,
-                ForceUnit.DYNE, ForceUnit.KILOGRAM_FORCE};
+        final var expectedUnits = new ForceUnit[]{
+            ForceUnit.NEWTON, ForceUnit.KILONEWTON, ForceUnit.POUND_FORCE, ForceUnit.DYNE, ForceUnit.KILOGRAM_FORCE
+        };
         for (final var unit : expectedUnits) {
             final var force = formatter.parse("5,5 " + formatter.getUnitSymbol(unit));
 

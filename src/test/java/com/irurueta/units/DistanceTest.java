@@ -267,7 +267,7 @@ class DistanceTest {
      */
     @Test
     void add_whenTwoDoublesAndResultUnit_returnsSum() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -283,7 +283,7 @@ class DistanceTest {
      */
     @Test
     void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -299,7 +299,7 @@ class DistanceTest {
      */
     @Test
     void add_whenTwoDistancesAndResult_storesSumInResult() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -325,7 +325,7 @@ class DistanceTest {
      */
     @Test
     void add_whenDoubleValueAndUnit_addsToInstance() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -343,7 +343,7 @@ class DistanceTest {
      */
     @Test
     void add_whenBigDecimalValueAndUnit_addsToInstance() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -361,7 +361,7 @@ class DistanceTest {
      */
     @Test
     void add_whenDistance_addsToInstance() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -383,7 +383,7 @@ class DistanceTest {
      */
     @Test
     void add_whenDistanceAndResult_storesSumInResult() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -409,7 +409,7 @@ class DistanceTest {
      */
     @Test
     void addAndReturnNew_whenTwoDistancesAndResultUnit_returnsNewSum() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -434,7 +434,7 @@ class DistanceTest {
      */
     @Test
     void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -455,7 +455,7 @@ class DistanceTest {
      */
     @Test
     void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -476,7 +476,7 @@ class DistanceTest {
      */
     @Test
     void addAndReturnNew_whenDistanceAndResultUnit_returnsNewSum() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -501,7 +501,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -517,7 +517,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -533,7 +533,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenTwoDistancesAndResult_storesDifferenceInResult() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -559,7 +559,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -577,7 +577,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -595,7 +595,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenDistance_subtractsFromInstance() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -617,7 +617,7 @@ class DistanceTest {
      */
     @Test
     void subtract_whenDistanceAndResult_storesDifferenceInResult() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -643,7 +643,7 @@ class DistanceTest {
      */
     @Test
     void subtractAndReturnNew_whenTwoDistancesAndResultUnit_returnsNewDifference() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -668,7 +668,7 @@ class DistanceTest {
      */
     @Test
     void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -689,7 +689,7 @@ class DistanceTest {
      */
     @Test
     void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
@@ -710,7 +710,7 @@ class DistanceTest {
      */
     @Test
     void subtractAndReturnNew_whenDistanceAndResultUnit_returnsNewDifference() {
-                final var r = new Random();
+        final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 

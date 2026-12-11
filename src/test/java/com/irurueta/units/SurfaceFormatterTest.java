@@ -274,15 +274,15 @@ class SurfaceFormatterTest {
         final var formatter = new SurfaceFormatter(new Locale("es", "ES"));
         assertEquals("5,5 mm²",
                 formatter.format(new BigDecimal(VALUE), SurfaceUnit.SQUARE_MILLIMETER, new StringBuffer(),
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
         assertEquals("5,5 cm²",
                 formatter.format(new BigDecimal(VALUE), SurfaceUnit.SQUARE_CENTIMETER, new StringBuffer(),
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
         assertEquals("5,5 m²", formatter.format(new BigDecimal(VALUE), SurfaceUnit.SQUARE_METER, new StringBuffer(),
                 new FieldPosition(0)).toString());
         assertEquals("5,5 Km²",
                 formatter.format(new BigDecimal(VALUE), SurfaceUnit.SQUARE_KILOMETER, new StringBuffer(),
-                new FieldPosition(0)).toString());
+                    new FieldPosition(0)).toString());
         assertEquals("5,5 sq in", formatter.format(new BigDecimal(VALUE), SurfaceUnit.SQUARE_INCH, new StringBuffer(),
                 new FieldPosition(0)).toString());
         assertEquals("5,5 sq ft", formatter.format(new BigDecimal(VALUE), SurfaceUnit.SQUARE_FOOT, new StringBuffer(),

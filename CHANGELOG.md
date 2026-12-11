@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Code and tests now follow the project's Java conventions (member ordering, `var` for locals, test naming and
   Javadoc), with no behavior or public API change (GitHub issue #29).
 
+### Fixed
+
+- Formatters now use a pattern set with `setValueAndUnitFormatPattern` when appending to a `StringBuffer`, even if they
+  had already formatted into one.
+- Equal formatters now always have the same hash code; previously it changed after formatting into a `StringBuffer`.
+
 ## [1.4.1] - 2026-11-12
 
 ### Added

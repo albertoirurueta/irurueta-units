@@ -125,7 +125,7 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
      */
     @Override
     public int hashCode() {
-        return Objects.hash(numberFormat, format, locale, valueAndUnitFormatPattern);
+        return Objects.hash(numberFormat, locale, valueAndUnitFormatPattern);
     }
 
     /**
@@ -464,6 +464,8 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
             throw new IllegalArgumentException();
         }
         valueAndUnitFormatPattern = pattern;
+        // discard cached format, so that it is created again using the new pattern
+        format = null;
     }
 
     /**

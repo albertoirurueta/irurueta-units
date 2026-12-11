@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 Alberto Irurueta Carro (alberto@irurueta.com)
+ * Copyright (C) 2026 Alberto Irurueta Carro (alberto@irurueta.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,33 +21,71 @@ import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for {@link UnitLocale}.
+ */
 class UnitLocaleTest {
 
+    /**
+     * Language used in tests.
+     */
+    private static final String ENGLISH = "en";
+
+    /**
+     * Checks that the default unit system matches the default locale.
+     */
     @Test
-    void testGetDefault() {
+    void getDefault_whenDefaultLocale_returnsExpectedSystem() {
         final var defaultLocale = Locale.getDefault();
-        var isImperial = "US".equals(defaultLocale.getCountry()) ||
-                "LR".equals(defaultLocale.getCountry()) ||
-                "MM".equals(defaultLocale.getCountry());
+        final var isImperial = "US".equals(defaultLocale.getCountry())
+                || "LR".equals(defaultLocale.getCountry())
+                || "MM".equals(defaultLocale.getCountry());
 
         assertEquals(isImperial, UnitLocale.getDefault() == UnitSystem.IMPERIAL);
     }
 
+    /**
+     * Checks that the USA locale is imperial.
+     */
     @Test
-    void testGetFrom() {
-        var l = new Locale("en", UnitLocale.USA);
-        assertEquals(UnitSystem.IMPERIAL, UnitLocale.getFrom(l));
+    void getFrom_whenUsaLocale_returnsImperial() {
+        final var locale = new Locale(ENGLISH, UnitLocale.USA);
+        assertEquals(UnitSystem.IMPERIAL, UnitLocale.getFrom(locale));
+    }
 
-        l = new Locale("en", UnitLocale.LIBERIA);
-        assertEquals(UnitSystem.IMPERIAL, UnitLocale.getFrom(l));
+    /**
+     * Checks that the Liberia locale is imperial.
+     */
+    @Test
+    void getFrom_whenLiberiaLocale_returnsImperial() {
+        final var locale = new Locale(ENGLISH, UnitLocale.LIBERIA);
+        assertEquals(UnitSystem.IMPERIAL, UnitLocale.getFrom(locale));
+    }
 
-        l = new Locale("en", UnitLocale.BURMA);
-        assertEquals(UnitSystem.IMPERIAL, UnitLocale.getFrom(l));
+    /**
+     * Checks that the Burma locale is imperial.
+     */
+    @Test
+    void getFrom_whenBurmaLocale_returnsImperial() {
+        final var locale = new Locale(ENGLISH, UnitLocale.BURMA);
+        assertEquals(UnitSystem.IMPERIAL, UnitLocale.getFrom(locale));
+    }
 
-        l = new Locale("en", "GB");
-        assertEquals(UnitSystem.METRIC, UnitLocale.getFrom(l));
+    /**
+     * Checks that the United Kingdom locale is metric.
+     */
+    @Test
+    void getFrom_whenUnitedKingdomLocale_returnsMetric() {
+        final var locale = new Locale(ENGLISH, "GB");
+        assertEquals(UnitSystem.METRIC, UnitLocale.getFrom(locale));
+    }
 
-        l = new Locale("es", "ES");
-        assertEquals(UnitSystem.METRIC, UnitLocale.getFrom(l));
+    /**
+     * Checks that the Spanish locale is metric.
+     */
+    @Test
+    void getFrom_whenSpanishLocale_returnsMetric() {
+        final var locale = new Locale("es", "ES");
+        assertEquals(UnitSystem.METRIC, UnitLocale.getFrom(locale));
     }
 }

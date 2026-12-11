@@ -112,6 +112,46 @@ public class Distance extends Measurement<DistanceUnit> {
     }
 
     /**
+     * Adds provided distance value and unit and updates current distance instance.
+     *
+     * @param value distance value to be added.
+     * @param unit  unit of distance value.
+     */
+    public void add(final double value, final DistanceUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided distance value and unit and updates current distance instance.
+     *
+     * @param value distance value to be added.
+     * @param unit  unit of distance value.
+     */
+    public void add(final Number value, final DistanceUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided distance and updates current distance.
+     *
+     * @param distance distance to be added.
+     */
+    public void add(final Distance distance) {
+        add(this, distance, this);
+    }
+
+    /**
+     * Adds provided distance and stores the result into provided
+     * distance.
+     *
+     * @param d      distance to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Distance d, final Distance result) {
+        add(this, d, result);
+    }
+
+    /**
      * Adds two distances.
      *
      * @param arg1 1st argument.
@@ -174,46 +214,6 @@ public class Distance extends Measurement<DistanceUnit> {
     }
 
     /**
-     * Adds provided distance value and unit and updates current distance instance.
-     *
-     * @param value distance value to be added.
-     * @param unit  unit of distance value.
-     */
-    public void add(final double value, final DistanceUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided distance value and unit and updates current distance instance.
-     *
-     * @param value distance value to be added.
-     * @param unit  unit of distance value.
-     */
-    public void add(final Number value, final DistanceUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided distance and updates current distance.
-     *
-     * @param distance distance to be added.
-     */
-    public void add(final Distance distance) {
-        add(this, distance, this);
-    }
-
-    /**
-     * Adds provided distance and stores the result into provided
-     * distance.
-     *
-     * @param d      distance to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Distance d, final Distance result) {
-        add(this, d, result);
-    }
-
-    /**
      * Subtracts two distance values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -259,6 +259,46 @@ public class Distance extends Measurement<DistanceUnit> {
     public static void subtract(
             final Distance arg1, final Distance arg2, final Distance result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided distance value and unit and updates current distance instance.
+     *
+     * @param value distance value to be subtracted.
+     * @param unit  unit of distance value.
+     */
+    public void subtract(final double value, final DistanceUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided distance value and unit and updates current distance instance.
+     *
+     * @param value distance value to be subtracted.
+     * @param unit  unit of distance value.
+     */
+    public void subtract(final Number value, final DistanceUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided distance and updates current distance.
+     *
+     * @param distance distance to be subtracted.
+     */
+    public void subtract(final Distance distance) {
+        subtract(this, distance, this);
+    }
+
+    /**
+     * Subtracts provided distance and stores the result into provided
+     * distance.
+     *
+     * @param d      distance to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Distance d, final Distance result) {
+        subtract(this, d, result);
     }
 
     /**
@@ -321,45 +361,5 @@ public class Distance extends Measurement<DistanceUnit> {
      */
     public Distance subtractAndReturnNew(final Distance d, final DistanceUnit unit) {
         return subtractAndReturnNew(this, d, unit);
-    }
-
-    /**
-     * Subtracts provided distance value and unit and updates current distance instance.
-     *
-     * @param value distance value to be subtracted.
-     * @param unit  unit of distance value.
-     */
-    public void subtract(final double value, final DistanceUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided distance value and unit and updates current distance instance.
-     *
-     * @param value distance value to be subtracted.
-     * @param unit  unit of distance value.
-     */
-    public void subtract(final Number value, final DistanceUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided distance and updates current distance.
-     *
-     * @param distance distance to be subtracted.
-     */
-    public void subtract(final Distance distance) {
-        subtract(this, distance, this);
-    }
-
-    /**
-     * Subtracts provided distance and stores the result into provided
-     * distance.
-     *
-     * @param d      distance to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Distance d, final Distance result) {
-        subtract(this, d, result);
     }
 }

@@ -22,32 +22,88 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for {@link SurfaceConverter}.
+ */
 class SurfaceConverterTest {
 
+    /**
+     * Square meters in one square millimeter.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_MILLIMETER =
             DistanceConverter.METERS_PER_MILLIMETER * DistanceConverter.METERS_PER_MILLIMETER;
+
+    /**
+     * Square meters in one square centimeter.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_CENTIMETER =
             DistanceConverter.METERS_PER_CENTIMETER * DistanceConverter.METERS_PER_CENTIMETER;
+
+    /**
+     * Square meters in one square kilometer.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_KILOMETER =
             DistanceConverter.METERS_PER_KILOMETER * DistanceConverter.METERS_PER_KILOMETER;
+
+    /**
+     * Square meters in one square inch.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_INCH =
             DistanceConverter.METERS_PER_INCH * DistanceConverter.METERS_PER_INCH;
+
+    /**
+     * Square meters in one square foot.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_FOOT =
             DistanceConverter.METERS_PER_FOOT * DistanceConverter.METERS_PER_FOOT;
+
+    /**
+     * Square meters in one square yard.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_YARD =
             DistanceConverter.METERS_PER_YARD * DistanceConverter.METERS_PER_YARD;
+
+    /**
+     * Square meters in one square mile.
+     */
     private static final double SQUARE_METERS_PER_SQUARE_MILE =
             DistanceConverter.METERS_PER_MILE * DistanceConverter.METERS_PER_MILE;
+
+    /**
+     * Square meters in one centiare.
+     */
     private static final double SQUARE_METERS_PER_CENTIARE = 1.0;
+
+    /**
+     * Square meters in one are.
+     */
     private static final double SQUARE_METERS_PER_ARE = 100.0;
+
+    /**
+     * Square meters in one decare.
+     */
     private static final double SQUARE_METERS_PER_DECARE = 1000.0;
+
+    /**
+     * Square meters in one hectare.
+     */
     private static final double SQUARE_METERS_PER_HECTARE = 10000.0;
+
+    /**
+     * Square meters in one acre.
+     */
     private static final double SQUARE_METERS_PER_ACRE = 4046.8564224;
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Checks conversion between square meters and square millimeters in both directions.
+     */
     @Test
-    void testSquareMetersSquareMillimeters() {
+    void squareMeterToSquareMillimeter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_MILLIMETER,
@@ -56,8 +112,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareMillimeterToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and square centimeters in both directions.
+     */
     @Test
-    void testSquareMetersSquareCentimeters() {
+    void squareMeterToSquareCentimeter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_CENTIMETER,
@@ -66,8 +125,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareCentimeterToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and square kilometers in both directions.
+     */
     @Test
-    void testSquareMetersSquareKilometers() {
+    void squareMeterToSquareKilometer_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_KILOMETER,
@@ -76,8 +138,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareKilometerToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and square inches in both directions.
+     */
     @Test
-    void testSquareMetersSquareInches() {
+    void squareMeterToSquareInch_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_INCH,
@@ -86,8 +151,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareInchToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and square feet in both directions.
+     */
     @Test
-    void testSquareMetersSquareFeet() {
+    void squareMeterToSquareFoot_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_FOOT,
@@ -96,8 +164,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareFootToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and square yards in both directions.
+     */
     @Test
-    void testSquareMetersSquareYards() {
+    void squareMeterToSquareYard_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_YARD,
@@ -106,8 +177,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareYardToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and square miles in both directions.
+     */
     @Test
-    void testSquareMetersSquareMiles() {
+    void squareMeterToSquareMile_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_SQUARE_MILE,
@@ -116,8 +190,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.squareMileToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and centiares in both directions.
+     */
     @Test
-    void testSquareMetersCentiares() {
+    void squareMeterToCentiare_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_CENTIARE,
@@ -126,8 +203,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.centiareToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and ares in both directions.
+     */
     @Test
-    void testSquareMetersAres() {
+    void squareMeterToAre_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_ARE,
@@ -136,8 +216,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.areToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and decares in both directions.
+     */
     @Test
-    void testSquareMetersDecares() {
+    void squareMeterToDecare_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_DECARE,
@@ -146,8 +229,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.decareToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and hectares in both directions.
+     */
     @Test
-    void testSquareMetersHectares() {
+    void squareMeterToHectare_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_HECTARE,
@@ -156,8 +242,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.hectareToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between square meters and acres in both directions.
+     */
     @Test
-    void testSquareMetersAcres() {
+    void squareMeterToAcre_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SQUARE_METERS_PER_ACRE,
@@ -166,8 +255,11 @@ class SurfaceConverterTest {
                 SurfaceConverter.acreToSquareMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion of a double value from square millimeter to every unit.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValueFromSquareMillimeter_returnsConvertedValue() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue,
@@ -207,6 +299,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILLIMETER, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareMillimeterToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILLIMETER, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square centimeter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareCentimeter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareCentimeterToSquareMeter(inputValue)),
@@ -243,6 +343,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_CENTIMETER, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareCentimeterToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_CENTIMETER, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square meter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareMeter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(inputValue),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_METER, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -270,6 +378,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_METER, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(inputValue),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_METER, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square kilometer to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareKilometer_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareKilometerToSquareMeter(inputValue)),
@@ -307,6 +423,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_KILOMETER, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareKilometerToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_KILOMETER, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square inch to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareInch_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareInchToSquareMeter(inputValue)),
@@ -337,6 +461,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_INCH, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareInchToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_INCH, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square foot to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareFoot_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareFootToSquareMeter(inputValue)),
@@ -367,6 +499,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_FOOT, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareFootToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_FOOT, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square yard to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareYard_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareYardToSquareMeter(inputValue)),
@@ -397,6 +537,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_YARD, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareYardToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_YARD, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from square mile to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSquareMile_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareMileToSquareMeter(inputValue)),
@@ -429,7 +577,6 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILE, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareMileToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILE, SurfaceUnit.ACRE), ERROR);
-
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(
                 SurfaceConverter.squareMileToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILE, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -459,6 +606,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILE, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.squareMileToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILE, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from centiare to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCentiare_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(SurfaceConverter.squareMeterToCentiare(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.CENTIARE, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -486,6 +641,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.CENTIARE, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.centiareToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.CENTIARE, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from are to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromAre_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(SurfaceConverter.areToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.ARE, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -512,6 +675,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.ARE, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.areToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.ARE, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from decare to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromDecare_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(SurfaceConverter.decareToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.DECARE, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -539,6 +710,14 @@ class SurfaceConverterTest {
                 SurfaceConverter.convert(inputValue, SurfaceUnit.DECARE, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.decareToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.DECARE, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from hectare to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromHectare_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(SurfaceConverter.hectareToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.HECTARE, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -565,6 +744,14 @@ class SurfaceConverterTest {
         assertEquals(inputValue, SurfaceConverter.convert(inputValue, SurfaceUnit.HECTARE, SurfaceUnit.HECTARE), ERROR);
         assertEquals(SurfaceConverter.squareMeterToAcre(SurfaceConverter.hectareToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.HECTARE, SurfaceUnit.ACRE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a double value from acre to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromAcre_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(SurfaceConverter.squareMeterToSquareMillimeter(SurfaceConverter.acreToSquareMeter(inputValue)),
                 SurfaceConverter.convert(inputValue, SurfaceUnit.ACRE, SurfaceUnit.SQUARE_MILLIMETER), ERROR);
@@ -593,16 +780,22 @@ class SurfaceConverterTest {
         assertEquals(inputValue, SurfaceConverter.convert(inputValue, SurfaceUnit.ACRE, SurfaceUnit.ACRE), ERROR);
     }
 
+    /**
+     * Checks that converting a BigDecimal between identical units returns the same value.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenBigDecimalValueAndSameUnit_returnsSameValue() {
         final var inputValue = BigDecimal.valueOf(new Random().nextDouble());
 
         assertEquals(inputValue.doubleValue(), SurfaceConverter.convert(inputValue, SurfaceUnit.SQUARE_MILLIMETER,
                         SurfaceUnit.SQUARE_MILLIMETER).doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a surface is converted into an output surface using the provided unit.
+     */
     @Test
-    void testConvertSurface() {
+    void convert_whenSurfaceAndOutputUnit_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputSurface = new Surface(value, SurfaceUnit.SQUARE_METER);
 
@@ -618,8 +811,11 @@ class SurfaceConverterTest {
                 outputSurface.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a surface is converted in place to the provided unit.
+     */
     @Test
-    void testConvertAndUpdateSurface() {
+    void convert_whenSurfaceAndUnit_updatesSurfaceInPlace() {
         final var value = new Random().nextDouble();
         final var surface = new Surface(value, SurfaceUnit.SQUARE_METER);
 
@@ -631,12 +827,17 @@ class SurfaceConverterTest {
                 surface.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a surface is converted into an output surface using the unit of the output surface.
+     */
     @Test
-    void testConvertAndReturnNewSurface() {
+    void convert_whenInputAndOutputSurface_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputSurface = new Surface(value, SurfaceUnit.SQUARE_METER);
 
-        final var outputSurface = SurfaceConverter.convertAndReturnNew(inputSurface, SurfaceUnit.SQUARE_KILOMETER);
+        final var outputSurface = new Surface();
+        outputSurface.setUnit(SurfaceUnit.SQUARE_KILOMETER);
+        SurfaceConverter.convert(inputSurface, outputSurface);
 
         // check
         assertEquals(value, inputSurface.getValue().doubleValue(), 0.0);
@@ -647,14 +848,15 @@ class SurfaceConverterTest {
                 outputSurface.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a new converted surface is returned leaving the input untouched.
+     */
     @Test
-    void testConvertToOutputSurfaceUnit() {
+    void convertAndReturnNew_whenSurfaceAndUnit_returnsNewConvertedSurface() {
         final var value = new Random().nextDouble();
         final var inputSurface = new Surface(value, SurfaceUnit.SQUARE_METER);
 
-        final var outputSurface = new Surface();
-        outputSurface.setUnit(SurfaceUnit.SQUARE_KILOMETER);
-        SurfaceConverter.convert(inputSurface, outputSurface);
+        final var outputSurface = SurfaceConverter.convertAndReturnNew(inputSurface, SurfaceUnit.SQUARE_KILOMETER);
 
         // check
         assertEquals(value, inputSurface.getValue().doubleValue(), 0.0);

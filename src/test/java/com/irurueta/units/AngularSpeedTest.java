@@ -23,117 +23,250 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link AngularSpeed}.
+ */
 class AngularSpeedTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var s = new AngularSpeed();
+    /**
+     * Radians in one degree.
+     */
+    private static final double RADIANS_PER_DEGREE = Math.PI / 180.0;
 
-        // check
+    /**
+     * Angular speed value used to build instances in constructor and setter tests.
+     */
+    private static final int SPEED_VALUE = 323;
+
+    /**
+     * Value used when replacing the value of an existing angular speed.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance by which two values considered equal differ.
+     */
+    private static final double TOLERANCE_FRACTION = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var s = new AngularSpeed();
+
         assertNull(s.getValue());
         assertNull(s.getUnit());
-
-        // test constructor with value and unit
-        s = new AngularSpeed(323, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        // check
-        assertEquals(323, s.getValue());
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s.getUnit());
-
-        // force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class,
-                () -> new AngularSpeed(null, AngularSpeedUnit.DEGREES_PER_SECOND));
-        assertThrows(IllegalArgumentException.class, () -> new AngularSpeed(323, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var s = new AngularSpeed(SPEED_VALUE, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        assertEquals(SPEED_VALUE, s.getValue());
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new AngularSpeed(null, AngularSpeedUnit.DEGREES_PER_SECOND));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new AngularSpeed(SPEED_VALUE, null));
+    }
+
+    /**
+     * Checks that angular speeds with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s2 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        assertEquals(s1, s2);
+    }
+
+    /**
+     * Checks that angular speeds with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s3 = new AngularSpeed(value + 1.0, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s4 = new AngularSpeed(value, AngularSpeedUnit.RADIANS_PER_SECOND);
 
-        assertEquals(s1, s2);
         assertNotEquals(s1, s3);
         assertNotEquals(s1, s4);
+    }
+
+    /**
+     * Checks that an angular speed is not equal to null or to an object of a different type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
 
         assertNotEquals(null, s1);
         assertNotEquals(s1, new Object());
     }
 
+    /**
+     * Checks that equal angular speeds have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualAngularSpeeds_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s2 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s3 = new AngularSpeed(value + 1.0, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s4 = new AngularSpeed(value, AngularSpeedUnit.RADIANS_PER_SECOND);
 
         assertEquals(s1.hashCode(), s1.hashCode());
         assertEquals(s1.hashCode(), s2.hashCode());
+    }
+
+    /**
+     * Checks that angular speeds with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s3 = new AngularSpeed(value + 1.0, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s4 = new AngularSpeed(value, AngularSpeedUnit.RADIANS_PER_SECOND);
+
         assertNotEquals(s1.hashCode(), s3.hashCode());
         assertNotEquals(s1.hashCode(), s4.hashCode());
     }
 
+    /**
+     * Checks that angular speeds that differ less than the tolerance are equal, including after unit conversion.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s2 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s3 = new AngularSpeed(value + 0.5 * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s4 = new AngularSpeed(value, AngularSpeedUnit.RADIANS_PER_SECOND);
-        final var s5 = new AngularSpeed(value * Math.PI / 180.0, AngularSpeedUnit.RADIANS_PER_SECOND);
+        final var s3 = new AngularSpeed(value + TOLERANCE_FRACTION * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s5 = new AngularSpeed(value * RADIANS_PER_DEGREE, AngularSpeedUnit.RADIANS_PER_SECOND);
 
         assertTrue(s1.equals(s1, 0.0));
         assertTrue(s1.equals(s2, 0.0));
-        assertFalse(s1.equals(s3, 0.0));
         assertTrue(s1.equals(s3, ERROR));
-        assertFalse(s1.equals(s4, ERROR));
         assertTrue(s1.equals(s5, ERROR));
+    }
+
+    /**
+     * Checks that angular speeds that differ more than the tolerance are not equal.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s3 = new AngularSpeed(value + TOLERANCE_FRACTION * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s4 = new AngularSpeed(value, AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertFalse(s1.equals(s3, 0.0));
+        assertFalse(s1.equals(s4, ERROR));
+    }
+
+    /**
+     * Checks that comparing with a null angular speed using a tolerance returns false.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var s1 = new AngularSpeed(new Random().nextDouble(), AngularSpeedUnit.DEGREES_PER_SECOND);
 
         assertFalse(s1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the value provided at construction is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var s = new AngularSpeed(1, AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
         assertEquals(1, s.getValue());
+    }
 
-        // set new value
-        s.setValue(2.5);
+    /**
+     * Checks that a valid value replaces the current one.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var s = new AngularSpeed(1, AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
-        assertEquals(2.5, s.getValue());
+        s.setValue(NEW_VALUE);
 
-        // force IllegalArgumentException
+        assertEquals(NEW_VALUE, s.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var s = new AngularSpeed(1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
         assertThrows(IllegalArgumentException.class, () -> s.setValue(null));
     }
 
+    /**
+     * Checks that the unit provided at construction is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var s = new AngularSpeed(1, AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a valid unit replaces the current one.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var s = new AngularSpeed(1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
         s.setUnit(AngularSpeedUnit.RADIANS_PER_SECOND);
 
-        // check
         assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, s.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var s = new AngularSpeed(1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
         assertThrows(IllegalArgumentException.class, () -> s.setUnit(null));
     }
 
+    /**
+     * Checks that two double values are added and the sum is returned in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -141,12 +274,14 @@ class AngularSpeedTest {
         final var result = AngularSpeed.add(value1, AngularSpeedUnit.DEGREES_PER_SECOND,
                 value2, AngularSpeedUnit.DEGREES_PER_SECOND, AngularSpeedUnit.RADIANS_PER_SECOND);
 
-        // check
-        assertEquals((value1 + value2) * Math.PI / 180.0, result, ERROR);
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are added and the sum is returned in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -154,12 +289,14 @@ class AngularSpeedTest {
         final var result = AngularSpeed.add(new BigDecimal(value1), AngularSpeedUnit.DEGREES_PER_SECOND,
                 new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND, AngularSpeedUnit.RADIANS_PER_SECOND);
 
-        // check
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.doubleValue(), ERROR);
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that the sum of two angular speeds is stored in the result without modifying the operands.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoAngularSpeedsAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -170,7 +307,6 @@ class AngularSpeedTest {
         final var result = new AngularSpeed(0.0, AngularSpeedUnit.RADIANS_PER_SECOND);
         AngularSpeed.add(s1, s2, result);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1, s1.getValue().doubleValue(), 0.0);
 
@@ -178,93 +314,14 @@ class AngularSpeedTest {
         assertEquals(value2, s2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Adds a double value to this instance in its own unit.
+     */
     @Test
-    void testAddAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = AngularSpeed.addAndReturnNew(s1, s2, AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
-        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = s1.addAndReturnNew(value2, AngularSpeedUnit.DEGREES_PER_SECOND,
-                AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = s1.addAndReturnNew(new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND,
-                AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = s1.addAndReturnNew(s2, AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
-        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -273,13 +330,15 @@ class AngularSpeedTest {
 
         s1.add(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1 + value2, s1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Adds a BigDecimal value to this instance in its own unit.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -288,13 +347,15 @@ class AngularSpeedTest {
 
         s1.add(new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1 + value2, s1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Adds another angular speed to this instance without modifying the operand.
+     */
     @Test
-    void testAdd6() {
+    void add_whenAngularSpeed_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -304,7 +365,6 @@ class AngularSpeedTest {
 
         s1.add(s2);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1 + value2, s1.getValue().doubleValue(), ERROR);
 
@@ -312,8 +372,12 @@ class AngularSpeedTest {
         assertEquals(value2, s2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the sum of this instance and another angular speed is stored in the result without modifying the
+     * operands.
+     */
     @Test
-    void testAdd7() {
+    void add_whenAngularSpeedAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -324,7 +388,6 @@ class AngularSpeedTest {
         final var result = new AngularSpeed(0.0, AngularSpeedUnit.RADIANS_PER_SECOND);
         s1.add(s2, result);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1, s1.getValue().doubleValue(), 0.0);
 
@@ -332,11 +395,104 @@ class AngularSpeedTest {
         assertEquals(value2, s2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a new angular speed with the sum of two angular speeds in the result unit is returned.
+     */
     @Test
-    void testSubtract1() {
+    void addAndReturnNew_whenTwoAngularSpeedsAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = AngularSpeed.addAndReturnNew(s1, s2, AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
+        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a new angular speed with the sum of this instance and a double value is returned.
+     */
+    @Test
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = s1.addAndReturnNew(value2, AngularSpeedUnit.DEGREES_PER_SECOND,
+                AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a new angular speed with the sum of this instance and a BigDecimal value is returned.
+     */
+    @Test
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = s1.addAndReturnNew(new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND,
+                AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a new angular speed with the sum of this instance and another angular speed is returned.
+     */
+    @Test
+    void addAndReturnNew_whenAngularSpeedAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = s1.addAndReturnNew(s2, AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
+        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 + value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that two double values are subtracted and the difference is returned in the result unit.
+     */
+    @Test
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -344,12 +500,14 @@ class AngularSpeedTest {
         final var result = AngularSpeed.subtract(value1, AngularSpeedUnit.DEGREES_PER_SECOND,
                 value2, AngularSpeedUnit.DEGREES_PER_SECOND, AngularSpeedUnit.RADIANS_PER_SECOND);
 
-        // check
-        assertEquals((value1 - value2) * Math.PI / 180.0, result, ERROR);
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are subtracted and the difference is returned in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -357,12 +515,14 @@ class AngularSpeedTest {
         final var result = AngularSpeed.subtract(new BigDecimal(value1), AngularSpeedUnit.DEGREES_PER_SECOND,
                 new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND, AngularSpeedUnit.RADIANS_PER_SECOND);
 
-        // check
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.doubleValue(), ERROR);
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that the difference of two angular speeds is stored in the result without modifying the operands.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoAngularSpeedsAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -373,7 +533,6 @@ class AngularSpeedTest {
         final var result = new AngularSpeed(0.0, AngularSpeedUnit.RADIANS_PER_SECOND);
         AngularSpeed.subtract(s1, s2, result);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1, s1.getValue().doubleValue(), 0.0);
 
@@ -381,93 +540,14 @@ class AngularSpeedTest {
         assertEquals(value2, s2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Subtracts a double value from this instance in its own unit.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = AngularSpeed.subtractAndReturnNew(s1, s2, AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
-        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = s1.subtractAndReturnNew(value2, AngularSpeedUnit.DEGREES_PER_SECOND,
-                AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final AngularSpeed result = s1.subtractAndReturnNew(new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND,
-                AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
-
-        final var result = s1.subtractAndReturnNew(s2, AngularSpeedUnit.RADIANS_PER_SECOND);
-
-        // check
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
-        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
-        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -476,13 +556,15 @@ class AngularSpeedTest {
 
         s1.subtract(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1 - value2, s1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Subtracts a BigDecimal value from this instance in its own unit.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -491,13 +573,15 @@ class AngularSpeedTest {
 
         s1.subtract(new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1 - value2, s1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Subtracts another angular speed from this instance without modifying the operand.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenAngularSpeed_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -507,7 +591,6 @@ class AngularSpeedTest {
 
         s1.subtract(s2);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1 - value2, s1.getValue().doubleValue(), ERROR);
 
@@ -515,8 +598,12 @@ class AngularSpeedTest {
         assertEquals(value2, s2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the difference of this instance and another angular speed is stored in the result without modifying
+     * the operands.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenAngularSpeedAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -527,7 +614,6 @@ class AngularSpeedTest {
         final var result = new AngularSpeed(0.0, AngularSpeedUnit.RADIANS_PER_SECOND);
         s1.subtract(s2, result);
 
-        // check
         assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
         assertEquals(value1, s1.getValue().doubleValue(), 0.0);
 
@@ -535,12 +621,107 @@ class AngularSpeedTest {
         assertEquals(value2, s2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0,
-                result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a new angular speed with the difference of two angular speeds in the result unit is returned.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void subtractAndReturnNew_whenTwoAngularSpeedsAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = AngularSpeed.subtractAndReturnNew(s1, s2, AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
+        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a new angular speed with the difference of this instance and a double value is returned.
+     */
+    @Test
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = s1.subtractAndReturnNew(value2, AngularSpeedUnit.DEGREES_PER_SECOND,
+                AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a new angular speed with the difference of this instance and a BigDecimal value is returned.
+     */
+    @Test
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = s1.subtractAndReturnNew(new BigDecimal(value2), AngularSpeedUnit.DEGREES_PER_SECOND,
+                AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a new angular speed with the difference of this instance and another angular speed is returned.
+     */
+    @Test
+    void subtractAndReturnNew_whenAngularSpeedAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var s1 = new AngularSpeed(value1, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s2 = new AngularSpeed(value2, AngularSpeedUnit.DEGREES_PER_SECOND);
+
+        final var result = s1.subtractAndReturnNew(s2, AngularSpeedUnit.RADIANS_PER_SECOND);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+        assertEquals(value1, s1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s2.getUnit());
+        assertEquals(value2, s2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, result.getUnit());
+        assertEquals((value1 - value2) * RADIANS_PER_DEGREE, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a serialized and deserialized angular speed equals the original but is a different instance.
+     *
+     * @throws IOException            if serialization fails.
+     * @throws ClassNotFoundException if deserialization fails.
+     */
+    @Test
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
 

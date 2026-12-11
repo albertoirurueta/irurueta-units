@@ -140,7 +140,7 @@ public enum TimeUnit {
 
         try {
             return getUnitSystem(unit) == UnitSystem.METRIC;
-        } catch (IllegalArgumentException e) {
+        } catch (final IllegalArgumentException e) {
             return false;
         }
     }

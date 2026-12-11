@@ -111,6 +111,45 @@ public class Acceleration extends Measurement<AccelerationUnit> {
     }
 
     /**
+     * Adds provided acceleration value and unit and updates current acceleration instance.
+     *
+     * @param value acceleration value to be added.
+     * @param unit  unit of acceleration value.
+     */
+    public void add(final double value, final AccelerationUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided acceleration value and unit and updates current acceleration instance.
+     *
+     * @param value acceleration value to be added.
+     * @param unit  unit of acceleration value.
+     */
+    public void add(final Number value, final AccelerationUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided acceleration and updates current acceleration.
+     *
+     * @param acceleration acceleration to be added.
+     */
+    public void add(final Acceleration acceleration) {
+        add(this, acceleration, this);
+    }
+
+    /**
+     * Adds provided acceleration and stores the result into provided acceleration.
+     *
+     * @param a      acceleration to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Acceleration a, final Acceleration result) {
+        add(this, a, result);
+    }
+
+    /**
      * Adds two acceleration instances.
      *
      * @param arg1 1st argument.
@@ -170,45 +209,6 @@ public class Acceleration extends Measurement<AccelerationUnit> {
     }
 
     /**
-     * Adds provided acceleration value and unit and updates current acceleration instance.
-     *
-     * @param value acceleration value to be added.
-     * @param unit  unit of acceleration value.
-     */
-    public void add(final double value, final AccelerationUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided acceleration value and unit and updates current acceleration instance.
-     *
-     * @param value acceleration value to be added.
-     * @param unit  unit of acceleration value.
-     */
-    public void add(final Number value, final AccelerationUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided acceleration and updates current acceleration.
-     *
-     * @param acceleration acceleration to be added.
-     */
-    public void add(final Acceleration acceleration) {
-        add(this, acceleration, this);
-    }
-
-    /**
-     * Adds provided acceleration and stores the result into provided acceleration.
-     *
-     * @param a      acceleration to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Acceleration a, final Acceleration result) {
-        add(this, a, result);
-    }
-
-    /**
      * Subtracts two acceleration values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -253,6 +253,45 @@ public class Acceleration extends Measurement<AccelerationUnit> {
     public static void subtract(final Acceleration arg1, final Acceleration arg2,
                                 final Acceleration result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided acceleration value and unit and updates current acceleration instance.
+     *
+     * @param value acceleration value to be subtracted.
+     * @param unit  unit of acceleration value.
+     */
+    public void subtract(final double value, final AccelerationUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided acceleration value and unit and updates current acceleration instance.
+     *
+     * @param value acceleration value to be subtracted.
+     * @param unit  unit of acceleration value.
+     */
+    public void subtract(final Number value, final AccelerationUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided acceleration and updates current acceleration.
+     *
+     * @param acceleration acceleration to be subtracted.
+     */
+    public void subtract(final Acceleration acceleration) {
+        subtract(this, acceleration, this);
+    }
+
+    /**
+     * Subtracts provided acceleration and stores the result into provided acceleration.
+     *
+     * @param a      acceleration to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Acceleration a, final Acceleration result) {
+        subtract(this, a, result);
     }
 
     /**
@@ -312,44 +351,5 @@ public class Acceleration extends Measurement<AccelerationUnit> {
      */
     public Acceleration subtractAndReturnNew(final Acceleration a, final AccelerationUnit unit) {
         return subtractAndReturnNew(this, a, unit);
-    }
-
-    /**
-     * Subtracts provided acceleration value and unit and updates current acceleration instance.
-     *
-     * @param value acceleration value to be subtracted.
-     * @param unit  unit of acceleration value.
-     */
-    public void subtract(final double value, final AccelerationUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided acceleration value and unit and updates current acceleration instance.
-     *
-     * @param value acceleration value to be subtracted.
-     * @param unit  unit of acceleration value.
-     */
-    public void subtract(final Number value, final AccelerationUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided acceleration and updates current acceleration.
-     *
-     * @param acceleration acceleration to be subtracted.
-     */
-    public void subtract(final Acceleration acceleration) {
-        subtract(this, acceleration, this);
-    }
-
-    /**
-     * Subtracts provided acceleration and stores the result into provided acceleration.
-     *
-     * @param a      acceleration to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Acceleration a, final Acceleration result) {
-        subtract(this, a, result);
     }
 }

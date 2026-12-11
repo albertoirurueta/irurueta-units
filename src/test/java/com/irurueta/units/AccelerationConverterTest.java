@@ -22,13 +22,26 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for {@link AccelerationConverter}.
+ */
 class AccelerationConverterTest {
+
+    /**
+     * Meters in one foot.
+     */
     private static final double METERS_PER_FOOT = 0.3048;
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Checks conversion between meters per squared second and feet per squared second in both directions.
+     */
     @Test
-    void testMeterPerSquaredSecondFeetPerSquaredSecond() {
+    void metersPerSquaredSecondToFeetPerSquaredSecond_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_FOOT,
@@ -37,8 +50,11 @@ class AccelerationConverterTest {
                 AccelerationConverter.feetPerSquaredSecondToMetersPerSquaredSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters per squared second and standard gravity in both directions.
+     */
     @Test
-    void testMetersPerSquaredSecondGravity() {
+    void metersPerSquaredSecondToGravity_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / AccelerationConverter.STANDARD_GRAVITY,
@@ -47,8 +63,11 @@ class AccelerationConverterTest {
                 AccelerationConverter.gravityToMetersPerSquaredSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion of a primitive value between every pair of units.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValue_returnsConvertedValueForEveryUnitPair() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue, AccelerationConverter.convert(inputValue, AccelerationUnit.METERS_PER_SQUARED_SECOND,
@@ -81,8 +100,11 @@ class AccelerationConverterTest {
                 ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is converted between equal units without change.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenBigDecimalValueAndSameUnit_returnsSameValue() {
         final var inputValue = BigDecimal.valueOf(new Random().nextDouble());
 
         assertEquals(inputValue.doubleValue(),
@@ -90,8 +112,11 @@ class AccelerationConverterTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND).doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that converting an acceleration in place updates its value and unit.
+     */
     @Test
-    void testConvertAcceleration() {
+    void convert_whenAccelerationAndUnit_updatesAccelerationInPlace() {
         final var value = new Random().nextDouble();
         final var acceleration = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
@@ -104,8 +129,11 @@ class AccelerationConverterTest {
                         AccelerationUnit.FEET_PER_SQUARED_SECOND), 0.0);
     }
 
+    /**
+     * Checks that converting an acceleration into an output acceleration with a unit leaves the input unchanged.
+     */
     @Test
-    void testConvertAcceleration2() {
+    void convert_whenAccelerationAndOutputUnit_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputAcceleration = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
@@ -122,8 +150,11 @@ class AccelerationConverterTest {
                 0.0);
     }
 
+    /**
+     * Checks that a new converted acceleration is returned and the input is left unchanged.
+     */
     @Test
-    void testConvertAndUpdateAcceleration() {
+    void convertAndReturnNew_whenAccelerationAndUnit_returnsNewConvertedAcceleration() {
         final var value = new Random().nextDouble();
         final var inputAcceleration = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
@@ -140,8 +171,12 @@ class AccelerationConverterTest {
                 0.0);
     }
 
+    /**
+     * Checks that converting an acceleration into an output acceleration already holding a unit stores the converted
+     * value.
+     */
     @Test
-    void testConvertToOutputAccelerationUnit() {
+    void convert_whenInputAndOutputAcceleration_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputAcceleration = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 

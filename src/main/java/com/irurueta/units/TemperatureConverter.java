@@ -63,19 +63,6 @@ public final class TemperatureConverter {
     }
 
     /**
-     * Converts a temperature to requested output unit.
-     *
-     * @param input      input temperature to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted temperature.
-     */
-    public static Temperature convertAndReturnNew(final Temperature input, final TemperatureUnit outputUnit) {
-        final var result = new Temperature();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a temperature to requested output unit.
      *
      * @param temperature input temperature to be converted and updated.
@@ -135,6 +122,19 @@ public final class TemperatureConverter {
             case KELVIN -> celsiusToKelvin(celsius);
             default -> celsius;
         };
+    }
+
+    /**
+     * Converts a temperature to requested output unit.
+     *
+     * @param input      input temperature to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted temperature.
+     */
+    public static Temperature convertAndReturnNew(final Temperature input, final TemperatureUnit outputUnit) {
+        final var result = new Temperature();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

@@ -57,6 +57,12 @@ public abstract class Measurement<T extends Enum<?>> implements Serializable {
     }
 
     /**
+     * Constructor.
+     */
+    Measurement() {
+    }
+
+    /**
      * Internal constructor with already validated arguments.
      *
      * @param arguments validated (not null) measurement value and unit.
@@ -64,30 +70,6 @@ public abstract class Measurement<T extends Enum<?>> implements Serializable {
     private Measurement(final ValidArguments<T> arguments) {
         value = arguments.value();
         unit = arguments.unit();
-    }
-
-    /**
-     * Constructor.
-     */
-    Measurement() {
-    }
-
-    /**
-     * Checks that provided measurement value and unit are not null.
-     * Validation is performed here (instead of directly within the constructor) so that no exception
-     * is thrown from the constructor body itself.
-     *
-     * @param initialValue measurement value to be checked.
-     * @param initialUnit  measurement unit to be checked.
-     * @param <U>          type of measurement unit.
-     * @return validated measurement value and unit.
-     * @throws IllegalArgumentException if either value or unit is null.
-     */
-    private static <U extends Enum<?>> ValidArguments<U> validate(final Number initialValue, final U initialUnit) {
-        if (initialValue == null || initialUnit == null) {
-            throw new IllegalArgumentException();
-        }
-        return new ValidArguments<>(initialValue, initialUnit);
     }
 
     /**
@@ -116,20 +98,6 @@ public abstract class Measurement<T extends Enum<?>> implements Serializable {
     }
 
     /**
-     * Hash code generated for this instance. Hash codes can be internally used by some collections to coarsely
-     * compare objects.
-     *
-     * @return hash code.
-     */
-    @Override
-    public int hashCode() {
-        var hash = HASH_SEED;
-        hash = HASH_MULTIPLIER * hash + (value != null ? value.hashCode() : 0);
-        hash = HASH_MULTIPLIER * hash + (unit != null ? unit.hashCode() : 0);
-        return hash;
-    }
-
-    /**
      * Determines if two measurements are equal up to a certain tolerance.
      *
      * @param other     another measurement to compare.
@@ -141,6 +109,20 @@ public abstract class Measurement<T extends Enum<?>> implements Serializable {
                 && other.value != null && other.unit != null
                 && unit == other.unit
                 && (Math.abs(value.doubleValue() - other.value.doubleValue()) <= tolerance);
+    }
+
+    /**
+     * Hash code generated for this instance. Hash codes can be internally used by some collections to coarsely
+     * compare objects.
+     *
+     * @return hash code.
+     */
+    @Override
+    public int hashCode() {
+        var hash = HASH_SEED;
+        hash = HASH_MULTIPLIER * hash + (value != null ? value.hashCode() : 0);
+        hash = HASH_MULTIPLIER * hash + (unit != null ? unit.hashCode() : 0);
+        return hash;
     }
 
     /**
@@ -187,6 +169,24 @@ public abstract class Measurement<T extends Enum<?>> implements Serializable {
         }
 
         unit = newUnit;
+    }
+
+    /**
+     * Checks that provided measurement value and unit are not null.
+     * Validation is performed here (instead of directly within the constructor) so that no exception
+     * is thrown from the constructor body itself.
+     *
+     * @param initialValue measurement value to be checked.
+     * @param initialUnit  measurement unit to be checked.
+     * @param <U>          type of measurement unit.
+     * @return validated measurement value and unit.
+     * @throws IllegalArgumentException if either value or unit is null.
+     */
+    private static <U extends Enum<?>> ValidArguments<U> validate(final Number initialValue, final U initialUnit) {
+        if (initialValue == null || initialUnit == null) {
+            throw new IllegalArgumentException();
+        }
+        return new ValidArguments<>(initialValue, initialUnit);
     }
 
     /**

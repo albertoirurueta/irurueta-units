@@ -45,20 +45,6 @@ public final class AngularAccelerationConverter {
     }
 
     /**
-     * Converts an angular acceleration to requested output unit.
-     *
-     * @param input      input angular acceleration to be converted.
-     * @param outputUnit requested output unt.
-     * @return converted angular acceleration.
-     */
-    public static AngularAcceleration convertAndReturnNew(
-            final AngularAcceleration input, final AngularAccelerationUnit outputUnit) {
-        final var result = new AngularAcceleration();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates an angular acceleration to requested output unit.
      *
      * @param angularAcceleration input angular acceleration to be converted and updated.
@@ -123,6 +109,20 @@ public final class AngularAccelerationConverter {
         } else {
             return radiansPerSquaredSecond;
         }
+    }
+
+    /**
+     * Converts an angular acceleration to requested output unit.
+     *
+     * @param input      input angular acceleration to be converted.
+     * @param outputUnit requested output unt.
+     * @return converted angular acceleration.
+     */
+    public static AngularAcceleration convertAndReturnNew(
+            final AngularAcceleration input, final AngularAccelerationUnit outputUnit) {
+        final var result = new AngularAcceleration();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

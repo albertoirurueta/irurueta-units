@@ -63,15 +63,55 @@ class EnergyConverterTest {
     private static final double ERROR = 1e-6;
 
     /**
+     * Expected joules in a kilocalorie.
+     */
+    private static final double EXPECTED_JOULES_PER_KILOCALORIE = 4184.0;
+
+    /**
+     * Expected calories in a kilocalorie.
+     */
+    private static final double EXPECTED_CALORIES_PER_KILOCALORIE = 1000.0;
+
+    /**
+     * Expected kilojoules in a kilowatt-hour.
+     */
+    private static final double EXPECTED_KILOJOULES_PER_KILOWATT_HOUR = 3600.0;
+
+    /**
+     * Tolerance used when comparing rounded values.
+     */
+    private static final double LARGE_ERROR = 1e-3;
+
+    /**
+     * Expected British thermal units in a kilowatt-hour.
+     */
+    private static final double EXPECTED_BTUS_PER_KILOWATT_HOUR = 3412.14163;
+
+    /**
+     * Expected joules in a British thermal unit.
+     */
+    private static final double EXPECTED_JOULES_PER_BTU = 1055.05585262;
+
+    /**
+     * Expected megajoules in a kilowatt-hour.
+     */
+    private static final double EXPECTED_MEGAJOULES_PER_KILOWATT_HOUR = 3.6;
+
+    /**
      * Checks conversions against well-known energy equivalences.
      */
     @Test
     void convert_whenWellKnownEquivalences_returnsExpectedValues() {
-        assertEquals(4184.0, EnergyConverter.convert(1.0, EnergyUnit.KILOCALORIE, EnergyUnit.JOULE), ERROR);
-        assertEquals(1000.0, EnergyConverter.convert(1.0, EnergyUnit.KILOCALORIE, EnergyUnit.CALORIE), ERROR);
-        assertEquals(3600.0, EnergyConverter.convert(1.0, EnergyUnit.KILOWATT_HOUR, EnergyUnit.KILOJOULE), ERROR);
-        assertEquals(3412.14163, EnergyConverter.convert(1.0, EnergyUnit.KILOWATT_HOUR, EnergyUnit.BTU), 1e-3);
-        assertEquals(1055.05585262, EnergyConverter.convert(1.0, EnergyUnit.BTU, EnergyUnit.JOULE), ERROR);
+        assertEquals(EXPECTED_JOULES_PER_KILOCALORIE,
+                EnergyConverter.convert(1.0, EnergyUnit.KILOCALORIE, EnergyUnit.JOULE), ERROR);
+        assertEquals(EXPECTED_CALORIES_PER_KILOCALORIE,
+                EnergyConverter.convert(1.0, EnergyUnit.KILOCALORIE, EnergyUnit.CALORIE), ERROR);
+        assertEquals(EXPECTED_KILOJOULES_PER_KILOWATT_HOUR,
+                EnergyConverter.convert(1.0, EnergyUnit.KILOWATT_HOUR, EnergyUnit.KILOJOULE), ERROR);
+        assertEquals(EXPECTED_BTUS_PER_KILOWATT_HOUR,
+                EnergyConverter.convert(1.0, EnergyUnit.KILOWATT_HOUR, EnergyUnit.BTU),
+                LARGE_ERROR);
+        assertEquals(EXPECTED_JOULES_PER_BTU, EnergyConverter.convert(1.0, EnergyUnit.BTU, EnergyUnit.JOULE), ERROR);
     }
 
     /**
@@ -94,7 +134,8 @@ class EnergyConverterTest {
 
         assertEquals(inputValue / JOULES_PER_MEGAJOULE, EnergyConverter.jouleToMegajoule(inputValue), ERROR);
         assertEquals(inputValue * JOULES_PER_MEGAJOULE, EnergyConverter.megajouleToJoule(inputValue), ERROR);
-        assertEquals(3.6, EnergyConverter.convert(1.0, EnergyUnit.KILOWATT_HOUR, EnergyUnit.MEGAJOULE), ERROR);
+        assertEquals(EXPECTED_MEGAJOULES_PER_KILOWATT_HOUR,
+                EnergyConverter.convert(1.0, EnergyUnit.KILOWATT_HOUR, EnergyUnit.MEGAJOULE), ERROR);
     }
 
     /**

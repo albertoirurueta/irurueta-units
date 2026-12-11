@@ -63,19 +63,6 @@ public final class ForceConverter {
     }
 
     /**
-     * Converts a force instance to requested output unit.
-     *
-     * @param input      input force to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted force.
-     */
-    public static Force convertAndReturnNew(final Force input, final ForceUnit outputUnit) {
-        final var result = new Force();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a force to requested output unit.
      *
      * @param force      input force to be converted and updated.
@@ -136,6 +123,19 @@ public final class ForceConverter {
             case KILOGRAM_FORCE -> newtonToKilogramForce(newtons);
             default -> newtons;
         };
+    }
+
+    /**
+     * Converts a force instance to requested output unit.
+     *
+     * @param input      input force to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted force.
+     */
+    public static Force convertAndReturnNew(final Force input, final ForceUnit outputUnit) {
+        final var result = new Force();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

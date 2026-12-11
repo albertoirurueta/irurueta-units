@@ -62,19 +62,6 @@ public final class AngleConverter {
     }
 
     /**
-     * Converts an angle to requested output unit.
-     *
-     * @param input      input angle to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted angle.
-     */
-    public static Angle convertAndReturnNew(final Angle input, final AngleUnit outputUnit) {
-        final var result = new Angle();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates an angle to requested output unit.
      *
      * @param angle      input angle to be converted and updated.
@@ -137,6 +124,19 @@ public final class AngleConverter {
         } else {
             return radians;
         }
+    }
+
+    /**
+     * Converts an angle to requested output unit.
+     *
+     * @param input      input angle to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted angle.
+     */
+    public static Angle convertAndReturnNew(final Angle input, final AngleUnit outputUnit) {
+        final var result = new Angle();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

@@ -22,19 +22,51 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for {@link MagneticFluxDensityConverter}.
+ */
 class MagneticFluxDensityConverterTest {
 
+    /**
+     * Teslas in one nanotesla.
+     */
     private static final double TESLA_PER_NANOTESLA = 1e-9;
+
+    /**
+     * Teslas in one microtesla.
+     */
     private static final double TESLA_PER_MICROTESLA = 1e-6;
+
+    /**
+     * Teslas in one millitesla.
+     */
     private static final double TESLA_PER_MILLITESLA = 1e-3;
+
+    /**
+     * Teslas in one kilotesla.
+     */
     private static final double TESLA_PER_KILOTESLA = 1e3;
+
+    /**
+     * Teslas in one megatesla.
+     */
     private static final double TESLA_PER_MEGATESLA = 1e6;
+
+    /**
+     * Teslas in one gigatesla.
+     */
     private static final double TESLA_PER_GIGATESLA = 1e9;
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Checks conversion between teslas and nanoteslas in both directions.
+     */
     @Test
-    void testTeslaNanoTesla() {
+    void teslaToNanotesla_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / TESLA_PER_NANOTESLA,
@@ -43,8 +75,11 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.nanoTeslaToTesla(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between teslas and microteslas in both directions.
+     */
     @Test
-    void testTeslaMicroTesla() {
+    void teslaToMicrotesla_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / TESLA_PER_MICROTESLA,
@@ -53,8 +88,11 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.microTeslaToTesla(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between teslas and milliteslas in both directions.
+     */
     @Test
-    void testTeslaMilliTesla() {
+    void teslaToMillitesla_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / TESLA_PER_MILLITESLA,
@@ -63,8 +101,11 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.milliTeslaToTesla(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between teslas and kiloteslas in both directions.
+     */
     @Test
-    void testTeslaKiloTesla() {
+    void teslaToKilotesla_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / TESLA_PER_KILOTESLA,
@@ -73,8 +114,11 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.kiloTeslaToTesla(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between teslas and megateslas in both directions.
+     */
     @Test
-    void testTeslaMegaTesla() {
+    void teslaToMegatesla_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / TESLA_PER_MEGATESLA,
@@ -83,8 +127,11 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.megaTeslaToTesla(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between teslas and gigateslas in both directions.
+     */
     @Test
-    void testTeslaGigaTesla() {
+    void teslaToGigatesla_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / TESLA_PER_GIGATESLA,
@@ -93,8 +140,11 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.gigaTeslaToTesla(inputValue), ERROR);
     }
 
+    /**
+     * Checks that a primitive value in nanoteslas is converted to every unit.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValueFromNanotesla_returnsConvertedValue() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue, MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.NANOTESLA,
@@ -122,6 +172,14 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.nanoTeslaToTesla(inputValue)),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.NANOTESLA,
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value in microteslas is converted to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMicrotesla_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(MagneticFluxDensityConverter.teslaToNanoTesla(
                 MagneticFluxDensityConverter.microTeslaToTesla(inputValue)),
@@ -148,6 +206,14 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.microTeslaToTesla(inputValue)),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.MICROTESLA,
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value in milliteslas is converted to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMillitesla_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(MagneticFluxDensityConverter.teslaToNanoTesla(
                 MagneticFluxDensityConverter.milliTeslaToTesla(inputValue)),
@@ -174,6 +240,14 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.milliTeslaToTesla(inputValue)),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.MILLITESLA,
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value in teslas is converted to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromTesla_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(MagneticFluxDensityConverter.teslaToNanoTesla(inputValue),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.TESLA,
@@ -195,6 +269,14 @@ class MagneticFluxDensityConverterTest {
         assertEquals(MagneticFluxDensityConverter.teslaToGigaTesla(inputValue),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.TESLA,
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value in kiloteslas is converted to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromKilotesla_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(MagneticFluxDensityConverter.teslaToNanoTesla(
                 MagneticFluxDensityConverter.kiloTeslaToTesla(inputValue)),
@@ -221,6 +303,14 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.kiloTeslaToTesla(inputValue)),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.KILOTESLA,
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value in megateslas is converted to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMegatesla_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(MagneticFluxDensityConverter.teslaToNanoTesla(
                 MagneticFluxDensityConverter.megaTeslaToTesla(inputValue)),
@@ -247,6 +337,14 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityConverter.megaTeslaToTesla(inputValue)),
                 MagneticFluxDensityConverter.convert(inputValue, MagneticFluxDensityUnit.MEGATESLA,
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value in gigateslas is converted to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromGigatesla_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(MagneticFluxDensityConverter.teslaToNanoTesla(
                 MagneticFluxDensityConverter.gigaTeslaToTesla(inputValue)),
@@ -275,16 +373,22 @@ class MagneticFluxDensityConverterTest {
                         MagneticFluxDensityUnit.GIGATESLA), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is returned unchanged when converting to the same unit.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenBigDecimalValueAndSameUnit_returnsSameValue() {
         final var inputValue = BigDecimal.valueOf(new Random().nextDouble());
 
         assertEquals(inputValue.doubleValue(), MagneticFluxDensityConverter.convert(inputValue,
                         MagneticFluxDensityUnit.TESLA, MagneticFluxDensityUnit.TESLA).doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a measurement is converted into an output measurement with the given unit.
+     */
     @Test
-    void testConvertMagneticFluxDensity() {
+    void convert_whenMeasurementAndOutputUnit_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputB = new MagneticFluxDensity(value, MagneticFluxDensityUnit.MICROTESLA);
 
@@ -300,8 +404,11 @@ class MagneticFluxDensityConverterTest {
                 outputB.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a measurement is converted in place to the given unit.
+     */
     @Test
-    void testConvertAndUpdateMagneticFluxDensity() {
+    void convert_whenMeasurementAndUnit_updatesMeasurementInPlace() {
         final var value = new Random().nextDouble();
         final var b = new MagneticFluxDensity(value, MagneticFluxDensityUnit.MICROTESLA);
 
@@ -313,12 +420,17 @@ class MagneticFluxDensityConverterTest {
                 MagneticFluxDensityUnit.TESLA), b.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that an input measurement is converted into an output measurement using the output unit.
+     */
     @Test
-    void testConvertAndReturnNewMagneticFluxDensity() {
+    void convert_whenInputAndOutputMeasurement_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputB = new MagneticFluxDensity(value, MagneticFluxDensityUnit.MICROTESLA);
 
-        final var outputB = MagneticFluxDensityConverter.convertAndReturnNew(inputB, MagneticFluxDensityUnit.TESLA);
+        final var outputB = new MagneticFluxDensity();
+        outputB.setUnit(MagneticFluxDensityUnit.TESLA);
+        MagneticFluxDensityConverter.convert(inputB, outputB);
 
         // check
         assertEquals(value, inputB.getValue().doubleValue(), 0.0);
@@ -329,14 +441,15 @@ class MagneticFluxDensityConverterTest {
                 outputB.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a measurement is converted into a new measurement with the given unit.
+     */
     @Test
-    void testConvertToOutputMagneticFluxDensityUnit() {
+    void convertAndReturnNew_whenMeasurementAndUnit_returnsNewConvertedMeasurement() {
         final var value = new Random().nextDouble();
         final var inputB = new MagneticFluxDensity(value, MagneticFluxDensityUnit.MICROTESLA);
 
-        final var outputB = new MagneticFluxDensity();
-        outputB.setUnit(MagneticFluxDensityUnit.TESLA);
-        MagneticFluxDensityConverter.convert(inputB, outputB);
+        final var outputB = MagneticFluxDensityConverter.convertAndReturnNew(inputB, MagneticFluxDensityUnit.TESLA);
 
         // check
         assertEquals(value, inputB.getValue().doubleValue(), 0.0);

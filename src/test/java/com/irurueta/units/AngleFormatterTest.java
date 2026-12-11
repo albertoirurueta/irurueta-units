@@ -26,52 +26,101 @@ import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link AngleFormatter}.
+ */
 class AngleFormatterTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var formatter = new AngleFormatter();
+    /**
+     * Value formatted and parsed in most tests.
+     */
+    private static final double VALUE = 5.5;
 
-        // check
+    /**
+     * Number of digits used when configuring the number format.
+     */
+    private static final int DIGITS = 2;
+
+    /**
+     * Angle in degrees that is an exact number of minutes.
+     */
+    private static final double ANGLE_A = 45.5;
+
+    /**
+     * Angle in degrees whose seconds round up to a full minute.
+     */
+    private static final double ANGLE_B = 45.55;
+
+    /**
+     * Angle in degrees with a non-zero number of seconds.
+     */
+    private static final double ANGLE_C = 45.555;
+
+    /**
+     * Checks that the empty constructor uses the default locale and number format.
+     */
+    @Test
+    void constructor_whenEmpty_usesDefaultLocaleAndFormat() {
+        final var formatter = new AngleFormatter();
+
         assertEquals(Locale.getDefault(), formatter.getLocale());
+        assertEquals(UnitLocale.getDefault(), formatter.getUnitSystem());
         assertEquals(NumberFormat.getInstance().getMaximumFractionDigits(), formatter.getMaximumFractionDigits());
         assertEquals(NumberFormat.getInstance().getMaximumIntegerDigits(), formatter.getMaximumIntegerDigits());
         assertEquals(NumberFormat.getInstance().getMinimumFractionDigits(), formatter.getMinimumFractionDigits());
         assertEquals(NumberFormat.getInstance().getMinimumIntegerDigits(), formatter.getMinimumIntegerDigits());
         assertEquals(NumberFormat.getInstance().getRoundingMode(), formatter.getRoundingMode());
-        assertEquals(UnitLocale.getDefault(), formatter.getUnitSystem());
         assertEquals(NumberFormat.getInstance().isGroupingUsed(), formatter.isGroupingUsed());
         assertEquals(NumberFormat.getInstance().isParseIntegerOnly(), formatter.isParseIntegerOnly());
-        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN,
+                formatter.getValueAndUnitFormatPattern());
+    }
 
-        // test constructor with locale
+    /**
+     * Checks that the constructor with a locale uses that locale and its number format.
+     */
+    @Test
+    void constructor_whenLocale_usesLocaleAndFormat() {
         final var locale = new Locale("es", "ES");
-        formatter = new AngleFormatter(locale);
+        final var formatter = new AngleFormatter(locale);
 
-        // check
         assertEquals(locale, formatter.getLocale());
+        assertEquals(UnitLocale.getFrom(locale), formatter.getUnitSystem());
         assertEquals(NumberFormat.getInstance(locale).getMaximumFractionDigits(), formatter.getMaximumFractionDigits());
         assertEquals(NumberFormat.getInstance(locale).getMaximumIntegerDigits(), formatter.getMaximumIntegerDigits());
         assertEquals(NumberFormat.getInstance(locale).getMinimumFractionDigits(), formatter.getMinimumFractionDigits());
         assertEquals(NumberFormat.getInstance(locale).getMinimumIntegerDigits(), formatter.getMinimumIntegerDigits());
         assertEquals(NumberFormat.getInstance(locale).getRoundingMode(), formatter.getRoundingMode());
-        assertEquals(UnitLocale.getFrom(locale), formatter.getUnitSystem());
         assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), formatter.isGroupingUsed());
         assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), formatter.isParseIntegerOnly());
-        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN,
+                formatter.getValueAndUnitFormatPattern());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null locale is rejected.
+     */
+    @Test
+    void constructor_whenNullLocale_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new AngleFormatter((Locale) null));
+    }
 
-        // test copy constructor
-        formatter = new AngleFormatter(locale);
-        var formatter2 = new AngleFormatter(formatter);
+    /**
+     * Checks that the copy constructor copies the locale and number format.
+     */
+    @Test
+    void constructor_whenCopy_copiesLocaleAndFormat() {
+        final var locale = new Locale("es", "ES");
+        final var formatter = new AngleFormatter(locale);
+        final var formatter2 = new AngleFormatter(formatter);
 
-        // check
         assertEquals(locale, formatter2.getLocale());
+        assertEquals(UnitLocale.getFrom(locale), formatter2.getUnitSystem());
         assertEquals(NumberFormat.getInstance(locale).getMaximumFractionDigits(),
                 formatter2.getMaximumFractionDigits());
         assertEquals(NumberFormat.getInstance(locale).getMaximumIntegerDigits(), formatter2.getMaximumIntegerDigits());
@@ -79,332 +128,639 @@ class AngleFormatterTest {
                 formatter2.getMinimumFractionDigits());
         assertEquals(NumberFormat.getInstance(locale).getMinimumIntegerDigits(), formatter2.getMinimumIntegerDigits());
         assertEquals(NumberFormat.getInstance(locale).getRoundingMode(), formatter2.getRoundingMode());
-        assertEquals(UnitLocale.getFrom(locale), formatter2.getUnitSystem());
         assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), formatter2.isGroupingUsed());
         assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), formatter2.isParseIntegerOnly());
-        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter2.getValueAndUnitFormatPattern());
+        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN,
+                formatter2.getValueAndUnitFormatPattern());
+    }
 
+    /**
+     * Checks that a null formatter to copy is rejected.
+     */
+    @Test
+    void constructor_whenNullFormatter_throwsNullPointerException() {
         //noinspection DataFlowIssue
         assertThrows(NullPointerException.class, () -> new AngleFormatter((AngleFormatter) null));
     }
 
+    /**
+     * Checks that formatters with the same locale are equal.
+     */
     @Test
-    void testEquals() {
+    void equals_whenSameOrEqualFormatters_returnsTrue() {
         final var formatter1 = new AngleFormatter(Locale.ENGLISH);
         final var formatter2 = new AngleFormatter(Locale.ENGLISH);
-        final var formatter3 = new AngleFormatter(Locale.FRENCH);
 
-        // check
         //noinspection EqualsWithItself
         assertEquals(formatter1, formatter1);
         assertEquals(formatter1, formatter2);
+    }
+
+    /**
+     * Checks that formatters with different locales are not equal.
+     */
+    @Test
+    void equals_whenDifferentLocale_returnsFalse() {
+        final var formatter1 = new AngleFormatter(Locale.ENGLISH);
+        final var formatter3 = new AngleFormatter(Locale.FRENCH);
+
         assertNotEquals(formatter1, formatter3);
+    }
+
+    /**
+     * Checks that a formatter is not equal to null or to an object of another type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var formatter1 = new AngleFormatter(Locale.ENGLISH);
 
         assertNotEquals(formatter1, new Object());
-
         assertNotEquals(null, formatter1);
     }
 
+    /**
+     * Checks that equal formatters have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualFormatters_returnsSameHashCode() {
         final var formatter1 = new AngleFormatter(Locale.ENGLISH);
         final var formatter2 = new AngleFormatter(Locale.ENGLISH);
-        final var formatter3 = new AngleFormatter(Locale.FRENCH);
 
         assertEquals(formatter1.hashCode(), formatter1.hashCode());
         assertEquals(formatter1.hashCode(), formatter2.hashCode());
+    }
+
+    /**
+     * Checks that formatters with different locales have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentLocale_returnsDifferentHashCode() {
+        final var formatter1 = new AngleFormatter(Locale.ENGLISH);
+        final var formatter3 = new AngleFormatter(Locale.FRENCH);
+
         assertNotEquals(formatter1.hashCode(), formatter3.hashCode());
     }
 
+    /**
+     * Checks that a BigDecimal value in degrees is formatted with its unit symbol.
+     */
     @Test
-    void testFormatNumber() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenBigDecimalDegrees_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
-
-        assertEquals("5,5 º", formatter.format(new BigDecimal(value), AngleUnit.DEGREES));
-        assertEquals("5,5 rad", formatter.format(new BigDecimal(value), AngleUnit.RADIANS));
+        assertEquals("5,5 º", formatter.format(new BigDecimal(VALUE), AngleUnit.DEGREES));
     }
 
+    /**
+     * Checks that a BigDecimal value in radians is formatted with its unit symbol.
+     */
     @Test
-    void testFormatNumberAndStringBuffer() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenBigDecimalRadians_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
+        assertEquals("5,5 rad", formatter.format(new BigDecimal(VALUE), AngleUnit.RADIANS));
+    }
 
-        var buffer = new StringBuffer();
-        assertEquals("5,5 º", formatter.format(new BigDecimal(value),
+    /**
+     * Checks that a BigDecimal value in degrees is formatted into a buffer with its unit symbol.
+     */
+    @Test
+    void format_whenBigDecimalDegreesAndBuffer_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        final var buffer = new StringBuffer();
+        assertEquals("5,5 º", formatter.format(new BigDecimal(VALUE),
                 AngleUnit.DEGREES, buffer, new FieldPosition(0)).toString());
+    }
 
-        buffer = new StringBuffer();
-        assertEquals("5,5 rad", formatter.format(new BigDecimal(value),
+    /**
+     * Checks that a BigDecimal value in radians is formatted into a buffer with its unit symbol.
+     */
+    @Test
+    void format_whenBigDecimalRadiansAndBuffer_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        final var buffer = new StringBuffer();
+        assertEquals("5,5 rad", formatter.format(new BigDecimal(VALUE),
                 AngleUnit.RADIANS, buffer, new FieldPosition(0)).toString());
     }
 
+    /**
+     * Checks that a primitive value in degrees is formatted with its unit symbol.
+     */
     @Test
-    void testFormatDouble() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenDoubleDegrees_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
-
-        assertEquals("5,5 º", formatter.format(value, AngleUnit.DEGREES));
-        assertEquals("5,5 rad", formatter.format(value, AngleUnit.RADIANS));
+        assertEquals("5,5 º", formatter.format(VALUE, AngleUnit.DEGREES));
     }
 
+    /**
+     * Checks that a primitive value in radians is formatted with its unit symbol.
+     */
     @Test
-    void testFormatDoubleAndStringBuffer() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenDoubleRadians_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
+        assertEquals("5,5 rad", formatter.format(VALUE, AngleUnit.RADIANS));
+    }
 
-        var buffer = new StringBuffer();
-        assertEquals("5,5 º", formatter.format(value,
+    /**
+     * Checks that a primitive value in degrees is formatted into a buffer with its unit symbol.
+     */
+    @Test
+    void format_whenDoubleDegreesAndBuffer_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        final var buffer = new StringBuffer();
+        assertEquals("5,5 º", formatter.format(VALUE,
                 AngleUnit.DEGREES, buffer, new FieldPosition(0)).toString());
+    }
 
-        buffer = new StringBuffer();
-        assertEquals("5,5 rad", formatter.format(value,
+    /**
+     * Checks that a primitive value in radians is formatted into a buffer with its unit symbol.
+     */
+    @Test
+    void format_whenDoubleRadiansAndBuffer_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        final var buffer = new StringBuffer();
+        assertEquals("5,5 rad", formatter.format(VALUE,
                 AngleUnit.RADIANS, buffer, new FieldPosition(0)).toString());
     }
 
+    /**
+     * Checks that an angle in degrees is formatted with its unit symbol.
+     */
     @Test
-    void testFormatAngle() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenAngleInDegrees_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
-
-        assertEquals("5,5 º", formatter.format(new Angle(value, AngleUnit.DEGREES)));
-        assertEquals("5,5 rad", formatter.format(new Angle(value, AngleUnit.RADIANS)));
+        assertEquals("5,5 º", formatter.format(new Angle(VALUE, AngleUnit.DEGREES)));
     }
 
+    /**
+     * Checks that an angle in radians is formatted with its unit symbol.
+     */
     @Test
-    void testFormatAngleAndStringBuffer() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenAngleInRadians_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
+        assertEquals("5,5 rad", formatter.format(new Angle(VALUE, AngleUnit.RADIANS)));
+    }
 
-        var buffer = new StringBuffer();
-        assertEquals("5,5 º", formatter.format(new Angle(value, AngleUnit.DEGREES), buffer,
-                new FieldPosition(0)).toString());
+    /**
+     * Checks that an angle in degrees is formatted into a buffer with its unit symbol.
+     */
+    @Test
+    void format_whenAngleInDegreesAndBuffer_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        buffer = new StringBuffer();
-        assertEquals("5,5 rad", formatter.format(new Angle(value, AngleUnit.RADIANS), buffer,
+        final var buffer = new StringBuffer();
+        assertEquals("5,5 º", formatter.format(new Angle(VALUE, AngleUnit.DEGREES), buffer,
                 new FieldPosition(0)).toString());
     }
 
+    /**
+     * Checks that an angle in radians is formatted into a buffer with its unit symbol.
+     */
     @Test
-    void testFormatAndConvertNumber() {
-        final var l = new Locale("es", "ES");
+    void format_whenAngleInRadiansAndBuffer_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngleFormatter(l);
-        formatter.setMaximumFractionDigits(2);
+        final var buffer = new StringBuffer();
+        assertEquals("5,5 rad", formatter.format(new Angle(VALUE, AngleUnit.RADIANS), buffer,
+                new FieldPosition(0)).toString());
+    }
+
+    /**
+     * Checks that a BigDecimal value in degrees is formatted and converted with its unit symbol.
+     */
+    @Test
+    void formatAndConvert_whenBigDecimalDegrees_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
         assertEquals("5,5 º", formatter.formatAndConvert(new BigDecimal("5.50"), AngleUnit.DEGREES));
+    }
+
+    /**
+     * Checks that a BigDecimal value in radians is formatted and converted with its unit symbol.
+     */
+    @Test
+    void formatAndConvert_whenBigDecimalRadians_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
         assertEquals("5,5 rad", formatter.formatAndConvert(new BigDecimal("5.50"), AngleUnit.RADIANS));
     }
 
+    /**
+     * Checks that a primitive value in degrees is formatted and converted with its unit symbol.
+     */
     @Test
-    void testFormatAndConvertDouble() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenDoubleDegrees_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngleFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º", formatter.formatAndConvert(5.50, AngleUnit.DEGREES));
-        assertEquals("5,5 rad", formatter.formatAndConvert(5.50, AngleUnit.RADIANS));
+        assertEquals("5,5 º", formatter.formatAndConvert(VALUE, AngleUnit.DEGREES));
     }
 
+    /**
+     * Checks that a primitive value in radians is formatted and converted with its unit symbol.
+     */
     @Test
-    void testFormatAndConvertAngle() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenDoubleRadians_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngleFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º", formatter.formatAndConvert(new Angle(5.50, AngleUnit.DEGREES)));
-        assertEquals("5,5 rad", formatter.formatAndConvert(new Angle(5.50, AngleUnit.RADIANS)));
+        assertEquals("5,5 rad", formatter.formatAndConvert(VALUE, AngleUnit.RADIANS));
     }
 
+    /**
+     * Checks that an angle in degrees is formatted and converted with its unit symbol.
+     */
     @Test
-    void testFormatAndConvertNumberAndUnitSystem() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenAngleInDegrees_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngleFormatter(l);
-        formatter.setMaximumFractionDigits(2);
+        assertEquals("5,5 º", formatter.formatAndConvert(new Angle(VALUE, AngleUnit.DEGREES)));
+    }
+
+    /**
+     * Checks that an angle in radians is formatted and converted with its unit symbol.
+     */
+    @Test
+    void formatAndConvert_whenAngleInRadians_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 rad", formatter.formatAndConvert(new Angle(VALUE, AngleUnit.RADIANS)));
+    }
+
+    /**
+     * Checks that a BigDecimal value in degrees is formatted and converted for the metric unit system.
+     */
+    @Test
+    void formatAndConvert_whenBigDecimalDegreesAndMetricSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
         assertEquals("5,5 º", formatter.formatAndConvert(new BigDecimal("5.50"),
                 AngleUnit.DEGREES, UnitSystem.METRIC));
+    }
+
+    /**
+     * Checks that a BigDecimal value in radians is formatted and converted for the metric unit system.
+     */
+    @Test
+    void formatAndConvert_whenBigDecimalRadiansAndMetricSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
         assertEquals("5,5 rad", formatter.formatAndConvert(new BigDecimal("5.50"),
                 AngleUnit.RADIANS, UnitSystem.METRIC));
+    }
+
+    /**
+     * Checks that a BigDecimal value in degrees is formatted and converted for the imperial unit system.
+     */
+    @Test
+    void formatAndConvert_whenBigDecimalDegreesAndImperialSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
         assertEquals("5,5 º", formatter.formatAndConvert(new BigDecimal("5.50"),
                 AngleUnit.DEGREES, UnitSystem.IMPERIAL));
+    }
+
+    /**
+     * Checks that a BigDecimal value in radians is formatted and converted for the imperial unit system.
+     */
+    @Test
+    void formatAndConvert_whenBigDecimalRadiansAndImperialSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
         assertEquals("5,5 rad", formatter.formatAndConvert(new BigDecimal("5.50"),
                 AngleUnit.RADIANS, UnitSystem.IMPERIAL));
     }
 
+    /**
+     * Checks that a primitive value in degrees is formatted and converted for the metric unit system.
+     */
     @Test
-    void testFormatAndConvertDoubleAndUnitSystem() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenDoubleDegreesAndMetricSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngleFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º", formatter.formatAndConvert(5.50, AngleUnit.DEGREES, UnitSystem.METRIC));
-        assertEquals("5,5 rad", formatter.formatAndConvert(5.50, AngleUnit.RADIANS, UnitSystem.METRIC));
-
-        assertEquals("5,5 º", formatter.formatAndConvert(5.50, AngleUnit.DEGREES, UnitSystem.IMPERIAL));
-        assertEquals("5,5 rad",
-                formatter.formatAndConvert(5.50, AngleUnit.RADIANS, UnitSystem.IMPERIAL));
+        assertEquals("5,5 º", formatter.formatAndConvert(VALUE, AngleUnit.DEGREES, UnitSystem.METRIC));
     }
 
+    /**
+     * Checks that a primitive value in radians is formatted and converted for the metric unit system.
+     */
     @Test
-    void testFormatAndConvertAngleAndUnitSystem() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenDoubleRadiansAndMetricSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngleFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º",
-                formatter.formatAndConvert(new Angle(5.50, AngleUnit.DEGREES), UnitSystem.METRIC));
-        assertEquals("5,5 rad",
-                formatter.formatAndConvert(new Angle(5.50, AngleUnit.RADIANS), UnitSystem.METRIC));
-
-        assertEquals("5,5 º",
-                formatter.formatAndConvert(new Angle(5.50, AngleUnit.DEGREES), UnitSystem.IMPERIAL));
-        assertEquals("5,5 rad",
-                formatter.formatAndConvert(new Angle(5.50, AngleUnit.RADIANS), UnitSystem.IMPERIAL));
+        assertEquals("5,5 rad", formatter.formatAndConvert(VALUE, AngleUnit.RADIANS, UnitSystem.METRIC));
     }
 
+    /**
+     * Checks that a primitive value in degrees is formatted and converted for the imperial unit system.
+     */
     @Test
-    void testGetAvailableLocales() {
+    void formatAndConvert_whenDoubleDegreesAndImperialSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 º", formatter.formatAndConvert(VALUE, AngleUnit.DEGREES, UnitSystem.IMPERIAL));
+    }
+
+    /**
+     * Checks that a primitive value in radians is formatted and converted for the imperial unit system.
+     */
+    @Test
+    void formatAndConvert_whenDoubleRadiansAndImperialSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 rad", formatter.formatAndConvert(VALUE, AngleUnit.RADIANS, UnitSystem.IMPERIAL));
+    }
+
+    /**
+     * Checks that an angle in degrees is formatted and converted for the metric unit system.
+     */
+    @Test
+    void formatAndConvert_whenAngleInDegreesAndMetricSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 º",
+                formatter.formatAndConvert(new Angle(VALUE, AngleUnit.DEGREES), UnitSystem.METRIC));
+    }
+
+    /**
+     * Checks that an angle in radians is formatted and converted for the metric unit system.
+     */
+    @Test
+    void formatAndConvert_whenAngleInRadiansAndMetricSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 rad",
+                formatter.formatAndConvert(new Angle(VALUE, AngleUnit.RADIANS), UnitSystem.METRIC));
+    }
+
+    /**
+     * Checks that an angle in degrees is formatted and converted for the imperial unit system.
+     */
+    @Test
+    void formatAndConvert_whenAngleInDegreesAndImperialSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 º",
+                formatter.formatAndConvert(new Angle(VALUE, AngleUnit.DEGREES), UnitSystem.IMPERIAL));
+    }
+
+    /**
+     * Checks that an angle in radians is formatted and converted for the imperial unit system.
+     */
+    @Test
+    void formatAndConvert_whenAngleInRadiansAndImperialSystem_returnsFormattedText() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals("5,5 rad",
+                formatter.formatAndConvert(new Angle(VALUE, AngleUnit.RADIANS), UnitSystem.IMPERIAL));
+    }
+
+    /**
+     * Checks that the available locales are those of the number format.
+     */
+    @Test
+    void getAvailableLocales_whenCalled_returnsNumberFormatLocales() {
         final var locales = AngleFormatter.getAvailableLocales();
+
         assertArrayEquals(locales, NumberFormat.getAvailableLocales());
     }
 
+    /**
+     * Checks that the maximum fraction digits default to those of the number format.
+     */
     @Test
-    void testGetSetMaximumFractionDigits() {
+    void getMaximumFractionDigits_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.getMaximumFractionDigits(), NumberFormat.getInstance().getMaximumFractionDigits());
-
-        // set new value
-        formatter.setMaximumFractionDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMaximumFractionDigits());
     }
 
+    /**
+     * Checks that the maximum fraction digits can be updated.
+     */
     @Test
-    void testGetSetMaximumIntegerDigits() {
+    void setMaximumFractionDigits_whenValidValue_updatesValue() {
+        final var formatter = new AngleFormatter();
+
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMaximumFractionDigits());
+    }
+
+    /**
+     * Checks that the maximum integer digits default to those of the number format.
+     */
+    @Test
+    void getMaximumIntegerDigits_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.getMaximumIntegerDigits(), NumberFormat.getInstance().getMaximumIntegerDigits());
-
-        // set new value
-        formatter.setMaximumIntegerDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMaximumIntegerDigits());
     }
 
+    /**
+     * Checks that the maximum integer digits can be updated.
+     */
     @Test
-    void testGetSetMinimumFractionDigits() {
+    void setMaximumIntegerDigits_whenValidValue_updatesValue() {
+        final var formatter = new AngleFormatter();
+
+        formatter.setMaximumIntegerDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMaximumIntegerDigits());
+    }
+
+    /**
+     * Checks that the minimum fraction digits default to those of the number format.
+     */
+    @Test
+    void getMinimumFractionDigits_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.getMinimumFractionDigits(), NumberFormat.getInstance().getMinimumFractionDigits());
-
-        // set new value
-        formatter.setMinimumFractionDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMinimumFractionDigits());
     }
 
+    /**
+     * Checks that the minimum fraction digits can be updated.
+     */
     @Test
-    void testGetSetMinimumIntegerDigits() {
+    void setMinimumFractionDigits_whenValidValue_updatesValue() {
+        final var formatter = new AngleFormatter();
+
+        formatter.setMinimumFractionDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMinimumFractionDigits());
+    }
+
+    /**
+     * Checks that the minimum integer digits default to those of the number format.
+     */
+    @Test
+    void getMinimumIntegerDigits_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.getMinimumIntegerDigits(), NumberFormat.getInstance().getMinimumIntegerDigits());
-
-        // set new value
-        formatter.setMinimumIntegerDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMinimumIntegerDigits());
     }
 
+    /**
+     * Checks that the minimum integer digits can be updated.
+     */
     @Test
-    void testGetSetRoundingMode() {
+    void setMinimumIntegerDigits_whenValidValue_updatesValue() {
+        final var formatter = new AngleFormatter();
+
+        formatter.setMinimumIntegerDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMinimumIntegerDigits());
+    }
+
+    /**
+     * Checks that the rounding mode defaults to that of the number format.
+     */
+    @Test
+    void getRoundingMode_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.getRoundingMode(), NumberFormat.getInstance().getRoundingMode());
+    }
 
-        // set new value
+    /**
+     * Checks that the rounding mode can be updated.
+     */
+    @Test
+    void setRoundingMode_whenValidValue_updatesValue() {
+        final var formatter = new AngleFormatter();
+
         formatter.setRoundingMode(RoundingMode.UNNECESSARY);
 
-        // check correctness
         assertEquals(RoundingMode.UNNECESSARY, formatter.getRoundingMode());
     }
 
+    /**
+     * Checks that grouping defaults to that of the number format.
+     */
     @Test
-    void testIsSetGroupingUsed() {
+    void isGroupingUsed_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.isGroupingUsed(), NumberFormat.getInstance().isGroupingUsed());
+    }
 
-        // set new value
+    /**
+     * Checks that grouping can be toggled.
+     */
+    @Test
+    void setGroupingUsed_whenToggled_updatesValue() {
+        final var formatter = new AngleFormatter();
+
         formatter.setGroupingUsed(!formatter.isGroupingUsed());
 
-        // check correctness
         assertEquals(formatter.isGroupingUsed(), !NumberFormat.getInstance().isGroupingUsed());
     }
 
+    /**
+     * Checks that integer-only parsing defaults to that of the number format.
+     */
     @Test
-    void testIsSetParseIntegerOnly() {
+    void isParseIntegerOnly_whenCreated_returnsNumberFormatDefault() {
         final var formatter = new AngleFormatter();
 
         assertEquals(formatter.isParseIntegerOnly(), NumberFormat.getInstance().isParseIntegerOnly());
+    }
 
-        // set new value
+    /**
+     * Checks that integer-only parsing can be toggled.
+     */
+    @Test
+    void setParseIntegerOnly_whenToggled_updatesValue() {
+        final var formatter = new AngleFormatter();
+
         formatter.setParseIntegerOnly(!formatter.isParseIntegerOnly());
 
-        // check correctness
         assertEquals(formatter.isParseIntegerOnly(), !NumberFormat.getInstance().isParseIntegerOnly());
     }
 
+    /**
+     * Checks that the default value and unit pattern is used.
+     */
     @Test
-    void testGetSetValueAndUnitFormatPattern() {
+    void getValueAndUnitFormatPattern_whenCreated_returnsDefaultPattern() {
         final var formatter = new AngleFormatter();
 
-        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN,
+                formatter.getValueAndUnitFormatPattern());
+    }
 
-        // new value
+    /**
+     * Checks that the value and unit pattern can be updated.
+     */
+    @Test
+    void setValueAndUnitFormatPattern_whenValidPattern_updatesPattern() {
+        final var formatter = new AngleFormatter();
+
         formatter.setValueAndUnitFormatPattern("{0}{1}");
 
-        // check correctness
         assertEquals("{0}{1}", formatter.getValueAndUnitFormatPattern());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null pattern is rejected.
+     */
+    @Test
+    void setValueAndUnitFormatPattern_whenNullPattern_throwsIllegalArgumentException() {
+        final var formatter = new AngleFormatter();
+
         assertThrows(IllegalArgumentException.class, () -> formatter.setValueAndUnitFormatPattern(null));
     }
 
+    /**
+     * Checks that a Spanish locale uses the metric unit system.
+     */
     @Test
-    void testGetUnitSystem() {
-        var formatter = new AngleFormatter(new Locale("es", "ES"));
-        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem());
+    void getUnitSystem_whenSpanishLocale_returnsMetric() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        formatter = new AngleFormatter(new Locale("en", "US"));
+        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem());
+    }
+
+    /**
+     * Checks that a US locale uses the imperial unit system.
+     */
+    @Test
+    void getUnitSystem_whenUsLocale_returnsImperial() {
+        final var formatter = new AngleFormatter(new Locale("en", "US"));
+
         assertEquals(UnitSystem.IMPERIAL, formatter.getUnitSystem());
     }
 
+    /**
+     * Checks that known unit symbols, with or without trailing space, are valid.
+     */
     @Test
-    void testIsValidUnit() {
+    void isValidUnit_whenKnownSymbol_returnsTrue() {
         final var formatter = new AngleFormatter();
 
         assertTrue(formatter.isValidUnit("º"));
@@ -412,145 +768,213 @@ class AngleFormatterTest {
 
         assertTrue(formatter.isValidUnit("rad"));
         assertTrue(formatter.isValidUnit("rad "));
+    }
+
+    /**
+     * Checks that an unknown unit symbol is not valid.
+     */
+    @Test
+    void isValidUnit_whenUnknownSymbol_returnsFalse() {
+        final var formatter = new AngleFormatter();
 
         assertFalse(formatter.isValidUnit("w"));
     }
 
+    /**
+     * Checks that measurements with a known unit are valid.
+     */
     @Test
-    void testIsValidMeasurement() {
+    void isValidMeasurement_whenKnownUnit_returnsTrue() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º";
-        assertTrue(formatter.isValidMeasurement(text));
-
-        text = "5,5 rad";
-        assertTrue(formatter.isValidMeasurement(text));
-
-        text = "m";
-        assertFalse(formatter.isValidMeasurement(text));
+        assertTrue(formatter.isValidMeasurement("5,5 º"));
+        assertTrue(formatter.isValidMeasurement("5,5 rad"));
     }
 
+    /**
+     * Checks that a text without a value is not a valid measurement.
+     */
     @Test
-    void testIsMetricUnit() {
+    void isValidMeasurement_whenNoValue_returnsFalse() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º";
-        assertTrue(formatter.isMetricUnit(text));
-
-        text = "5,5 rad";
-        assertTrue(formatter.isMetricUnit(text));
-
-        text = "5,5 s";
-        assertFalse(formatter.isMetricUnit(text));
+        assertFalse(formatter.isValidMeasurement("m"));
     }
 
+    /**
+     * Checks that degrees and radians are metric units.
+     */
     @Test
-    void testIsImperialUnit() {
+    void isMetricUnit_whenKnownUnit_returnsTrue() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º";
-        assertFalse(formatter.isImperialUnit(text));
-
-        text = "5,5 rad";
-        assertFalse(formatter.isImperialUnit(text));
-
-        text = "5,5 s";
-        assertFalse(formatter.isImperialUnit(text));
+        assertTrue(formatter.isMetricUnit("5,5 º"));
+        assertTrue(formatter.isMetricUnit("5,5 rad"));
     }
 
+    /**
+     * Checks that an unknown unit is not metric.
+     */
     @Test
-    void testGetUnitSystemFromSource() {
+    void isMetricUnit_whenUnknownUnit_returnsFalse() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º";
-        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem(text));
-
-        text = "5,5 rad";
-        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem(text));
-
-        text = "5,5 s";
-        assertNull(formatter.getUnitSystem(text));
+        assertFalse(formatter.isMetricUnit("5,5 s"));
     }
 
+    /**
+     * Checks that no angle unit is imperial.
+     */
     @Test
-    void testParse() throws ParseException, UnknownUnitException {
+    void isImperialUnit_whenAnyUnit_returnsFalse() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º";
-        var a = formatter.parse(text);
-        assertEquals(5.5, a.getValue().doubleValue(), 0.0);
+        assertFalse(formatter.isImperialUnit("5,5 º"));
+        assertFalse(formatter.isImperialUnit("5,5 rad"));
+        assertFalse(formatter.isImperialUnit("5,5 s"));
+    }
+
+    /**
+     * Checks that the unit system of a text with a known unit is metric.
+     */
+    @Test
+    void getUnitSystem_whenKnownUnitInSource_returnsMetric() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem("5,5 º"));
+        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem("5,5 rad"));
+    }
+
+    /**
+     * Checks that the unit system of a text with an unknown unit is null.
+     */
+    @Test
+    void getUnitSystem_whenUnknownUnitInSource_returnsNull() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        assertNull(formatter.getUnitSystem("5,5 s"));
+    }
+
+    /**
+     * Checks that a text in degrees is parsed.
+     */
+    @Test
+    void parse_whenDegrees_returnsAngleInDegrees() throws ParseException, UnknownUnitException {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        final var a = formatter.parse("5,5 º");
+
+        assertEquals(VALUE, a.getValue().doubleValue(), 0.0);
         assertEquals(AngleUnit.DEGREES, a.getUnit());
+    }
 
-        text = "5,5 rad";
-        a = formatter.parse(text);
-        assertEquals(5.5, a.getValue().doubleValue(), 0.0);
+    /**
+     * Checks that a text in radians is parsed.
+     */
+    @Test
+    void parse_whenRadians_returnsAngleInRadians() throws ParseException, UnknownUnitException {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        final var a = formatter.parse("5,5 rad");
+
+        assertEquals(VALUE, a.getValue().doubleValue(), 0.0);
         assertEquals(AngleUnit.RADIANS, a.getUnit());
+    }
 
-        // Force UnknownUnitException
+    /**
+     * Checks that a text with an unknown unit is rejected.
+     */
+    @Test
+    void parse_whenUnknownUnit_throwsUnknownUnitException() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
         assertThrows(UnknownUnitException.class, () -> formatter.parse("5,5 s"));
+    }
 
-        // Force ParseException
+    /**
+     * Checks that a text without a value is rejected.
+     */
+    @Test
+    void parse_whenNoValue_throwsParseException() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
         assertThrows(ParseException.class, () -> formatter.parse("m"));
     }
 
+    /**
+     * Checks that the unit is found in a text.
+     */
     @Test
-    void testFindUnit() {
+    void findUnit_whenKnownUnit_returnsUnit() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º";
-        assertEquals(AngleUnit.DEGREES, formatter.findUnit(text));
-
-        text = "5,5 rad";
-        assertEquals(AngleUnit.RADIANS, formatter.findUnit(text));
-
-        text = "5,5 s";
-        assertNull(formatter.findUnit(text));
+        assertEquals(AngleUnit.DEGREES, formatter.findUnit("5,5 º"));
+        assertEquals(AngleUnit.RADIANS, formatter.findUnit("5,5 rad"));
     }
 
+    /**
+     * Checks that no unit is found in a text with an unknown unit.
+     */
     @Test
-    void testGetUnitSymbol() {
+    void findUnit_whenUnknownUnit_returnsNull() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
+        assertNull(formatter.findUnit("5,5 s"));
+    }
+
+    /**
+     * Checks that the symbols of degrees and radians are returned.
+     */
+    @Test
+    void getUnitSymbol_whenUnit_returnsSymbol() {
         final var formatter = new AngleFormatter();
 
         assertEquals(AngleFormatter.DEGREE, formatter.getUnitSymbol(AngleUnit.DEGREES));
         assertEquals(AngleFormatter.RADIAN, formatter.getUnitSymbol(AngleUnit.RADIANS));
     }
 
+    /**
+     * Checks that positive and negative angles are formatted as degrees and minutes.
+     */
     @Test
-    void testFormatDegreesAndMinutes() {
+    void formatDegreesAndMinutes_whenAngle_returnsDegreesAndMinutes() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var angle1 = new Angle(45.5, AngleUnit.DEGREES);
-        final var angle2 = new Angle(-45.5, AngleUnit.DEGREES);
+        final var angle1 = new Angle(ANGLE_A, AngleUnit.DEGREES);
+        final var angle2 = new Angle(-ANGLE_A, AngleUnit.DEGREES);
 
-        // check
         assertEquals("45º 30'", formatter.formatDegreesAndMinutes(angle1));
         assertEquals("-46º 30'", formatter.formatDegreesAndMinutes(angle2));
     }
 
+    /**
+     * Checks that angles are formatted as degrees, minutes and seconds.
+     */
     @Test
-    void testFormatDegreesMinutesAndSeconds() {
+    void formatDegreesMinutesAndSeconds_whenAngle_returnsDegreesMinutesAndSeconds() {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var angle1 = new Angle(45.5, AngleUnit.DEGREES);
-        final var angle2 = new Angle(-45.5, AngleUnit.DEGREES);
-        final var angle3 = new Angle(45.55, AngleUnit.DEGREES);
-        final var angle4 = new Angle(45.555, AngleUnit.DEGREES);
+        final var angle1 = new Angle(ANGLE_A, AngleUnit.DEGREES);
+        final var angle2 = new Angle(-ANGLE_A, AngleUnit.DEGREES);
+        final var angle3 = new Angle(ANGLE_B, AngleUnit.DEGREES);
+        final var angle4 = new Angle(ANGLE_C, AngleUnit.DEGREES);
 
-        // check
         assertEquals("45º 30' 0\"", formatter.formatDegreesMinutesAndSeconds(angle1));
         assertEquals("-46º 30' 0\"", formatter.formatDegreesMinutesAndSeconds(angle2));
         assertEquals("45º 32' 60\"", formatter.formatDegreesMinutesAndSeconds(angle3));
         assertEquals("45º 33' 18\"", formatter.formatDegreesMinutesAndSeconds(angle4));
     }
 
+    /**
+     * Checks that degrees and minutes text is parsed back into the original angles.
+     */
     @Test
-    void testParseDegreesAndMinutes() throws ParseException, UnknownUnitException {
+    void parseDegreesAndMinutes_whenFormattedAngle_returnsOriginalAngle() throws ParseException, UnknownUnitException {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var angle1 = new Angle(45.5, AngleUnit.DEGREES);
-        final var angle2 = new Angle(-45.5, AngleUnit.DEGREES);
+        final var angle1 = new Angle(ANGLE_A, AngleUnit.DEGREES);
+        final var angle2 = new Angle(-ANGLE_A, AngleUnit.DEGREES);
 
-        // check
         final var str1 = formatter.formatDegreesAndMinutes(angle1);
         final var str2 = formatter.formatDegreesAndMinutes(angle2);
 
@@ -561,25 +985,35 @@ class AngleFormatterTest {
         final var angle2b = formatter.parseDegreesAndMinutes(str2);
 
         assertEquals(AngleUnit.DEGREES, angle1b.getUnit());
-        assertEquals(45.5, angle1b.getValue().doubleValue(), ERROR);
+        assertEquals(ANGLE_A, angle1b.getValue().doubleValue(), ERROR);
 
         assertEquals(AngleUnit.DEGREES, angle2b.getUnit());
-        assertEquals(-45.5, angle2b.getValue().doubleValue(), ERROR);
+        assertEquals(-ANGLE_A, angle2b.getValue().doubleValue(), ERROR);
+    }
 
-        // force UnknownUnitException
+    /**
+     * Checks that a wrong degrees and minutes text is rejected.
+     */
+    @Test
+    void parseDegreesAndMinutes_whenWrongText_throwsUnknownUnitException() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
         assertThrows(UnknownUnitException.class, () -> formatter.parseDegreesAndMinutes("wrong"));
     }
 
+    /**
+     * Checks that degrees, minutes and seconds text is parsed back into the original angles.
+     */
     @Test
-    void testParseDegreesMinutesAndSeconds() throws ParseException, UnknownUnitException {
+    void parseDegreesMinutesAndSeconds_whenFormattedAngle_returnsOriginalAngle()
+            throws ParseException, UnknownUnitException {
         final var formatter = new AngleFormatter(new Locale("es", "ES"));
 
-        final var angle1 = new Angle(45.5, AngleUnit.DEGREES);
-        final var angle2 = new Angle(-45.5, AngleUnit.DEGREES);
-        final var angle3 = new Angle(45.55, AngleUnit.DEGREES);
-        final var angle4 = new Angle(45.555, AngleUnit.DEGREES);
+        final var angle1 = new Angle(ANGLE_A, AngleUnit.DEGREES);
+        final var angle2 = new Angle(-ANGLE_A, AngleUnit.DEGREES);
+        final var angle3 = new Angle(ANGLE_B, AngleUnit.DEGREES);
+        final var angle4 = new Angle(ANGLE_C, AngleUnit.DEGREES);
 
-        // check
         final var str1 = formatter.formatDegreesMinutesAndSeconds(angle1);
         final var str2 = formatter.formatDegreesMinutesAndSeconds(angle2);
         final var str3 = formatter.formatDegreesMinutesAndSeconds(angle3);
@@ -596,18 +1030,25 @@ class AngleFormatterTest {
         final var angle4b = formatter.parseDegreesMinutesAndSeconds(str4);
 
         assertEquals(AngleUnit.DEGREES, angle1b.getUnit());
-        assertEquals(45.5, angle1b.getValue().doubleValue(), ERROR);
+        assertEquals(ANGLE_A, angle1b.getValue().doubleValue(), ERROR);
 
         assertEquals(AngleUnit.DEGREES, angle2b.getUnit());
-        assertEquals(-45.5, angle2b.getValue().doubleValue(), ERROR);
+        assertEquals(-ANGLE_A, angle2b.getValue().doubleValue(), ERROR);
 
         assertEquals(AngleUnit.DEGREES, angle3b.getUnit());
-        assertEquals(45.55, angle3b.getValue().doubleValue(), ERROR);
+        assertEquals(ANGLE_B, angle3b.getValue().doubleValue(), ERROR);
 
         assertEquals(AngleUnit.DEGREES, angle4b.getUnit());
-        assertEquals(45.555, angle4b.getValue().doubleValue(), ERROR);
+        assertEquals(ANGLE_C, angle4b.getValue().doubleValue(), ERROR);
+    }
 
-        // force UnknownUnitException
+    /**
+     * Checks that a wrong degrees, minutes and seconds text is rejected.
+     */
+    @Test
+    void parseDegreesMinutesAndSeconds_whenWrongText_throwsUnknownUnitException() {
+        final var formatter = new AngleFormatter(new Locale("es", "ES"));
+
         assertThrows(UnknownUnitException.class, () -> formatter.parseDegreesMinutesAndSeconds("wrong"));
     }
 }

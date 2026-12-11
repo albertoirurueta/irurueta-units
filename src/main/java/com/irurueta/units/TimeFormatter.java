@@ -254,7 +254,6 @@ public class TimeFormatter extends MeasureFormatter<Time, TimeUnit> {
      */
     private static final String HOUR_MINUTE_PATTERN = "^(\\d+):(\\d{2,})$";
 
-
     /**
      * Pattern to format hour, minutes and seconds (hh:mm:ss.ms).
      */
@@ -531,6 +530,16 @@ public class TimeFormatter extends MeasureFormatter<Time, TimeUnit> {
     }
 
     /**
+     * Returns unit system this instance will use based on its assigned locale.
+     *
+     * @return always returns metric system
+     */
+    @Override
+    public UnitSystem getUnitSystem() {
+        return UnitSystem.METRIC;
+    }
+
+    /**
      * Formats provided time value and unit into a string representation.
      *
      * @param value a time value.
@@ -662,17 +671,6 @@ public class TimeFormatter extends MeasureFormatter<Time, TimeUnit> {
         final var centuries = TimeConverter.convert(v, unit, TimeUnit.CENTURY);
         return format(centuries, TimeUnit.CENTURY);
     }
-
-    /**
-     * Returns unit system this instance will use based on its assigned locale.
-     *
-     * @return always returns metric system
-     */
-    @Override
-    public UnitSystem getUnitSystem() {
-        return UnitSystem.METRIC;
-    }
-
 
     /**
      * Parses provided string and tries to determine a time value and unit.
@@ -1047,35 +1045,6 @@ public class TimeFormatter extends MeasureFormatter<Time, TimeUnit> {
     }
 
     /**
-     * Splits an exact amount of a given unit into the part to be shown using that unit and the remainder
-     * to be expressed using smaller units.
-     *
-     * @param exact        exact amount expressed in the unit being processed.
-     * @param flags        flags indicating units to include.
-     * @param unitFlag     flag of the unit being processed.
-     * @param smallerFlags flags of all units smaller than the unit being processed.
-     * @return array containing the amount to be shown using this unit (at {@link #VALUE_INDEX}) and the
-     * remainder to be expressed using smaller units (at {@link #DIFF_INDEX}).
-     */
-    private static double[] splitUnit(
-            final double exact, final int flags, final int unitFlag, final int smallerFlags) {
-        var value = 0.0;
-        final double diff;
-        if ((flags & unitFlag) != 0) {
-            if ((flags & smallerFlags) != 0) {
-                // there are smaller units
-                value = Math.floor(exact);
-            } else {
-                value = exact;
-            }
-            diff = exact - value;
-        } else {
-            diff = exact;
-        }
-        return new double[]{value, diff};
-    }
-
-    /**
      * Parses a string containing multiple units and returns the summation of all
      * found values as a single Time instance.
      * This method does not allow decimal values with fractions or thousand
@@ -1215,6 +1184,35 @@ public class TimeFormatter extends MeasureFormatter<Time, TimeUnit> {
         }
 
         return result;
+    }
+
+    /**
+     * Splits an exact amount of a given unit into the part to be shown using that unit and the remainder
+     * to be expressed using smaller units.
+     *
+     * @param exact        exact amount expressed in the unit being processed.
+     * @param flags        flags indicating units to include.
+     * @param unitFlag     flag of the unit being processed.
+     * @param smallerFlags flags of all units smaller than the unit being processed.
+     * @return array containing the amount to be shown using this unit (at {@link #VALUE_INDEX}) and the
+     * remainder to be expressed using smaller units (at {@link #DIFF_INDEX}).
+     */
+    private static double[] splitUnit(
+            final double exact, final int flags, final int unitFlag, final int smallerFlags) {
+        var value = 0.0;
+        final double diff;
+        if ((flags & unitFlag) != 0) {
+            if ((flags & smallerFlags) != 0) {
+                // there are smaller units
+                value = Math.floor(exact);
+            } else {
+                value = exact;
+            }
+            diff = exact - value;
+        } else {
+            diff = exact;
+        }
+        return new double[]{value, diff};
     }
 
     /**

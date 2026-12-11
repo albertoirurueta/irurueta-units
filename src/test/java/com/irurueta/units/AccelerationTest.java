@@ -23,118 +23,245 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link Acceleration}.
+ */
 class AccelerationTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var a = new Acceleration();
+    /**
+     * Acceleration value used to build instances in constructor tests.
+     */
+    private static final int ACCELERATION_VALUE = 323;
 
-        // check
+    /**
+     * Value used when replacing the value of an existing acceleration.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance by which two values considered equal differ.
+     */
+    private static final double TOLERANCE_FRACTION = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var a = new Acceleration();
+
         assertNull(a.getValue());
         assertNull(a.getUnit());
-
-        // test constructor with value and unit
-        a = new Acceleration(323, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(323, a.getValue());
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a.getUnit());
-
-        // force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class,
-                () -> new Acceleration(null, AccelerationUnit.METERS_PER_SQUARED_SECOND));
-        assertThrows(IllegalArgumentException.class, () -> new Acceleration(323, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var a = new Acceleration(ACCELERATION_VALUE, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        assertEquals(ACCELERATION_VALUE, a.getValue());
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Acceleration(null, AccelerationUnit.METERS_PER_SQUARED_SECOND));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Acceleration(ACCELERATION_VALUE, null));
+    }
+
+    /**
+     * Checks that accelerations with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a2 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        assertEquals(a1, a2);
+    }
+
+    /**
+     * Checks that accelerations with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a3 = new Acceleration(value + 1.0, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a4 = new Acceleration(value, AccelerationUnit.FEET_PER_SQUARED_SECOND);
 
-        assertEquals(a1, a2);
         assertNotEquals(a1, a3);
         assertNotEquals(a1, a4);
+    }
+
+    /**
+     * Checks that an acceleration is not equal to null or to an object of a different type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var a1 = new Acceleration(new Random().nextDouble(), AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
         assertNotEquals(null, a1);
         assertNotEquals(a1, new Object());
     }
 
+    /**
+     * Checks that equal accelerations have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualAccelerations_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a2 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a3 = new Acceleration(value + 1.0, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a4 = new Acceleration(value, AccelerationUnit.FEET_PER_SQUARED_SECOND);
 
         assertEquals(a1.hashCode(), a1.hashCode());
         assertEquals(a1.hashCode(), a2.hashCode());
+    }
+
+    /**
+     * Checks that accelerations with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a3 = new Acceleration(value + 1.0, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a4 = new Acceleration(value, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
         assertNotEquals(a1.hashCode(), a3.hashCode());
         assertNotEquals(a1.hashCode(), a4.hashCode());
     }
 
+    /**
+     * Checks that accelerations are equal within a tolerance, including after unit conversion.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a2 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a3 = new Acceleration(value + 0.5 * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a4 = new Acceleration(value, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+        final var a3 = new Acceleration(value + TOLERANCE_FRACTION * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a5 = new Acceleration(AccelerationConverter.convert(value, AccelerationUnit.METERS_PER_SQUARED_SECOND,
                 AccelerationUnit.FEET_PER_SQUARED_SECOND), AccelerationUnit.FEET_PER_SQUARED_SECOND);
 
         assertTrue(a1.equals(a1, 0.0));
         assertTrue(a1.equals(a2, 0.0));
-        assertFalse(a1.equals(a3, 0.0));
         assertTrue(a1.equals(a3, ERROR));
-        assertFalse(a1.equals(a4, ERROR));
         assertTrue(a1.equals(a5, ERROR));
+    }
+
+    /**
+     * Checks that accelerations are not equal when they differ by more than the tolerance or have different units.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a3 = new Acceleration(value + TOLERANCE_FRACTION * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a4 = new Acceleration(value, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        assertFalse(a1.equals(a3, 0.0));
+        assertFalse(a1.equals(a4, ERROR));
+    }
+
+    /**
+     * Checks that an acceleration is not equal to null when using a tolerance.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var a1 = new Acceleration(new Random().nextDouble(), AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
         assertFalse(a1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the value provided at construction is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var a = new Acceleration(1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
-        // check
         assertEquals(1, a.getValue());
+    }
 
-        // set new value
-        a.setValue(2.5);
+    /**
+     * Checks that a new value replaces the previous one.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var a = new Acceleration(1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
-        // check
-        assertEquals(2.5, a.getValue());
+        a.setValue(NEW_VALUE);
 
-        // force IllegalArgumentException
+        assertEquals(NEW_VALUE, a.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var a = new Acceleration(1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
         assertThrows(IllegalArgumentException.class, () -> a.setValue(null));
     }
 
+    /**
+     * Checks that the unit provided at construction is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var a = new Acceleration(1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 
-        // check
         assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a new unit replaces the previous one.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var a = new Acceleration(1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
         a.setUnit(AccelerationUnit.FEET_PER_SQUARED_SECOND);
 
-        // check
         assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, a.getUnit());
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var a = new Acceleration(1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
         assertThrows(IllegalArgumentException.class, () -> a.setUnit(null));
     }
 
+    /**
+     * Checks that two primitive values are added and the sum is returned in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -147,8 +274,11 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are added and the sum is returned in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -162,8 +292,11 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that the sum of two accelerations is stored in the result and the operands are unchanged.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoAccelerationsAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -186,95 +319,11 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that a primitive value is added to the instance.
+     */
     @Test
-    void testAddAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = Acceleration.addAndReturnNew(a1, a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
-        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 + value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = a1.addAndReturnNew(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND,
-                AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(),
-                AccelerationConverter.convert(value1 + value2, AccelerationUnit.METERS_PER_SQUARED_SECOND,
-                        AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final Acceleration result = a1.addAndReturnNew(new BigDecimal(value2),
-                AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 + value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = a1.addAndReturnNew(a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
-        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 + value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -288,8 +337,11 @@ class AccelerationTest {
         assertEquals(value1 + value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is added to the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -303,8 +355,11 @@ class AccelerationTest {
         assertEquals(value1 + value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an acceleration is added to the instance and left unchanged.
+     */
     @Test
-    void testAdd6() {
+    void add_whenAcceleration_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -322,8 +377,11 @@ class AccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the instance and another acceleration are added into a result, leaving both unchanged.
+     */
     @Test
-    void testAdd7() {
+    void add_whenAccelerationAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -346,8 +404,110 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that the static sum of two accelerations is returned as a new acceleration in the result unit.
+     */
     @Test
-    void testSubtract1() {
+    void addAndReturnNew_whenTwoAccelerationsAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = Acceleration.addAndReturnNew(a1, a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
+        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 + value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value is added to the instance returning a new acceleration.
+     */
+    @Test
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = a1.addAndReturnNew(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND,
+                AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(),
+                AccelerationConverter.convert(value1 + value2, AccelerationUnit.METERS_PER_SQUARED_SECOND,
+                        AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that a BigDecimal value is added to the instance returning a new acceleration.
+     */
+    @Test
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = a1.addAndReturnNew(new BigDecimal(value2),
+                AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 + value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that an acceleration is added to the instance returning a new acceleration in the result unit.
+     */
+    @Test
+    void addAndReturnNew_whenAccelerationAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = a1.addAndReturnNew(a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
+        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 + value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that two primitive values are subtracted and the difference is returned in the result unit.
+     */
+    @Test
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -360,8 +520,11 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are subtracted and the difference is returned in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -375,8 +538,11 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that the difference of two accelerations is stored in the result and the operands are unchanged.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoAccelerationsAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -399,94 +565,11 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that a primitive value is subtracted from the instance.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final Acceleration a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = Acceleration.subtractAndReturnNew(a1, a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
-        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = a1.subtractAndReturnNew(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND,
-                AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = a1.subtractAndReturnNew(new BigDecimal(value2), AccelerationUnit.METERS_PER_SQUARED_SECOND,
-                AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-
-        final var result = a1.subtractAndReturnNew(a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
-
-        // check
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
-        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
-
-        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
-        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
-                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
-    }
-
-    @Test
-    void testSubtract5() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -500,8 +583,11 @@ class AccelerationTest {
         assertEquals(value1 - value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -515,8 +601,11 @@ class AccelerationTest {
         assertEquals(value1 - value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an acceleration is subtracted from the instance and left unchanged.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenAcceleration_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -534,8 +623,11 @@ class AccelerationTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that another acceleration is subtracted from the instance into a result, leaving both unchanged.
+     */
     @Test
-    void testSubtract8() {
+    void subtract_whenAccelerationAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -558,8 +650,109 @@ class AccelerationTest {
                         AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
     }
 
+    /**
+     * Checks that the static difference of two accelerations is returned as a new acceleration in the result unit.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void subtractAndReturnNew_whenTwoAccelerationsAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = Acceleration.subtractAndReturnNew(a1, a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
+        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value is subtracted from the instance returning a new acceleration.
+     */
+    @Test
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = a1.subtractAndReturnNew(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND,
+                AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance returning a new acceleration.
+     */
+    @Test
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = a1.subtractAndReturnNew(new BigDecimal(value2), AccelerationUnit.METERS_PER_SQUARED_SECOND,
+                AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that an acceleration is subtracted from the instance returning a new acceleration in the result unit.
+     */
+    @Test
+    void subtractAndReturnNew_whenAccelerationAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var a1 = new Acceleration(value1, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a2 = new Acceleration(value2, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+
+        final var result = a1.subtractAndReturnNew(a2, AccelerationUnit.FEET_PER_SQUARED_SECOND);
+
+        // check
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a1.getUnit());
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.METERS_PER_SQUARED_SECOND, a2.getUnit());
+        assertEquals(value2, a2.getValue().doubleValue(), 0.0);
+
+        assertEquals(AccelerationUnit.FEET_PER_SQUARED_SECOND, result.getUnit());
+        assertEquals(result.getValue().doubleValue(), AccelerationConverter.convert(value1 - value2,
+                        AccelerationUnit.METERS_PER_SQUARED_SECOND, AccelerationUnit.FEET_PER_SQUARED_SECOND), ERROR);
+    }
+
+    /**
+     * Checks that a serialized and deserialized acceleration is equal to but not the same as the original.
+     */
+    @Test
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
 

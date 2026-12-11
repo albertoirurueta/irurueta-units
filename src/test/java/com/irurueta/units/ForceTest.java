@@ -48,6 +48,11 @@ class ForceTest {
     private static final int ARBITRARY_VALUE = 323;
 
     /**
+     * Value to be set on an existing instance.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
      * Checks that the empty constructor leaves value and unit unset.
      */
     @Test
@@ -145,9 +150,9 @@ class ForceTest {
         final var f = new Force(1, ForceUnit.NEWTON);
         assertEquals(1, f.getValue());
 
-        f.setValue(2.5);
+        f.setValue(NEW_VALUE);
 
-        assertEquals(2.5, f.getValue());
+        assertEquals(NEW_VALUE, f.getValue());
     }
 
     /**

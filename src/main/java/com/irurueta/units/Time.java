@@ -111,6 +111,45 @@ public class Time extends Measurement<TimeUnit> {
     }
 
     /**
+     * Adds provided time value and unit and updates current time instance.
+     *
+     * @param value time value to be added.
+     * @param unit  unit of time value.
+     */
+    public void add(final double value, final TimeUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided time value and unit and updates current time instance.
+     *
+     * @param value time value to be added.
+     * @param unit  unit of time value.
+     */
+    public void add(final Number value, final TimeUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided time and updates current time instance.
+     *
+     * @param time time to be added.
+     */
+    public void add(final Time time) {
+        add(this, time, this);
+    }
+
+    /**
+     * Adds provided time and stores the result into provided time instance.
+     *
+     * @param t      time to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Time t, final Time result) {
+        add(this, t, result);
+    }
+
+    /**
      * Adds two time instances.
      *
      * @param arg1 1st argument.
@@ -174,45 +213,6 @@ public class Time extends Measurement<TimeUnit> {
     }
 
     /**
-     * Adds provided time value and unit and updates current time instance.
-     *
-     * @param value time value to be added.
-     * @param unit  unit of time value.
-     */
-    public void add(final double value, final TimeUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided time value and unit and updates current time instance.
-     *
-     * @param value time value to be added.
-     * @param unit  unit of time value.
-     */
-    public void add(final Number value, final TimeUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided time and updates current time instance.
-     *
-     * @param time time to be added.
-     */
-    public void add(final Time time) {
-        add(this, time, this);
-    }
-
-    /**
-     * Adds provided time and stores the result into provided time instance.
-     *
-     * @param t      time to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Time t, final Time result) {
-        add(this, t, result);
-    }
-
-    /**
      * Subtracts two time values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -257,6 +257,45 @@ public class Time extends Measurement<TimeUnit> {
      */
     public static void subtract(final Time arg1, final Time arg2, final Time result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided time value and unit and updates current time instance.
+     *
+     * @param value time value to be subtracted.
+     * @param unit  unit of time value.
+     */
+    public void subtract(final double value, final TimeUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided time value and unit and updates current time instance.
+     *
+     * @param value time value to be subtracted.
+     * @param unit  unit of time value.
+     */
+    public void subtract(final Number value, final TimeUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtract provided time and updates current time.
+     *
+     * @param time time to be subtracted.
+     */
+    public void subtract(final Time time) {
+        subtract(this, time, this);
+    }
+
+    /**
+     * Subtracts provided time and stores the result into provided time.
+     *
+     * @param t      time to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Time t, final Time result) {
+        subtract(this, t, result);
     }
 
     /**
@@ -317,44 +356,5 @@ public class Time extends Measurement<TimeUnit> {
      */
     public Time subtractAndReturnNew(final Time t, final TimeUnit unit) {
         return subtractAndReturnNew(this, t, unit);
-    }
-
-    /**
-     * Subtracts provided time value and unit and updates current time instance.
-     *
-     * @param value time value to be subtracted.
-     * @param unit  unit of time value.
-     */
-    public void subtract(final double value, final TimeUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided time value and unit and updates current time instance.
-     *
-     * @param value time value to be subtracted.
-     * @param unit  unit of time value.
-     */
-    public void subtract(final Number value, final TimeUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtract provided time and updates current time.
-     *
-     * @param time time to be subtracted.
-     */
-    public void subtract(final Time time) {
-        subtract(this, time, this);
-    }
-
-    /**
-     * Subtracts provided time and stores the result into provided time.
-     *
-     * @param t      time to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Time t, final Time result) {
-        subtract(this, t, result);
     }
 }

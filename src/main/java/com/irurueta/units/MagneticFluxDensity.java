@@ -114,6 +114,49 @@ public class MagneticFluxDensity extends Measurement<MagneticFluxDensityUnit> {
     }
 
     /**
+     * Adds provided magnetic flux density value and unit and updates current
+     * magnetic flux density instance.
+     *
+     * @param value magnetic flux density value to be added.
+     * @param unit  unit of magnetic flux density value.
+     */
+    public void add(final double value, final MagneticFluxDensityUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided magnetic flux density value and unit and updates current
+     * magnetic flux density instance.
+     *
+     * @param value magnetic flux density value to be added.
+     * @param unit  unit of magnetic flux density value.
+     */
+    public void add(final Number value, final MagneticFluxDensityUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided magnetic flux density and updates current magnetic
+     * flux density instance.
+     *
+     * @param magneticFluxDensity magnetic flux density to be added.
+     */
+    public void add(final MagneticFluxDensity magneticFluxDensity) {
+        add(this, magneticFluxDensity, this);
+    }
+
+    /**
+     * Adds provided magnetic flux density and stores the result into
+     * provided magnetic flux density instance.
+     *
+     * @param b      magnetic flux density to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final MagneticFluxDensity b, final MagneticFluxDensity result) {
+        add(this, b, result);
+    }
+
+    /**
      * Adds two magnetic flux density instances.
      *
      * @param arg1 1st argument.
@@ -176,49 +219,6 @@ public class MagneticFluxDensity extends Measurement<MagneticFluxDensityUnit> {
     }
 
     /**
-     * Adds provided magnetic flux density value and unit and updates current
-     * magnetic flux density instance.
-     *
-     * @param value magnetic flux density value to be added.
-     * @param unit  unit of magnetic flux density value.
-     */
-    public void add(final double value, final MagneticFluxDensityUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided magnetic flux density value and unit and updates current
-     * magnetic flux density instance.
-     *
-     * @param value magnetic flux density value to be added.
-     * @param unit  unit of magnetic flux density value.
-     */
-    public void add(final Number value, final MagneticFluxDensityUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided magnetic flux density and updates current magnetic
-     * flux density instance.
-     *
-     * @param magneticFluxDensity magnetic flux density to be added.
-     */
-    public void add(final MagneticFluxDensity magneticFluxDensity) {
-        add(this, magneticFluxDensity, this);
-    }
-
-    /**
-     * Adds provided magnetic flux density and stores the result into
-     * provided magnetic flux density instance.
-     *
-     * @param b      magnetic flux density to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final MagneticFluxDensity b, final MagneticFluxDensity result) {
-        add(this, b, result);
-    }
-
-    /**
      * Subtracts two magnetic flux density values and units and returns the
      * result.
      *
@@ -267,6 +267,49 @@ public class MagneticFluxDensity extends Measurement<MagneticFluxDensityUnit> {
     public static void subtract(
             final MagneticFluxDensity arg1, final MagneticFluxDensity arg2, final MagneticFluxDensity result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided magnetic flux density value and unit and updates
+     * current magnetic flux density instance.
+     *
+     * @param value magnetic flux density value to be subtracted.
+     * @param unit  unit of magnetic flux density value.
+     */
+    public void subtract(final double value, final MagneticFluxDensityUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided magnetic flux density value and unit and update current
+     * magnetic flux density instance.
+     *
+     * @param value magnetic flux density value to be subtracted.
+     * @param unit  unit of magnetic flux density value.
+     */
+    public void subtract(final Number value, final MagneticFluxDensityUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided magnetic flux density and updates current magnetic
+     * flux density.
+     *
+     * @param b magnetic flux density to be subtracted.
+     */
+    public void subtract(final MagneticFluxDensity b) {
+        subtract(this, b, this);
+    }
+
+    /**
+     * Subtracts provided magnetic flux density and stores the result into
+     * provided magnetic flux density.
+     *
+     * @param b      magnetic flux density to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final MagneticFluxDensity b, final MagneticFluxDensity result) {
+        subtract(this, b, result);
     }
 
     /**
@@ -329,48 +372,5 @@ public class MagneticFluxDensity extends Measurement<MagneticFluxDensityUnit> {
      */
     public MagneticFluxDensity subtractAndReturnNew(final MagneticFluxDensity b, final MagneticFluxDensityUnit unit) {
         return subtractAndReturnNew(this, b, unit);
-    }
-
-    /**
-     * Subtracts provided magnetic flux density value and unit and updates
-     * current magnetic flux density instance.
-     *
-     * @param value magnetic flux density value to be subtracted.
-     * @param unit  unit of magnetic flux density value.
-     */
-    public void subtract(final double value, final MagneticFluxDensityUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided magnetic flux density value and unit and update current
-     * magnetic flux density instance.
-     *
-     * @param value magnetic flux density value to be subtracted.
-     * @param unit  unit of magnetic flux density value.
-     */
-    public void subtract(final Number value, final MagneticFluxDensityUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided magnetic flux density and updates current magnetic
-     * flux density.
-     *
-     * @param b magnetic flux density to be subtracted.
-     */
-    public void subtract(final MagneticFluxDensity b) {
-        subtract(this, b, this);
-    }
-
-    /**
-     * Subtracts provided magnetic flux density and stores the result into
-     * provided magnetic flux density.
-     *
-     * @param b      magnetic flux density to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final MagneticFluxDensity b, final MagneticFluxDensity result) {
-        subtract(this, b, result);
     }
 }

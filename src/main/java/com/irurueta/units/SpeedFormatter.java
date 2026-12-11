@@ -220,7 +220,7 @@ public class SpeedFormatter extends MeasureFormatter<Speed, SpeedUnit> {
     public String formatAndConvertImperial(final Number value, final SpeedUnit unit) {
         final var v = value.doubleValue();
 
-        final double feetPerSecond = SpeedConverter.convert(v, unit, SpeedUnit.FEET_PER_SECOND);
+        final var feetPerSecond = SpeedConverter.convert(v, unit, SpeedUnit.FEET_PER_SECOND);
         if (Math.abs(feetPerSecond) < SpeedConverter.METERS_PER_MILE
                 / SpeedConverter.SECONDS_PER_HOUR / SpeedConverter.METERS_PER_FOOT) {
             return format(feetPerSecond, SpeedUnit.FEET_PER_SECOND);

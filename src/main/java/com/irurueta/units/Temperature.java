@@ -114,6 +114,48 @@ public class Temperature extends Measurement<TemperatureUnit> {
     }
 
     /**
+     * Adds provided temperature value and unit and updates current temperature
+     * instance.
+     *
+     * @param value temperature value to be added.
+     * @param unit  unit of temperature value.
+     */
+    public void add(final double value, final TemperatureUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided temperature value and unit and updates current temperature
+     * instance.
+     *
+     * @param value temperature value to be added.
+     * @param unit  unit of temperature value.
+     */
+    public void add(final Number value, final TemperatureUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided temperature and updates current temperature instance.
+     *
+     * @param temperature temperature to be added.
+     */
+    public void add(final Temperature temperature) {
+        add(this, temperature, this);
+    }
+
+    /**
+     * Adds provided temperature and stores the result into provided temperature
+     * instance.
+     *
+     * @param t      temperature to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Temperature t, final Temperature result) {
+        add(this, t, result);
+    }
+
+    /**
      * Adds two temperature instances.
      *
      * @param arg1 1st argument.
@@ -176,48 +218,6 @@ public class Temperature extends Measurement<TemperatureUnit> {
     }
 
     /**
-     * Adds provided temperature value and unit and updates current temperature
-     * instance.
-     *
-     * @param value temperature value to be added.
-     * @param unit  unit of temperature value.
-     */
-    public void add(final double value, final TemperatureUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided temperature value and unit and updates current temperature
-     * instance.
-     *
-     * @param value temperature value to be added.
-     * @param unit  unit of temperature value.
-     */
-    public void add(final Number value, final TemperatureUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided temperature and updates current temperature instance.
-     *
-     * @param temperature temperature to be added.
-     */
-    public void add(final Temperature temperature) {
-        add(this, temperature, this);
-    }
-
-    /**
-     * Adds provided temperature and stores the result into provided temperature
-     * instance.
-     *
-     * @param t      temperature to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Temperature t, final Temperature result) {
-        add(this, t, result);
-    }
-
-    /**
      * Subtracts two temperature values and unit and returns the result.
      *
      * @param value1     1st argument value.
@@ -265,6 +265,48 @@ public class Temperature extends Measurement<TemperatureUnit> {
      */
     public static void subtract(final Temperature arg1, final Temperature arg2, final Temperature result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided temperature value and unit and updates current
+     * temperature instance.
+     *
+     * @param value temperature value to be subtracted.
+     * @param unit  unit of temperature value.
+     */
+    public void subtract(final double value, final TemperatureUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided temperature value and unit and updates current
+     * temperature instance.
+     *
+     * @param value temperature value to be subtracted.
+     * @param unit  unit of temperature value.
+     */
+    public void subtract(final Number value, final TemperatureUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided temperature and updates current temperature.
+     *
+     * @param temperature temperature to be subtracted.
+     */
+    public void subtract(final Temperature temperature) {
+        subtract(this, temperature, this);
+    }
+
+    /**
+     * Subtracts provided temperature and stores the result into provided
+     * temperature.
+     *
+     * @param t      temperature to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Temperature t, final Temperature result) {
+        subtract(this, t, result);
     }
 
     /**
@@ -327,47 +369,5 @@ public class Temperature extends Measurement<TemperatureUnit> {
      */
     public Temperature subtractAndReturnNew(final Temperature t, final TemperatureUnit unit) {
         return subtractAndReturnNew(this, t, unit);
-    }
-
-    /**
-     * Subtracts provided temperature value and unit and updates current
-     * temperature instance.
-     *
-     * @param value temperature value to be subtracted.
-     * @param unit  unit of temperature value.
-     */
-    public void subtract(final double value, final TemperatureUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided temperature value and unit and updates current
-     * temperature instance.
-     *
-     * @param value temperature value to be subtracted.
-     * @param unit  unit of temperature value.
-     */
-    public void subtract(final Number value, final TemperatureUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided temperature and updates current temperature.
-     *
-     * @param temperature temperature to be subtracted.
-     */
-    public void subtract(final Temperature temperature) {
-        subtract(this, temperature, this);
-    }
-
-    /**
-     * Subtracts provided temperature and stores the result into provided
-     * temperature.
-     *
-     * @param t      temperature to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Temperature t, final Temperature result) {
-        subtract(this, t, result);
     }
 }

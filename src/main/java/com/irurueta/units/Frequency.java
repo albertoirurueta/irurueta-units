@@ -116,6 +116,45 @@ public class Frequency extends Measurement<FrequencyUnit> {
     }
 
     /**
+     * Adds provided frequency value and unit and updates current frequency instance.
+     *
+     * @param value frequency value to be added.
+     * @param unit  unit of frequency value.
+     */
+    public void add(final double value, final FrequencyUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided frequency value and unit and updates current frequency instance.
+     *
+     * @param value frequency value to be added.
+     * @param unit  unit of frequency value.
+     */
+    public void add(final Number value, final FrequencyUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided frequency and updates current frequency instance.
+     *
+     * @param frequency frequency to be added.
+     */
+    public void add(final Frequency frequency) {
+        add(this, frequency, this);
+    }
+
+    /**
+     * Adds provided frequency and stores the result into provided frequency instance.
+     *
+     * @param f      frequency to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Frequency f, final Frequency result) {
+        add(this, f, result);
+    }
+
+    /**
      * Adds two frequency instances.
      *
      * @param arg1 1st argument.
@@ -174,45 +213,6 @@ public class Frequency extends Measurement<FrequencyUnit> {
     }
 
     /**
-     * Adds provided frequency value and unit and updates current frequency instance.
-     *
-     * @param value frequency value to be added.
-     * @param unit  unit of frequency value.
-     */
-    public void add(final double value, final FrequencyUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided frequency value and unit and updates current frequency instance.
-     *
-     * @param value frequency value to be added.
-     * @param unit  unit of frequency value.
-     */
-    public void add(final Number value, final FrequencyUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided frequency and updates current frequency instance.
-     *
-     * @param frequency frequency to be added.
-     */
-    public void add(final Frequency frequency) {
-        add(this, frequency, this);
-    }
-
-    /**
-     * Adds provided frequency and stores the result into provided frequency instance.
-     *
-     * @param f      frequency to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Frequency f, final Frequency result) {
-        add(this, f, result);
-    }
-
-    /**
      * Subtracts two frequency values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -258,6 +258,46 @@ public class Frequency extends Measurement<FrequencyUnit> {
     public static void subtract(
             final Frequency arg1, final Frequency arg2, final Frequency result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided frequency value and unit and updates current frequency
+     * instance.
+     *
+     * @param value frequency value to be subtracted.
+     * @param unit  unit of frequency value.
+     */
+    public void subtract(final double value, final FrequencyUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided frequency value and unit and updates current frequency instance.
+     *
+     * @param value frequency value to be subtracted.
+     * @param unit  unit of frequency value.
+     */
+    public void subtract(final Number value, final FrequencyUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided frequency and updates current frequency.
+     *
+     * @param frequency frequency to be subtracted.
+     */
+    public void subtract(final Frequency frequency) {
+        subtract(this, frequency, this);
+    }
+
+    /**
+     * Subtracts provided frequency and stores the result into provided frequency.
+     *
+     * @param f      frequency to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Frequency f, final Frequency result) {
+        subtract(this, f, result);
     }
 
     /**
@@ -319,45 +359,5 @@ public class Frequency extends Measurement<FrequencyUnit> {
      */
     public Frequency subtractAndReturnNew(final Frequency f, final FrequencyUnit unit) {
         return subtractAndReturnNew(this, f, unit);
-    }
-
-    /**
-     * Subtracts provided frequency value and unit and updates current frequency
-     * instance.
-     *
-     * @param value frequency value to be subtracted.
-     * @param unit  unit of frequency value.
-     */
-    public void subtract(final double value, final FrequencyUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided frequency value and unit and updates current frequency instance.
-     *
-     * @param value frequency value to be subtracted.
-     * @param unit  unit of frequency value.
-     */
-    public void subtract(final Number value, final FrequencyUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided frequency and updates current frequency.
-     *
-     * @param frequency frequency to be subtracted.
-     */
-    public void subtract(final Frequency frequency) {
-        subtract(this, frequency, this);
-    }
-
-    /**
-     * Subtracts provided frequency and stores the result into provided frequency.
-     *
-     * @param f      frequency to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Frequency f, final Frequency result) {
-        subtract(this, f, result);
     }
 }

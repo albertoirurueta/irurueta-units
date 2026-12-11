@@ -63,20 +63,6 @@ public final class PowerConverter {
     }
 
     /**
-     * Converts a power instance to requested output unit.
-     *
-     * @param input      input power to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted power.
-     */
-    public static Power convertAndReturnNew(
-            final Power input, final PowerUnit outputUnit) {
-        final var result = new Power();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a power to requested output unit.
      *
      * @param power      input power to be converted and updated.
@@ -138,6 +124,20 @@ public final class PowerConverter {
             case HORSEPOWER -> wattsToHorsepower(watts);
             default -> watts;
         };
+    }
+
+    /**
+     * Converts a power instance to requested output unit.
+     *
+     * @param input      input power to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted power.
+     */
+    public static Power convertAndReturnNew(
+            final Power input, final PowerUnit outputUnit) {
+        final var result = new Power();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

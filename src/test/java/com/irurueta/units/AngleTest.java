@@ -23,116 +23,250 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link Angle}.
+ */
 class AngleTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var a = new Angle();
+    /**
+     * Half turn expressed in degrees, used to convert degrees to radians.
+     */
+    private static final double HALF_TURN_DEGREES = 180.0;
 
-        // check
+    /**
+     * Angle value used to build instances in constructor tests.
+     */
+    private static final int ANGLE_VALUE = 323;
+
+    /**
+     * Value used when replacing the value of an existing angle.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance by which two values considered equal differ.
+     */
+    private static final double TOLERANCE_FRACTION = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var a = new Angle();
+
         assertNull(a.getValue());
         assertNull(a.getUnit());
-
-        // test constructor with value and unit
-        a = new Angle(323, AngleUnit.DEGREES);
-
-        // check
-        assertEquals(323, a.getValue());
-        assertEquals(AngleUnit.DEGREES, a.getUnit());
-
-        // force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> new Angle(null, AngleUnit.DEGREES));
-        assertThrows(IllegalArgumentException.class, () ->  new Angle(323, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var a = new Angle(ANGLE_VALUE, AngleUnit.DEGREES);
+
+        assertEquals(ANGLE_VALUE, a.getValue());
+        assertEquals(AngleUnit.DEGREES, a.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Angle(null, AngleUnit.DEGREES));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Angle(ANGLE_VALUE, null));
+    }
+
+    /**
+     * Checks that angles with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var a1 = new Angle(value, AngleUnit.DEGREES);
         final var a2 = new Angle(value, AngleUnit.DEGREES);
+
+        assertEquals(a1, a2);
+    }
+
+    /**
+     * Checks that angles with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Angle(value, AngleUnit.DEGREES);
         final var a3 = new Angle(value + 1.0, AngleUnit.DEGREES);
         final var a4 = new Angle(value, AngleUnit.RADIANS);
 
-        assertEquals(a1, a2);
         assertNotEquals(a1, a3);
         assertNotEquals(a1, a4);
+    }
+
+    /**
+     * Checks that an angle is not equal to null or to an object of another type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Angle(value, AngleUnit.DEGREES);
 
         assertNotEquals(null, a1);
         assertNotEquals(a1, new Object());
     }
 
+    /**
+     * Checks that equal angles have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualAngles_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var a1 = new Angle(value, AngleUnit.DEGREES);
         final var a2 = new Angle(value, AngleUnit.DEGREES);
-        final var a3 = new Angle(value + 1.0, AngleUnit.DEGREES);
-        final var a4 = new Angle(value, AngleUnit.RADIANS);
 
         assertEquals(a1.hashCode(), a1.hashCode());
         assertEquals(a1.hashCode(), a2.hashCode());
+    }
+
+    /**
+     * Checks that angles with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Angle(value, AngleUnit.DEGREES);
+        final var a3 = new Angle(value + 1.0, AngleUnit.DEGREES);
+        final var a4 = new Angle(value, AngleUnit.RADIANS);
+
         assertNotEquals(a1.hashCode(), a3.hashCode());
         assertNotEquals(a1.hashCode(), a4.hashCode());
     }
 
+    /**
+     * Checks that equality with tolerance holds for equivalent angles within the tolerance.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var a1 = new Angle(value, AngleUnit.DEGREES);
         final var a2 = new Angle(value, AngleUnit.DEGREES);
-        final var a3 = new Angle(value + 0.5 * ERROR, AngleUnit.DEGREES);
-        final var a4 = new Angle(value, AngleUnit.RADIANS);
-        final var a5 = new Angle(value * Math.PI / 180.0, AngleUnit.RADIANS);
+        final var a3 = new Angle(value + TOLERANCE_FRACTION * ERROR, AngleUnit.DEGREES);
+        final var a5 = new Angle(value * Math.PI / HALF_TURN_DEGREES, AngleUnit.RADIANS);
 
         assertTrue(a1.equals(a1, 0.0));
         assertTrue(a1.equals(a2, 0.0));
-        assertFalse(a1.equals(a3, 0.0));
         assertTrue(a1.equals(a3, ERROR));
-        assertFalse(a1.equals(a4, ERROR));
         assertTrue(a1.equals(a5, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance fails when values differ more than the tolerance or units differ.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Angle(value, AngleUnit.DEGREES);
+        final var a3 = new Angle(value + TOLERANCE_FRACTION * ERROR, AngleUnit.DEGREES);
+        final var a4 = new Angle(value, AngleUnit.RADIANS);
+
+        assertFalse(a1.equals(a3, 0.0));
+        assertFalse(a1.equals(a4, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance returns false for a null angle.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var a1 = new Angle(value, AngleUnit.DEGREES);
 
         assertFalse(a1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the initial value is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var a = new Angle(1, AngleUnit.DEGREES);
 
-        // check
         assertEquals(1, a.getValue());
+    }
 
-        // set new value
-        a.setValue(2.5);
+    /**
+     * Checks that a new value can be set.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var a = new Angle(1, AngleUnit.DEGREES);
 
-        // check
-        assertEquals(2.5, a.getValue());
+        a.setValue(NEW_VALUE);
 
-        // force IllegalArgumentException
+        assertEquals(NEW_VALUE, a.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var a = new Angle(1, AngleUnit.DEGREES);
+
         assertThrows(IllegalArgumentException.class, () -> a.setValue(null));
     }
 
+    /**
+     * Checks that the initial unit is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var a = new Angle(1, AngleUnit.DEGREES);
 
-        // check
         assertEquals(AngleUnit.DEGREES, a.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a new unit can be set.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var a = new Angle(1, AngleUnit.DEGREES);
+
         a.setUnit(AngleUnit.RADIANS);
 
-        // check
         assertEquals(AngleUnit.RADIANS, a.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var a = new Angle(1, AngleUnit.DEGREES);
+
         assertThrows(IllegalArgumentException.class, () -> a.setUnit(null));
     }
 
+    /**
+     * Checks that adding two primitive values returns the sum in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -140,11 +274,14 @@ class AngleTest {
         final var result = Angle.add(value1, AngleUnit.DEGREES, value2, AngleUnit.DEGREES, AngleUnit.RADIANS);
 
         // check
-        assertEquals((value1 + value2) * Math.PI / 180.0, result, ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result, ERROR);
     }
 
+    /**
+     * Checks that adding two BigDecimal values returns the sum in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -153,11 +290,14 @@ class AngleTest {
                 AngleUnit.DEGREES, AngleUnit.RADIANS);
 
         // check
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding two angles stores the sum in the result and leaves the operands unchanged.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoAnglesAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -170,17 +310,20 @@ class AngleTest {
 
         // check
         assertEquals(AngleUnit.DEGREES, a1.getUnit());
-        assertEquals(value1, a1.getValue().doubleValue(),0.0);
+        assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.DEGREES, a2.getUnit());
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that the static addition of two angles returns a new angle with the sum in the result unit.
+     */
     @Test
-    void testAddAndReturnNew1() {
+    void addAndReturnNew_whenTwoAnglesAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -198,11 +341,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a primitive value returns a new angle and leaves the instance unchanged.
+     */
     @Test
-    void testAddAndReturnNew2() {
+    void addAndReturnNew_whenDoubleValueAndUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -216,11 +362,14 @@ class AngleTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a BigDecimal value returns a new angle and leaves the instance unchanged.
+     */
     @Test
-    void testAddAndReturnNew3() {
+    void addAndReturnNew_whenBigDecimalValueAndUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -234,11 +383,14 @@ class AngleTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding an angle returns a new angle and leaves the operands unchanged.
+     */
     @Test
-    void testAddAndReturnNew4() {
+    void addAndReturnNew_whenAngleAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -256,11 +408,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a primitive value updates the instance.
+     */
     @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -274,8 +429,11 @@ class AngleTest {
         assertEquals(value1 + value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a BigDecimal value updates the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -289,8 +447,11 @@ class AngleTest {
         assertEquals(value1 + value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding an angle updates the instance and leaves the operand unchanged.
+     */
     @Test
-    void testAdd6() {
+    void add_whenAngle_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -308,8 +469,11 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that adding an angle stores the sum in the result and leaves the operands unchanged.
+     */
     @Test
-    void testAdd7() {
+    void add_whenAngleAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -328,11 +492,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 + value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting two primitive values returns the difference in the result unit.
+     */
     @Test
-    void testSubtract1() {
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -340,11 +507,14 @@ class AngleTest {
         final var result = Angle.subtract(value1, AngleUnit.DEGREES, value2, AngleUnit.DEGREES, AngleUnit.RADIANS);
 
         // check
-        assertEquals((value1 - value2) * Math.PI / 180.0, result, ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result, ERROR);
     }
 
+    /**
+     * Checks that subtracting two BigDecimal values returns the difference in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -353,11 +523,14 @@ class AngleTest {
                 AngleUnit.DEGREES, AngleUnit.RADIANS);
 
         // check
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting two angles stores the difference in the result and leaves the operands unchanged.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoAnglesAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -376,11 +549,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that the static subtraction of two angles returns a new angle with the difference in the result unit.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
+    void subtractAndReturnNew_whenTwoAnglesAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -398,11 +574,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a primitive value returns a new angle and leaves the instance unchanged.
+     */
     @Test
-    void testSubtractAndReturnNew2() {
+    void subtractAndReturnNew_whenDoubleValueAndUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -416,11 +595,14 @@ class AngleTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a BigDecimal value returns a new angle and leaves the instance unchanged.
+     */
     @Test
-    void testSubtractAndReturnNew3() {
+    void subtractAndReturnNew_whenBigDecimalValueAndUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -434,11 +616,14 @@ class AngleTest {
         assertEquals(value1, a1.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting an angle returns a new angle and leaves the operands unchanged.
+     */
     @Test
-    void testSubtractAndReturnNew4() {
+    void subtractAndReturnNew_whenAngleAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -456,11 +641,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a primitive value updates the instance.
+     */
     @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -474,8 +662,11 @@ class AngleTest {
         assertEquals(value1 - value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a BigDecimal value updates the instance.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -489,8 +680,11 @@ class AngleTest {
         assertEquals(value1 - value2, a1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting an angle updates the instance and leaves the operand unchanged.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenAngle_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -508,8 +702,11 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that subtracting an angle stores the difference in the result and leaves the operands unchanged.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenAngleAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -528,11 +725,14 @@ class AngleTest {
         assertEquals(value2, a2.getValue().doubleValue(), 0.0);
 
         assertEquals(AngleUnit.RADIANS, result.getUnit());
-        assertEquals((value1 - value2) * Math.PI / 180.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * Math.PI / HALF_TURN_DEGREES, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that an angle is equal to its deserialized copy.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var a1 = new Angle(value, AngleUnit.DEGREES);
 

@@ -57,6 +57,21 @@ class PowerConverterTest {
     private static final double ERROR = 1e-6;
 
     /**
+     * Ratio between consecutive metric prefixes.
+     */
+    private static final double METRIC_PREFIX_RATIO = 1000.0;
+
+    /**
+     * Inverse of the ratio between consecutive metric prefixes.
+     */
+    private static final double INVERSE_METRIC_PREFIX_RATIO = 1.0e-3;
+
+    /**
+     * Expected watts in a mechanical horsepower.
+     */
+    private static final double EXPECTED_WATTS_PER_HORSEPOWER = 745.69987158227022;
+
+    /**
      * Checks kilowatt to watt conversions.
      */
     @Test
@@ -97,11 +112,13 @@ class PowerConverterTest {
      */
     @Test
     void convert_whenKnownValues_returnsExpectedResult() {
-        assertEquals(1000.0, PowerConverter.convert(1.0, PowerUnit.KILOWATT, PowerUnit.WATT), ERROR);
-        assertEquals(1000.0, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.KILOWATT), ERROR);
-        assertEquals(1000.0, PowerConverter.convert(1.0, PowerUnit.GIGAWATT, PowerUnit.MEGAWATT), ERROR);
-        assertEquals(1.0e-3, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.GIGAWATT), ERROR);
-        assertEquals(745.69987158227022, PowerConverter.convert(1.0, PowerUnit.HORSEPOWER, PowerUnit.WATT), ERROR);
+        assertEquals(METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.KILOWATT, PowerUnit.WATT), ERROR);
+        assertEquals(METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.KILOWATT), ERROR);
+        assertEquals(METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.GIGAWATT, PowerUnit.MEGAWATT), ERROR);
+        assertEquals(INVERSE_METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.GIGAWATT),
+                ERROR);
+        assertEquals(EXPECTED_WATTS_PER_HORSEPOWER, PowerConverter.convert(1.0, PowerUnit.HORSEPOWER, PowerUnit.WATT),
+                ERROR);
     }
 
     /**

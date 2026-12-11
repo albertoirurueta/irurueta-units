@@ -79,19 +79,6 @@ public final class DistanceConverter {
     }
 
     /**
-     * Converts a distance to requested output unit.
-     *
-     * @param input      input distance to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted distance.
-     */
-    public static Distance convertAndReturnNew(final Distance input, final DistanceUnit outputUnit) {
-        final var result = new Distance();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a distance to requested output unit.
      *
      * @param distance   input distance to be converted and updated.
@@ -160,6 +147,19 @@ public final class DistanceConverter {
             case MILE -> meterToMile(meters);
             default -> meters;
         };
+    }
+
+    /**
+     * Converts a distance to requested output unit.
+     *
+     * @param input      input distance to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted distance.
+     */
+    public static Distance convertAndReturnNew(final Distance input, final DistanceUnit outputUnit) {
+        final var result = new Distance();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

@@ -93,20 +93,6 @@ public final class VolumeConverter {
     }
 
     /**
-     * Converts a volume to requested output unit.
-     *
-     * @param input      input volume to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted volume.
-     */
-    public static Volume convertAndReturnNew(
-            final Volume input, final VolumeUnit outputUnit) {
-        final var result = new Volume();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a volume to requested output unit.
      *
      * @param volume     input volume to be converted and updated.
@@ -179,6 +165,20 @@ public final class VolumeConverter {
             case BARREL -> cubicMeterToBarrel(cubicMeters);
             default -> cubicMeters;
         };
+    }
+
+    /**
+     * Converts a volume to requested output unit.
+     *
+     * @param input      input volume to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted volume.
+     */
+    public static Volume convertAndReturnNew(
+            final Volume input, final VolumeUnit outputUnit) {
+        final var result = new Volume();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

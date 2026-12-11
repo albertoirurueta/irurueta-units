@@ -117,6 +117,18 @@ public class FrequencyFormatter extends MeasureFormatter<Frequency, FrequencyUni
     }
 
     /**
+     * Returns unit system this instance will use based on its assigned locale.
+     * Notice that if no locale was assigned, then the default system locale
+     * will be used.
+     *
+     * @return unit system this instance will use.
+     */
+    @Override
+    public UnitSystem getUnitSystem() {
+        return UnitSystem.METRIC;
+    }
+
+    /**
      * Parses provided string and tries to determine a frequency value and unit.
      *
      * @param source a string to be parsed.
@@ -226,17 +238,5 @@ public class FrequencyFormatter extends MeasureFormatter<Frequency, FrequencyUni
             case TERAHERTZ -> TERAHERTZ;
             default -> HERTZ;
         };
-    }
-
-    /**
-     * Returns unit system this instance will use based on its assigned locale.
-     * Notice that if no locale was assigned, then the default system locale
-     * will be used.
-     *
-     * @return unit system this instance will use.
-     */
-    @Override
-    public UnitSystem getUnitSystem() {
-        return UnitSystem.METRIC;
     }
 }

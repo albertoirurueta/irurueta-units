@@ -63,20 +63,6 @@ public final class PressureConverter {
     }
 
     /**
-     * Converts a pressure instance to requested output unit.
-     *
-     * @param input      input pressure to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted pressure.
-     */
-    public static Pressure convertAndReturnNew(
-            final Pressure input, final PressureUnit outputUnit) {
-        final var result = new Pressure();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a pressure to requested output unit.
      *
      * @param pressure   input pressure to be converted and updated.
@@ -138,6 +124,20 @@ public final class PressureConverter {
             case PSI -> pascalsToPsi(pascals);
             default -> pascals;
         };
+    }
+
+    /**
+     * Converts a pressure instance to requested output unit.
+     *
+     * @param input      input pressure to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted pressure.
+     */
+    public static Pressure convertAndReturnNew(
+            final Pressure input, final PressureUnit outputUnit) {
+        final var result = new Pressure();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

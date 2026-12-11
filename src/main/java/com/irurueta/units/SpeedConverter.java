@@ -63,20 +63,6 @@ public final class SpeedConverter {
     }
 
     /**
-     * Converts a speed instance to requested output unit.
-     *
-     * @param input      input speed to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted speed.
-     */
-    public static Speed convertAndReturnNew(
-            final Speed input, final SpeedUnit outputUnit) {
-        final var result = new Speed();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a speed to requested output unit.
      *
      * @param speed      input speed to be converted and updated.
@@ -138,6 +124,20 @@ public final class SpeedConverter {
             case KILOMETERS_PER_SECOND -> metersPerSecondToKilometersPerSecond(metersPerSecond);
             default -> metersPerSecond;
         };
+    }
+
+    /**
+     * Converts a speed instance to requested output unit.
+     *
+     * @param input      input speed to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted speed.
+     */
+    public static Speed convertAndReturnNew(
+            final Speed input, final SpeedUnit outputUnit) {
+        final var result = new Speed();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

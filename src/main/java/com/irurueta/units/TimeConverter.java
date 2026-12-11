@@ -94,19 +94,6 @@ public final class TimeConverter {
     }
 
     /**
-     * Converts a time to requested output unit.
-     *
-     * @param input      input time to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted time.
-     */
-    public static Time convertAndReturnNew(final Time input, final TimeUnit outputUnit) {
-        final var result = new Time();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a time to requested output unit.
      *
      * @param time       input time to be converted and updated.
@@ -180,6 +167,19 @@ public final class TimeConverter {
             case CENTURY -> secondToCentury(seconds);
             default -> seconds;
         };
+    }
+
+    /**
+     * Converts a time to requested output unit.
+     *
+     * @param input      input time to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted time.
+     */
+    public static Time convertAndReturnNew(final Time input, final TimeUnit outputUnit) {
+        final var result = new Time();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

@@ -22,31 +22,82 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link TimeConverter}.
+ */
 class TimeConverterTest {
 
+    /**
+     * Seconds in one nanosecond.
+     */
     private static final double SECONDS_PER_NANOSECOND = 1e-9;
+
+    /**
+     * Seconds in one microsecond.
+     */
     private static final double SECONDS_PER_MICROSECOND = 1e-6;
+
+    /**
+     * Seconds in one millisecond.
+     */
     private static final double SECONDS_PER_MILLISECOND = 1e-3;
+
+    /**
+     * Seconds in one minute.
+     */
     private static final double SECONDS_PER_MINUTE = 60.0;
+
+    /**
+     * Seconds in one hour.
+     */
     private static final double SECONDS_PER_HOUR = 3600.0;
+
+    /**
+     * Seconds in one day.
+     */
     private static final double SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR;
+
+    /**
+     * Seconds in one week.
+     */
     private static final double SECONDS_PER_WEEK = 7 * SECONDS_PER_DAY;
+
+    /**
+     * Seconds in one month (30 days).
+     */
     private static final double SECONDS_PER_MONTH = 30 * SECONDS_PER_DAY;
+
+    /**
+     * Seconds in one year (365 days).
+     */
     private static final double SECONDS_PER_YEAR = 365 * SECONDS_PER_DAY;
+
+    /**
+     * Seconds in one century.
+     */
     private static final double SECONDS_PER_CENTURY = 100 * SECONDS_PER_YEAR;
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Checks conversion between seconds and nanoseconds in both directions.
+     */
     @Test
-    void testSecondNanosecond() {
+    void secondToNanosecond_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_NANOSECOND, TimeConverter.secondToNanosecond(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_NANOSECOND, TimeConverter.nanosecondToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and microseconds in both directions.
+     */
     @Test
-    void testSecondMicrosecond() {
+    void secondToMicrosecond_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_MICROSECOND, TimeConverter.secondToMicrosecond(inputValue),
@@ -55,8 +106,11 @@ class TimeConverterTest {
                 ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and milliseconds in both directions.
+     */
     @Test
-    void testSecondMillisecond() {
+    void secondToMillisecond_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_MILLISECOND, TimeConverter.secondToMillisecond(inputValue),
@@ -65,64 +119,88 @@ class TimeConverterTest {
                 ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and minutes in both directions.
+     */
     @Test
-    void testSecondMinute() {
+    void secondToMinute_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_MINUTE, TimeConverter.secondToMinute(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_MINUTE, TimeConverter.minuteToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and hours in both directions.
+     */
     @Test
-    void testSecondHour() {
+    void secondToHour_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_HOUR, TimeConverter.secondToHour(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_HOUR, TimeConverter.hourToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and days in both directions.
+     */
     @Test
-    void testSecondDay() {
+    void secondToDay_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_DAY, TimeConverter.secondToDay(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_DAY, TimeConverter.dayToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and weeks in both directions.
+     */
     @Test
-    void testSecondWeek() {
+    void secondToWeek_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_WEEK, TimeConverter.secondToWeek(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_WEEK, TimeConverter.weekToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and months in both directions.
+     */
     @Test
-    void testSecondMonth() {
+    void secondToMonth_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_MONTH, TimeConverter.secondToMonth(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_MONTH, TimeConverter.monthToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and years in both directions.
+     */
     @Test
-    void testSecondYear() {
+    void secondToYear_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_YEAR, TimeConverter.secondToYear(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_YEAR, TimeConverter.yearToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between seconds and centurys in both directions.
+     */
     @Test
-    void testSecondCentury() {
+    void secondToCentury_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / SECONDS_PER_CENTURY, TimeConverter.secondToCentury(inputValue), ERROR);
         assertEquals(inputValue * SECONDS_PER_CENTURY, TimeConverter.centuryToSecond(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion of a primitive value from nanosecond to every unit.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValueFromNanosecond_returnsConvertedValue() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue, TimeConverter.convert(inputValue, TimeUnit.NANOSECOND, TimeUnit.NANOSECOND), ERROR);
@@ -146,6 +224,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.NANOSECOND, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.nanosecondToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.NANOSECOND, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from microsecond to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMicrosecond_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.microsecondToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MICROSECOND, TimeUnit.NANOSECOND), ERROR);
@@ -168,6 +254,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.MICROSECOND, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.microsecondToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MICROSECOND, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from millisecond to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMillisecond_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.millisecondToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MILLISECOND, TimeUnit.NANOSECOND), ERROR);
@@ -190,6 +284,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.MILLISECOND, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.millisecondToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MILLISECOND, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from second to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromSecond_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(inputValue),
                 TimeConverter.convert(inputValue, TimeUnit.SECOND, TimeUnit.NANOSECOND), ERROR);
@@ -213,6 +315,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.SECOND, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(inputValue),
                 TimeConverter.convert(inputValue, TimeUnit.SECOND, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from minute to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMinute_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.minuteToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MINUTE, TimeUnit.NANOSECOND), ERROR);
@@ -235,6 +345,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.MINUTE, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.minuteToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MINUTE, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from hour to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromHour_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.hourToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.HOUR, TimeUnit.NANOSECOND), ERROR);
@@ -257,6 +375,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.HOUR, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.hourToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.HOUR, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from day to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromDay_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.dayToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.DAY, TimeUnit.NANOSECOND), ERROR);
@@ -279,6 +405,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.DAY, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.dayToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.DAY, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from week to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromWeek_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.weekToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.WEEK, TimeUnit.NANOSECOND), ERROR);
@@ -301,6 +435,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.WEEK, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.weekToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.WEEK, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from month to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMonth_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.monthToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MONTH, TimeUnit.NANOSECOND), ERROR);
@@ -323,6 +465,14 @@ class TimeConverterTest {
                 TimeConverter.convert(inputValue, TimeUnit.MONTH, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.monthToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.MONTH, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from year to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromYear_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.yearToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.YEAR, TimeUnit.NANOSECOND), ERROR);
@@ -345,6 +495,14 @@ class TimeConverterTest {
         assertEquals(inputValue, TimeConverter.convert(inputValue, TimeUnit.YEAR, TimeUnit.YEAR), ERROR);
         assertEquals(TimeConverter.secondToCentury(TimeConverter.yearToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.YEAR, TimeUnit.CENTURY), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from century to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCentury_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(TimeConverter.secondToNanosecond(TimeConverter.centuryToSecond(inputValue)),
                 TimeConverter.convert(inputValue, TimeUnit.CENTURY, TimeUnit.NANOSECOND), ERROR);
@@ -369,16 +527,22 @@ class TimeConverterTest {
         assertEquals(inputValue, TimeConverter.convert(inputValue, TimeUnit.CENTURY, TimeUnit.CENTURY), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is converted between equal units without change.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenBigDecimalValueAndSameUnit_returnsSameValue() {
         final var inputValue = BigDecimal.valueOf(new Random().nextDouble());
 
         assertEquals(inputValue.doubleValue(),
                 TimeConverter.convert(inputValue, TimeUnit.SECOND, TimeUnit.SECOND).doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that converting a time into an output time with a unit leaves the input unchanged.
+     */
     @Test
-    void testConvertTime() {
+    void convert_whenTimeAndOutputUnit_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputTime = new Time(value, TimeUnit.SECOND);
 
@@ -394,8 +558,11 @@ class TimeConverterTest {
                 outputTime.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that converting a time in place updates its value and unit.
+     */
     @Test
-    void testConvertAndUpdateTime() {
+    void convert_whenTimeAndUnit_updatesTimeInPlace() {
         final var value = new Random().nextDouble();
         final var time = new Time(value, TimeUnit.SECOND);
 
@@ -407,8 +574,11 @@ class TimeConverterTest {
                 0.0);
     }
 
+    /**
+     * Checks that a new converted time is returned and the input is left unchanged.
+     */
     @Test
-    void testConvertAndReturnNewTime() {
+    void convertAndReturnNew_whenTimeAndUnit_returnsNewConvertedTime() {
         final var value = new Random().nextDouble();
         final var inputTime = new Time(value, TimeUnit.SECOND);
 
@@ -423,8 +593,11 @@ class TimeConverterTest {
                 outputTime.getUnit()), outputTime.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that converting a time into an output time already holding a unit stores the converted value.
+     */
     @Test
-    void testConvertToOutputTimeUnit() {
+    void convert_whenInputAndOutputTime_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputTime = new Time(value, TimeUnit.SECOND);
 

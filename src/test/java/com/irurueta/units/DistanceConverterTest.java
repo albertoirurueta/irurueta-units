@@ -22,20 +22,56 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link DistanceConverter}.
+ */
 class DistanceConverterTest {
 
+    /**
+     * Meters in one millimeter.
+     */
     private static final double METERS_PER_MILLIMETER = 0.001;
+
+    /**
+     * Meters in one centimeter.
+     */
     private static final double METERS_PER_CENTIMETER = 0.01;
+
+    /**
+     * Meters in one kilometer.
+     */
     private static final double METERS_PER_KILOMETER = 1000.0;
+
+    /**
+     * Meters in one inch.
+     */
     private static final double METERS_PER_INCH = 0.0254;
+
+    /**
+     * Meters in one foot.
+     */
     private static final double METERS_PER_FOOT = 0.3048;
+
+    /**
+     * Meters in one yard.
+     */
     private static final double METERS_PER_YARD = 0.9144;
+
+    /**
+     * Meters in one mile.
+     */
     private static final double METERS_PER_MILE = 1609.344;
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Checks conversion between meters and millimeters in both directions.
+     */
     @Test
-    void testMetersMillimeters() {
+    void meterToMillimeter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_MILLIMETER,
@@ -44,8 +80,11 @@ class DistanceConverterTest {
                 DistanceConverter.millimeterToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters and centimeters in both directions.
+     */
     @Test
-    void testMetersCentimeters() {
+    void meterToCentimeter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_CENTIMETER,
@@ -54,8 +93,11 @@ class DistanceConverterTest {
                 DistanceConverter.centimeterToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters and kilometers in both directions.
+     */
     @Test
-    void testMetersKilometers() {
+    void meterToKilometer_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_KILOMETER,
@@ -64,8 +106,11 @@ class DistanceConverterTest {
                 DistanceConverter.kilometerToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters and inches in both directions.
+     */
     @Test
-    void testMetersInches() {
+    void meterToInch_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_INCH,
@@ -74,8 +119,11 @@ class DistanceConverterTest {
                 DistanceConverter.inchToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters and feet in both directions.
+     */
     @Test
-    void testMetersFeet() {
+    void meterToFoot_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_FOOT,
@@ -84,24 +132,33 @@ class DistanceConverterTest {
                 DistanceConverter.footToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters and yards in both directions.
+     */
     @Test
-    void testMetersYards() {
+    void meterToYard_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_YARD, DistanceConverter.meterToYard(inputValue), ERROR);
         assertEquals(inputValue * METERS_PER_YARD, DistanceConverter.yardToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between meters and miles in both directions.
+     */
     @Test
-    void testMetersMiles() {
+    void meterToMile_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / METERS_PER_MILE, DistanceConverter.meterToMile(inputValue), ERROR);
         assertEquals(inputValue * METERS_PER_MILE, DistanceConverter.mileToMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion of a primitive value from millimeter to every unit.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValueFromMillimeter_returnsConvertedValue() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue,
@@ -120,6 +177,14 @@ class DistanceConverterTest {
                 DistanceConverter.convert(inputValue, DistanceUnit.MILLIMETER, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(DistanceConverter.millimeterToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.MILLIMETER, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from centimeter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCentimeter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(DistanceConverter.centimeterToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.CENTIMETER, DistanceUnit.MILLIMETER), ERROR);
@@ -137,6 +202,14 @@ class DistanceConverterTest {
                 DistanceConverter.convert(inputValue, DistanceUnit.CENTIMETER, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(DistanceConverter.centimeterToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.CENTIMETER, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from meter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMeter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(inputValue),
                 DistanceConverter.convert(inputValue, DistanceUnit.METER, DistanceUnit.MILLIMETER), ERROR);
@@ -153,6 +226,14 @@ class DistanceConverterTest {
                 DistanceConverter.convert(inputValue, DistanceUnit.METER, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(inputValue),
                 DistanceConverter.convert(inputValue, DistanceUnit.METER, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from kilometer to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromKilometer_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(DistanceConverter.kilometerToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.KILOMETER, DistanceUnit.MILLIMETER), ERROR);
@@ -170,6 +251,14 @@ class DistanceConverterTest {
                 DistanceConverter.convert(inputValue, DistanceUnit.KILOMETER, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(DistanceConverter.kilometerToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.KILOMETER, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from inch to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromInch_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(DistanceConverter.inchToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.INCH, DistanceUnit.MILLIMETER), ERROR);
@@ -186,6 +275,14 @@ class DistanceConverterTest {
                 DistanceConverter.convert(inputValue, DistanceUnit.INCH, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(DistanceConverter.inchToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.INCH, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from foot to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromFoot_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(DistanceConverter.footToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.FOOT, DistanceUnit.MILLIMETER), ERROR);
@@ -202,6 +299,14 @@ class DistanceConverterTest {
                 DistanceConverter.convert(inputValue, DistanceUnit.FOOT, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(DistanceConverter.footToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.FOOT, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from yard to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromYard_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(DistanceConverter.yardToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.YARD, DistanceUnit.MILLIMETER), ERROR);
@@ -218,6 +323,14 @@ class DistanceConverterTest {
         assertEquals(inputValue, DistanceConverter.convert(inputValue, DistanceUnit.YARD, DistanceUnit.YARD), ERROR);
         assertEquals(DistanceConverter.meterToMile(DistanceConverter.yardToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.YARD, DistanceUnit.MILE), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from mile to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMile_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(DistanceConverter.meterToMillimeter(DistanceConverter.mileToMeter(inputValue)),
                 DistanceConverter.convert(inputValue, DistanceUnit.MILE, DistanceUnit.MILLIMETER), ERROR);
@@ -236,8 +349,11 @@ class DistanceConverterTest {
         assertEquals(inputValue, DistanceConverter.convert(inputValue, DistanceUnit.MILE, DistanceUnit.MILE), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is converted between equal units without change.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenBigDecimalValueAndSameUnit_returnsSameValue() {
         final var inputValue = BigDecimal.valueOf(new Random().nextDouble());
 
         assertEquals(
@@ -245,8 +361,11 @@ class DistanceConverterTest {
                 inputValue.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that converting a distance into an output distance with a unit leaves the input unchanged.
+     */
     @Test
-    void testConvertDistance() {
+    void convert_whenDistanceAndOutputUnit_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputDistance = new Distance(value, DistanceUnit.METER);
 
@@ -262,8 +381,11 @@ class DistanceConverterTest {
                 outputDistance.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that converting a distance in place updates its value and unit.
+     */
     @Test
-    void testConvertAndUpdateDistance() {
+    void convert_whenDistanceAndUnit_updatesDistanceInPlace() {
         final var value = new Random().nextDouble();
         final var distance = new Distance(value, DistanceUnit.METER);
 
@@ -275,12 +397,17 @@ class DistanceConverterTest {
                 distance.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that converting a distance into an output distance already holding a unit stores the converted value.
+     */
     @Test
-    void testConvertAndReturnNewDistance() {
+    void convert_whenInputAndOutputDistance_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputDistance = new Distance(value, DistanceUnit.METER);
 
-        final var outputDistance = DistanceConverter.convertAndReturnNew(inputDistance, DistanceUnit.KILOMETER);
+        final var outputDistance = new Distance();
+        outputDistance.setUnit(DistanceUnit.KILOMETER);
+        DistanceConverter.convert(inputDistance, outputDistance);
 
         // check
         assertEquals(value, inputDistance.getValue().doubleValue(), 0.0);
@@ -291,14 +418,15 @@ class DistanceConverterTest {
                 outputDistance.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a new converted distance is returned and the input is left unchanged.
+     */
     @Test
-    void testConvertToOutputDistanceUnit() {
+    void convertAndReturnNew_whenDistanceAndUnit_returnsNewConvertedDistance() {
         final var value = new Random().nextDouble();
         final var inputDistance = new Distance(value, DistanceUnit.METER);
 
-        final var outputDistance = new Distance();
-        outputDistance.setUnit(DistanceUnit.KILOMETER);
-        DistanceConverter.convert(inputDistance, outputDistance);
+        final var outputDistance = DistanceConverter.convertAndReturnNew(inputDistance, DistanceUnit.KILOMETER);
 
         // check
         assertEquals(value, inputDistance.getValue().doubleValue(), 0.0);

@@ -44,19 +44,6 @@ public final class AngularSpeedConverter {
     }
 
     /**
-     * Converts an angular speed to requested output unit.
-     *
-     * @param input      input angular speed to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted angular speed.
-     */
-    public static AngularSpeed convertAndReturnNew(final AngularSpeed input, final AngularSpeedUnit outputUnit) {
-        final var result = new AngularSpeed();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates an angular speed to requested output unit.
      *
      * @param angularSpeed input angular speed to be converted and updated.
@@ -118,6 +105,19 @@ public final class AngularSpeedConverter {
         } else {
             return radiansPerSecond;
         }
+    }
+
+    /**
+     * Converts an angular speed to requested output unit.
+     *
+     * @param input      input angular speed to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted angular speed.
+     */
+    public static AngularSpeed convertAndReturnNew(final AngularSpeed input, final AngularSpeedUnit outputUnit) {
+        final var result = new AngularSpeed();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

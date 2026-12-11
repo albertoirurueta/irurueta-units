@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 Alberto Irurueta Carro (alberto@irurueta.com)
+ * Copyright (C) 2026 Alberto Irurueta Carro (alberto@irurueta.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,38 +17,65 @@ package com.irurueta.units;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link BuildInfo}.
+ */
 class BuildInfoTest {
 
+    /**
+     * Checks that the singleton instance is always the same.
+     */
     @Test
-    void testGetInstance() {
+    void getInstance_whenCalledTwice_returnsSameInstance() {
         final var info1 = BuildInfo.getInstance();
         final var info2 = BuildInfo.getInstance();
 
         assertSame(info1, info2);
     }
 
+    /**
+     * Checks that the build number is the one in the properties file, or null if it has none.
+     */
     @Test
-    void testGetters() {
+    void getBuildNumber_whenCalled_returnsPropertyValue() throws IOException {
+        final var properties = loadProperties();
+
+        assertEquals(properties.getProperty("BUILD_NUMBER"), BuildInfo.getInstance().getBuildNumber());
+    }
+
+    /**
+     * Checks that the commit is the one in the properties file, or null if it has none.
+     */
+    @Test
+    void getCommit_whenCalled_returnsPropertyValue() throws IOException {
+        final var properties = loadProperties();
+
+        assertEquals(properties.getProperty("COMMIT"), BuildInfo.getInstance().getCommit());
+    }
+
+    /**
+     * Checks that the branch is the one in the properties file, or null if it has none.
+     */
+    @Test
+    void getBranch_whenCalled_returnsPropertyValue() throws IOException {
+        final var properties = loadProperties();
+
+        assertEquals(properties.getProperty("BRANCH"), BuildInfo.getInstance().getBranch());
+    }
+
+    /**
+     * Checks that mandatory build information is available.
+     */
+    @Test
+    void getBuildTimestamp_whenCalled_returnsMandatoryInformation() {
         final var info = BuildInfo.getInstance();
-
-        final var buildNumber = info.getBuildNumber();
-        final var commit = info.getCommit();
-        final var branch = info.getBranch();
-
-        if (buildNumber != null) {
-            Logger.getGlobal().log(Level.INFO, "Build number: {0}", buildNumber);
-        }
-        if (commit != null) {
-            Logger.getGlobal().log(Level.INFO, "Commit: {0}", commit);
-        }
-        if (branch != null) {
-            Logger.getGlobal().log(Level.INFO, "Branch: {0}", branch);
-        }
 
         final var buildTimestamp = info.getBuildTimestamp();
         final var groupId = info.getGroupId();
@@ -64,5 +91,19 @@ class BuildInfoTest {
         Logger.getGlobal().log(Level.INFO, "Group ID: {0}", groupId);
         Logger.getGlobal().log(Level.INFO, "Artifact ID: {0}", artifactId);
         Logger.getGlobal().log(Level.INFO, "Version: {0}", version);
+    }
+
+    /**
+     * Loads the properties file that contains the build information.
+     *
+     * @return properties in the file.
+     * @throws IOException if the file cannot be read.
+     */
+    private static Properties loadProperties() throws IOException {
+        final var properties = new Properties();
+        try (var stream = BuildInfo.class.getResourceAsStream("build-info.properties")) {
+            properties.load(stream);
+        }
+        return properties;
     }
 }

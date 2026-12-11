@@ -49,9 +49,9 @@ class MagneticFluxDensityTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -165,7 +165,7 @@ class MagneticFluxDensityTest {
         final var value = new Random().nextDouble();
         final var b1 = new MagneticFluxDensity(value, MagneticFluxDensityUnit.KILOTESLA);
         final var b2 = new MagneticFluxDensity(value, MagneticFluxDensityUnit.KILOTESLA);
-        final var b3 = new MagneticFluxDensity(value + HALF * ERROR, MagneticFluxDensityUnit.KILOTESLA);
+        final var b3 = new MagneticFluxDensity(value + TOLERANCE_FRACTION * ERROR, MagneticFluxDensityUnit.KILOTESLA);
         final var b5 = new MagneticFluxDensity(value * TESLAS_PER_KILOTESLA, MagneticFluxDensityUnit.TESLA);
 
         assertTrue(b1.equals(b1, 0.0));
@@ -181,7 +181,7 @@ class MagneticFluxDensityTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var b1 = new MagneticFluxDensity(value, MagneticFluxDensityUnit.KILOTESLA);
-        final var b3 = new MagneticFluxDensity(value + HALF * ERROR, MagneticFluxDensityUnit.KILOTESLA);
+        final var b3 = new MagneticFluxDensity(value + TOLERANCE_FRACTION * ERROR, MagneticFluxDensityUnit.KILOTESLA);
         final var b4 = new MagneticFluxDensity(value, MagneticFluxDensityUnit.TESLA);
 
         assertFalse(b1.equals(b3, 0.0));

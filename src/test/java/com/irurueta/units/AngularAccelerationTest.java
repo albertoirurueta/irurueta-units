@@ -49,9 +49,9 @@ class AngularAccelerationTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -165,7 +165,7 @@ class AngularAccelerationTest {
         final var value = new Random().nextDouble();
         final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a2 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-        final var a3 = new AngularAcceleration(value + HALF * ERROR,
+        final var a3 = new AngularAcceleration(value + TOLERANCE_FRACTION * ERROR,
                 AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a5 = new AngularAcceleration(value * Math.PI / DEGREES_PER_HALF_TURN,
                 AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
@@ -183,7 +183,7 @@ class AngularAccelerationTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var a1 = new AngularAcceleration(value, AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
-        final var a3 = new AngularAcceleration(value + HALF * ERROR,
+        final var a3 = new AngularAcceleration(value + TOLERANCE_FRACTION * ERROR,
                 AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND);
         final var a4 = new AngularAcceleration(value, AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND);
 

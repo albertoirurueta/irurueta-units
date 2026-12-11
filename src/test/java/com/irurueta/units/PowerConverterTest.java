@@ -57,19 +57,19 @@ class PowerConverterTest {
     private static final double ERROR = 1e-6;
 
     /**
-     * Arbitrary value of 1000.0 used by the tests.
+     * Ratio between consecutive metric prefixes.
      */
-    private static final double VALUE_1000_0 = 1000.0;
+    private static final double METRIC_PREFIX_RATIO = 1000.0;
 
     /**
-     * Arbitrary value of 1.0e-3 used by the tests.
+     * Inverse of the ratio between consecutive metric prefixes.
      */
-    private static final double VALUE_1_0E_MINUS_3 = 1.0e-3;
+    private static final double INVERSE_METRIC_PREFIX_RATIO = 1.0e-3;
 
     /**
-     * Arbitrary value of 745.69987158227022 used by the tests.
+     * Expected watts in a mechanical horsepower.
      */
-    private static final double VALUE_745_69987158227022 = 745.69987158227022;
+    private static final double EXPECTED_WATTS_PER_HORSEPOWER = 745.69987158227022;
 
     /**
      * Checks kilowatt to watt conversions.
@@ -112,11 +112,12 @@ class PowerConverterTest {
      */
     @Test
     void convert_whenKnownValues_returnsExpectedResult() {
-        assertEquals(VALUE_1000_0, PowerConverter.convert(1.0, PowerUnit.KILOWATT, PowerUnit.WATT), ERROR);
-        assertEquals(VALUE_1000_0, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.KILOWATT), ERROR);
-        assertEquals(VALUE_1000_0, PowerConverter.convert(1.0, PowerUnit.GIGAWATT, PowerUnit.MEGAWATT), ERROR);
-        assertEquals(VALUE_1_0E_MINUS_3, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.GIGAWATT), ERROR);
-        assertEquals(VALUE_745_69987158227022, PowerConverter.convert(1.0, PowerUnit.HORSEPOWER, PowerUnit.WATT),
+        assertEquals(METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.KILOWATT, PowerUnit.WATT), ERROR);
+        assertEquals(METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.KILOWATT), ERROR);
+        assertEquals(METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.GIGAWATT, PowerUnit.MEGAWATT), ERROR);
+        assertEquals(INVERSE_METRIC_PREFIX_RATIO, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.GIGAWATT),
+                ERROR);
+        assertEquals(EXPECTED_WATTS_PER_HORSEPOWER, PowerConverter.convert(1.0, PowerUnit.HORSEPOWER, PowerUnit.WATT),
                 ERROR);
     }
 

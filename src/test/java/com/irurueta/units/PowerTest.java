@@ -42,19 +42,19 @@ class PowerTest {
     private static final double VALUE2 = 2.5;
 
     /**
-     * Arbitrary value of 323 used by the tests.
+     * Arbitrary power value.
      */
-    private static final int VALUE_323 = 323;
+    private static final int POWER_VALUE = 323;
 
     /**
-     * Arbitrary value of 2.5 used by the tests.
+     * Value to be set on an existing instance.
      */
-    private static final double VALUE_2_5 = 2.5;
+    private static final double NEW_VALUE = 2.5;
 
     /**
-     * Arbitrary value of 1000.0 used by the tests.
+     * Watts in a kilowatt.
      */
-    private static final double VALUE_1000_0 = 1000.0;
+    private static final double WATTS_PER_KILOWATT = 1000.0;
 
     /**
      * Checks constructors.
@@ -74,7 +74,7 @@ class PowerTest {
     void constructor_whenValueAndUnit_setsThem() {
         final var p = new Power(323, PowerUnit.WATT);
 
-        assertEquals(VALUE_323, p.getValue());
+        assertEquals(POWER_VALUE, p.getValue());
         assertEquals(PowerUnit.WATT, p.getUnit());
     }
 
@@ -84,7 +84,7 @@ class PowerTest {
     @Test
     void constructor_whenNullArgument_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new Power(null, PowerUnit.WATT));
-        assertThrows(IllegalArgumentException.class, () -> new Power(VALUE_323, null));
+        assertThrows(IllegalArgumentException.class, () -> new Power(POWER_VALUE, null));
     }
 
     /**
@@ -124,18 +124,46 @@ class PowerTest {
     }
 
     /**
-     * Checks value and unit accessors.
+     * Checks that a new value can be set.
      */
     @Test
-    void setValue_whenNull_throwsIllegalArgumentException() {
+    void setValue_whenValidValue_updatesValue() {
         final var p = new Power(1, PowerUnit.WATT);
 
-        p.setValue(VALUE_2_5);
-        assertEquals(VALUE_2_5, p.getValue());
+        p.setValue(NEW_VALUE);
+
+        assertEquals(NEW_VALUE, p.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var p = new Power(1, PowerUnit.WATT);
+
         assertThrows(IllegalArgumentException.class, () -> p.setValue(null));
+    }
+
+    /**
+     * Checks that a new unit can be set.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var p = new Power(1, PowerUnit.WATT);
 
         p.setUnit(PowerUnit.KILOWATT);
+
         assertEquals(PowerUnit.KILOWATT, p.getUnit());
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var p = new Power(1, PowerUnit.WATT);
+
         assertThrows(IllegalArgumentException.class, () -> p.setUnit(null));
     }
 
@@ -166,7 +194,7 @@ class PowerTest {
         assertEquals(expected, result.getValue().doubleValue(), ERROR);
 
         assertEquals(expected, Power.addAndReturnNew(p1, p2, PowerUnit.WATT).getValue().doubleValue(), ERROR);
-        assertEquals(expected / VALUE_1000_0,
+        assertEquals(expected / WATTS_PER_KILOWATT,
                 p1.addAndReturnNew(VALUE2, PowerUnit.KILOWATT, PowerUnit.KILOWATT).getValue().doubleValue(), ERROR);
         assertEquals(expected, p1.addAndReturnNew(BigDecimal.valueOf(VALUE2), PowerUnit.KILOWATT,
                 PowerUnit.WATT).getValue().doubleValue(), ERROR);
@@ -217,7 +245,7 @@ class PowerTest {
 
         assertEquals(expected,
                 Power.subtractAndReturnNew(p1, p2, PowerUnit.WATT).getValue().doubleValue(), ERROR);
-        assertEquals(expected / VALUE_1000_0, p1.subtractAndReturnNew(VALUE2, PowerUnit.KILOWATT,
+        assertEquals(expected / WATTS_PER_KILOWATT, p1.subtractAndReturnNew(VALUE2, PowerUnit.KILOWATT,
                 PowerUnit.KILOWATT).getValue().doubleValue(), ERROR);
         assertEquals(expected, p1.subtractAndReturnNew(BigDecimal.valueOf(VALUE2), PowerUnit.KILOWATT,
                 PowerUnit.WATT).getValue().doubleValue(), ERROR);

@@ -94,6 +94,7 @@ class MeasureFormatterTest {
         final var formatter2 = createReal(Locale.US);
 
         assertEquals(formatter1, formatter2);
+        assertEquals(formatter1.hashCode(), formatter2.hashCode());
         assertEquals(formatter1.getNumberFormat(), formatter2.getNumberFormat());
     }
 

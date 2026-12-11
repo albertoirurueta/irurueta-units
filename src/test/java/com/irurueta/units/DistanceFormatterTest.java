@@ -67,9 +67,9 @@ class DistanceFormatterTest {
     private static final double INCHES_AS_MILES = 348480.0;
 
     /**
-     * Half of a unit, used to build a distance to format.
+     * Arbitrary value to be formatted.
      */
-    private static final double HALF = 0.5;
+    private static final double SAMPLE_VALUE = 0.5;
 
     /**
      * Number of digits used when limiting or setting digit counts.
@@ -174,7 +174,7 @@ class DistanceFormatterTest {
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new DistanceFormatter();
 
-        assertNotNull(formatter1.format(HALF, DistanceUnit.METER, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(SAMPLE_VALUE, DistanceUnit.METER, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (DistanceFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);

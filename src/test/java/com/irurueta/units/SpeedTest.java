@@ -44,9 +44,9 @@ class SpeedTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -161,7 +161,7 @@ class SpeedTest {
         final var value = new Random().nextDouble();
         final var s1 = new Speed(value, SpeedUnit.METERS_PER_SECOND);
         final var s2 = new Speed(value, SpeedUnit.METERS_PER_SECOND);
-        final var s3 = new Speed(value + HALF * ERROR, SpeedUnit.METERS_PER_SECOND);
+        final var s3 = new Speed(value + TOLERANCE_FRACTION * ERROR, SpeedUnit.METERS_PER_SECOND);
         final var s5 = new Speed(SpeedConverter.convert(value, SpeedUnit.METERS_PER_SECOND,
                 SpeedUnit.KILOMETERS_PER_HOUR), SpeedUnit.KILOMETERS_PER_HOUR);
 
@@ -178,7 +178,7 @@ class SpeedTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var s1 = new Speed(value, SpeedUnit.METERS_PER_SECOND);
-        final var s3 = new Speed(value + HALF * ERROR, SpeedUnit.METERS_PER_SECOND);
+        final var s3 = new Speed(value + TOLERANCE_FRACTION * ERROR, SpeedUnit.METERS_PER_SECOND);
         final var s4 = new Speed(value, SpeedUnit.KILOMETERS_PER_HOUR);
 
         assertFalse(s1.equals(s3, 0.0));

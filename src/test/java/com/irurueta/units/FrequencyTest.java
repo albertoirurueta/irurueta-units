@@ -49,9 +49,9 @@ class FrequencyTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -164,7 +164,7 @@ class FrequencyTest {
         final var value = new Random().nextDouble();
         final var f1 = new Frequency(value, FrequencyUnit.KILOHERTZ);
         final var f2 = new Frequency(value, FrequencyUnit.KILOHERTZ);
-        final var f3 = new Frequency(value + HALF * ERROR, FrequencyUnit.KILOHERTZ);
+        final var f3 = new Frequency(value + TOLERANCE_FRACTION * ERROR, FrequencyUnit.KILOHERTZ);
         final var f5 = new Frequency(value * HERTZ_PER_KILOHERTZ, FrequencyUnit.HERTZ);
 
         assertTrue(f1.equals(f1, 0.0));
@@ -180,7 +180,7 @@ class FrequencyTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var f1 = new Frequency(value, FrequencyUnit.KILOHERTZ);
-        final var f3 = new Frequency(value + HALF * ERROR, FrequencyUnit.KILOHERTZ);
+        final var f3 = new Frequency(value + TOLERANCE_FRACTION * ERROR, FrequencyUnit.KILOHERTZ);
         final var f4 = new Frequency(value, FrequencyUnit.HERTZ);
 
         assertFalse(f1.equals(f3, 0.0));

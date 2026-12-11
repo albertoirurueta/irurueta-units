@@ -192,13 +192,13 @@ class AngularAccelerationFormatterTest {
     void format_whenBigDecimalUnitAndBuffer_appendsValueAndSymbol() {
         final var formatter = new AngularAccelerationFormatter(new Locale("es", "ES"));
 
-        var buffer = new StringBuffer();
+        final var buffer1 = new StringBuffer();
         assertEquals("5,5 º/s²", formatter.format(new BigDecimal(VALUE),
-                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, buffer, new FieldPosition(0)).toString());
+                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, buffer1, new FieldPosition(0)).toString());
 
-        buffer = new StringBuffer();
+        final var buffer2 = new StringBuffer();
         assertEquals("5,5 rad/s²", formatter.format(new BigDecimal(VALUE),
-                AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, buffer, new FieldPosition(0)).toString());
+                AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, buffer2, new FieldPosition(0)).toString());
     }
 
     /**
@@ -221,13 +221,13 @@ class AngularAccelerationFormatterTest {
     void format_whenDoubleUnitAndBuffer_appendsValueAndSymbol() {
         final var formatter = new AngularAccelerationFormatter(new Locale("es", "ES"));
 
-        var buffer = new StringBuffer();
+        final var buffer1 = new StringBuffer();
         assertEquals("5,5 º/s²", formatter.format(VALUE,
-                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, buffer, new FieldPosition(0)).toString());
+                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND, buffer1, new FieldPosition(0)).toString());
 
-        buffer = new StringBuffer();
+        final var buffer2 = new StringBuffer();
         assertEquals("5,5 rad/s²", formatter.format(VALUE,
-                AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, buffer, new FieldPosition(0)).toString());
+                AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND, buffer2, new FieldPosition(0)).toString());
     }
 
     /**
@@ -250,13 +250,13 @@ class AngularAccelerationFormatterTest {
     void format_whenAngularAccelerationAndBuffer_appendsValueAndSymbol() {
         final var formatter = new AngularAccelerationFormatter(new Locale("es", "ES"));
 
-        var buffer = new StringBuffer();
+        final var buffer1 = new StringBuffer();
         assertEquals("5,5 º/s²", formatter.format(new AngularAcceleration(VALUE,
-                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND), buffer, new FieldPosition(0)).toString());
+                AngularAccelerationUnit.DEGREES_PER_SQUARED_SECOND), buffer1, new FieldPosition(0)).toString());
 
-        buffer = new StringBuffer();
+        final var buffer2 = new StringBuffer();
         assertEquals("5,5 rad/s²", formatter.format(new AngularAcceleration(VALUE,
-                AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND), buffer, new FieldPosition(0)).toString());
+                AngularAccelerationUnit.RADIANS_PER_SQUARED_SECOND), buffer2, new FieldPosition(0)).toString());
     }
 
     /**

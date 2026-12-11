@@ -54,9 +54,9 @@ class SurfaceTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -171,7 +171,7 @@ class SurfaceTest {
         final var value = new Random().nextDouble();
         final var s1 = new Surface(value, SurfaceUnit.SQUARE_METER);
         final var s2 = new Surface(value, SurfaceUnit.SQUARE_METER);
-        final var s3 = new Surface(value + HALF * ERROR, SurfaceUnit.SQUARE_METER);
+        final var s3 = new Surface(value + TOLERANCE_FRACTION * ERROR, SurfaceUnit.SQUARE_METER);
         final var s5 = new Surface(value * SQUARE_CENTIMETERS_PER_SQUARE_METER, SurfaceUnit.SQUARE_CENTIMETER);
 
         assertTrue(s1.equals(s1, 0.0));
@@ -187,7 +187,7 @@ class SurfaceTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var s1 = new Surface(value, SurfaceUnit.SQUARE_METER);
-        final var s3 = new Surface(value + HALF * ERROR, SurfaceUnit.SQUARE_METER);
+        final var s3 = new Surface(value + TOLERANCE_FRACTION * ERROR, SurfaceUnit.SQUARE_METER);
         final var s4 = new Surface(value, SurfaceUnit.SQUARE_CENTIMETER);
 
         assertFalse(s1.equals(s3, 0.0));

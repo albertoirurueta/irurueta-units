@@ -54,9 +54,9 @@ class VolumeTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -171,7 +171,7 @@ class VolumeTest {
         final var value = new Random().nextDouble();
         final var v1 = new Volume(value, VolumeUnit.LITER);
         final var v2 = new Volume(value, VolumeUnit.LITER);
-        final var v3 = new Volume(value + HALF * ERROR, VolumeUnit.LITER);
+        final var v3 = new Volume(value + TOLERANCE_FRACTION * ERROR, VolumeUnit.LITER);
         final var v5 = new Volume(value * CUBIC_CENTIMETERS_PER_LITER, VolumeUnit.CUBIC_CENTIMETER);
 
         assertTrue(v1.equals(v1, 0.0));
@@ -187,7 +187,7 @@ class VolumeTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var v1 = new Volume(value, VolumeUnit.LITER);
-        final var v3 = new Volume(value + HALF * ERROR, VolumeUnit.LITER);
+        final var v3 = new Volume(value + TOLERANCE_FRACTION * ERROR, VolumeUnit.LITER);
         final var v4 = new Volume(value, VolumeUnit.CUBIC_CENTIMETER);
 
         assertFalse(v1.equals(v3, 0.0));

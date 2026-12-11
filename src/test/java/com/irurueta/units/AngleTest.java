@@ -49,9 +49,9 @@ class AngleTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -164,7 +164,7 @@ class AngleTest {
         final var value = new Random().nextDouble();
         final var a1 = new Angle(value, AngleUnit.DEGREES);
         final var a2 = new Angle(value, AngleUnit.DEGREES);
-        final var a3 = new Angle(value + HALF * ERROR, AngleUnit.DEGREES);
+        final var a3 = new Angle(value + TOLERANCE_FRACTION * ERROR, AngleUnit.DEGREES);
         final var a5 = new Angle(value * Math.PI / HALF_TURN_DEGREES, AngleUnit.RADIANS);
 
         assertTrue(a1.equals(a1, 0.0));
@@ -180,7 +180,7 @@ class AngleTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var a1 = new Angle(value, AngleUnit.DEGREES);
-        final var a3 = new Angle(value + HALF * ERROR, AngleUnit.DEGREES);
+        final var a3 = new Angle(value + TOLERANCE_FRACTION * ERROR, AngleUnit.DEGREES);
         final var a4 = new Angle(value, AngleUnit.RADIANS);
 
         assertFalse(a1.equals(a3, 0.0));

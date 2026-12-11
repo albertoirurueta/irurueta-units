@@ -44,9 +44,9 @@ class TemperatureTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -161,7 +161,7 @@ class TemperatureTest {
         final var value = new Random().nextDouble();
         final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value, TemperatureUnit.CELSIUS);
-        final var t3 = new Temperature(value + HALF * ERROR, TemperatureUnit.CELSIUS);
+        final var t3 = new Temperature(value + TOLERANCE_FRACTION * ERROR, TemperatureUnit.CELSIUS);
         final var t5 = new Temperature(TemperatureConverter.celsiusToKelvin(value), TemperatureUnit.KELVIN);
 
         assertTrue(t1.equals(t1, 0.0));
@@ -177,7 +177,7 @@ class TemperatureTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
-        final var t3 = new Temperature(value + HALF * ERROR, TemperatureUnit.CELSIUS);
+        final var t3 = new Temperature(value + TOLERANCE_FRACTION * ERROR, TemperatureUnit.CELSIUS);
         final var t4 = new Temperature(value, TemperatureUnit.FAHRENHEIT);
 
         assertFalse(t1.equals(t3, 0.0));

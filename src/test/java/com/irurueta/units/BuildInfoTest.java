@@ -17,6 +17,8 @@ package com.irurueta.units;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -39,25 +41,33 @@ class BuildInfoTest {
     }
 
     /**
-     * Checks that optional build information can be read.
+     * Checks that the build number is the one in the properties file, or null if it has none.
      */
     @Test
-    void getBuildNumber_whenCalled_canBeRead() {
-        final var info = BuildInfo.getInstance();
+    void getBuildNumber_whenCalled_returnsPropertyValue() throws IOException {
+        final var properties = loadProperties();
 
-        final var buildNumber = info.getBuildNumber();
-        final var commit = info.getCommit();
-        final var branch = info.getBranch();
+        assertEquals(properties.getProperty("BUILD_NUMBER"), BuildInfo.getInstance().getBuildNumber());
+    }
 
-        if (buildNumber != null) {
-            Logger.getGlobal().log(Level.INFO, "Build number: {0}", buildNumber);
-        }
-        if (commit != null) {
-            Logger.getGlobal().log(Level.INFO, "Commit: {0}", commit);
-        }
-        if (branch != null) {
-            Logger.getGlobal().log(Level.INFO, "Branch: {0}", branch);
-        }
+    /**
+     * Checks that the commit is the one in the properties file, or null if it has none.
+     */
+    @Test
+    void getCommit_whenCalled_returnsPropertyValue() throws IOException {
+        final var properties = loadProperties();
+
+        assertEquals(properties.getProperty("COMMIT"), BuildInfo.getInstance().getCommit());
+    }
+
+    /**
+     * Checks that the branch is the one in the properties file, or null if it has none.
+     */
+    @Test
+    void getBranch_whenCalled_returnsPropertyValue() throws IOException {
+        final var properties = loadProperties();
+
+        assertEquals(properties.getProperty("BRANCH"), BuildInfo.getInstance().getBranch());
     }
 
     /**
@@ -81,5 +91,19 @@ class BuildInfoTest {
         Logger.getGlobal().log(Level.INFO, "Group ID: {0}", groupId);
         Logger.getGlobal().log(Level.INFO, "Artifact ID: {0}", artifactId);
         Logger.getGlobal().log(Level.INFO, "Version: {0}", version);
+    }
+
+    /**
+     * Loads the properties file that contains the build information.
+     *
+     * @return properties in the file.
+     * @throws IOException if the file cannot be read.
+     */
+    private static Properties loadProperties() throws IOException {
+        final var properties = new Properties();
+        try (var stream = BuildInfo.class.getResourceAsStream("build-info.properties")) {
+            properties.load(stream);
+        }
+        return properties;
     }
 }

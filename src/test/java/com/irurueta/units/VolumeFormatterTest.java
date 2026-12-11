@@ -52,9 +52,9 @@ class VolumeFormatterTest {
     private static final double HECTOLITERS_AS_CUBIC_METERS = 50.50;
 
     /**
-     * Half of a unit, used to build a volume to format.
+     * Arbitrary value to be formatted.
      */
-    private static final double HALF = 0.5;
+    private static final double SAMPLE_VALUE = 0.5;
 
     /**
      * Number of digits used when limiting or setting digit counts.
@@ -172,7 +172,7 @@ class VolumeFormatterTest {
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new VolumeFormatter();
 
-        assertNotNull(formatter1.format(HALF, VolumeUnit.LITER, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(SAMPLE_VALUE, VolumeUnit.LITER, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (VolumeFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);

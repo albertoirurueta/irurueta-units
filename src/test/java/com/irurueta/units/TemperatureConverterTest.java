@@ -33,14 +33,14 @@ class TemperatureConverterTest {
     private static final double ERROR = 1e-6;
 
     /**
-     * Numerator of the Fahrenheit to Celsius degree ratio.
+     * Numerator of the ratio of Fahrenheit to Celsius degrees.
      */
-    private static final double NINE = 9.0;
+    private static final double FAHRENHEIT_RATIO_NUMERATOR = 9.0;
 
     /**
-     * Denominator of the Fahrenheit to Celsius degree ratio.
+     * Denominator of the ratio of Fahrenheit to Celsius degrees.
      */
-    private static final double FIVE = 5.0;
+    private static final double FAHRENHEIT_RATIO_DENOMINATOR = 5.0;
 
     /**
      * Fahrenheit value equivalent to zero degrees Celsius.
@@ -72,10 +72,11 @@ class TemperatureConverterTest {
     void celsiusToFahrenheit_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
-        assertEquals(inputValue * NINE / FIVE + FREEZING_POINT_FAHRENHEIT,
+        assertEquals(inputValue * FAHRENHEIT_RATIO_NUMERATOR / FAHRENHEIT_RATIO_DENOMINATOR + FREEZING_POINT_FAHRENHEIT,
                 TemperatureConverter.celsiusToFahrenheit(inputValue),
                 ERROR);
-        assertEquals((inputValue - FREEZING_POINT_FAHRENHEIT) * FIVE / NINE,
+        assertEquals((inputValue - FREEZING_POINT_FAHRENHEIT) * FAHRENHEIT_RATIO_DENOMINATOR
+                / FAHRENHEIT_RATIO_NUMERATOR,
                 TemperatureConverter.fahrenheitToCelsius(inputValue),
                 ERROR);
 

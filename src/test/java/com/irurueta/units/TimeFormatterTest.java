@@ -47,34 +47,39 @@ class TimeFormatterTest {
     private static final double FOURTH = 4.0;
 
     /**
-     * Value used when formatting and parsing five units.
+     * Amount without decimals to be formatted and parsed.
      */
-    private static final double FIVE = 5.0;
+    private static final double WHOLE_VALUE = 5.0;
 
     /**
-     * Fractional value converted without changing the unit.
+     * Amount with decimals to be formatted.
      */
-    private static final double FIVE_AND_HALF = 5.5;
+    private static final double DECIMAL_VALUE = 5.5;
 
     /**
-     * Fractional value of three and a half units.
+     * Amount of weeks with decimals to be formatted.
      */
-    private static final double THREE_AND_HALF = 3.5;
+    private static final double DECIMAL_WEEKS = 3.5;
 
     /**
-     * Fractional value of one and a half units.
+     * Hours of a time at half past the hour.
      */
-    private static final double ONE_AND_HALF = 1.5;
+    private static final double HALF_PAST_HOURS = 3.5;
 
     /**
-     * Half of a unit, used to build a time to format.
+     * Amount with a fraction that is split into smaller units.
      */
-    private static final double HALF = 0.5;
+    private static final double SPLIT_VALUE = 1.5;
 
     /**
-     * Hours equivalent to three hours and fifteen minutes.
+     * Arbitrary value to be formatted.
      */
-    private static final double THREE_AND_QUARTER = 3.25;
+    private static final double SAMPLE_VALUE = 0.5;
+
+    /**
+     * Hours of a time at a quarter past the hour.
+     */
+    private static final double QUARTER_PAST_HOURS = 3.25;
 
     /**
      * Hours equivalent to three hours, twenty five minutes and thirty seconds.
@@ -82,9 +87,9 @@ class TimeFormatterTest {
     private static final double HOURS_WITH_SECONDS = 3.425;
 
     /**
-     * Twelve hours.
+     * Hours of a time at noon.
      */
-    private static final double TWELVE_HOURS = 12.0;
+    private static final double NOON_HOURS = 12.0;
 
     /**
      * Hours value having more than two digits.
@@ -249,7 +254,7 @@ class TimeFormatterTest {
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new TimeFormatter();
 
-        assertNotNull(formatter1.format(HALF, TimeUnit.SECOND, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(SAMPLE_VALUE, TimeUnit.SECOND, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (TimeFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);
@@ -537,17 +542,17 @@ class TimeFormatterTest {
 
         final var formatter = new TimeFormatter(l);
         formatter.setMaximumFractionDigits(2);
-        assertEquals("5,5 ns", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.NANOSECOND));
-        assertEquals("5,5 µs", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MICROSECOND));
-        assertEquals("5,5 ms", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MILLISECOND));
-        assertEquals("5,5 s", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.SECOND));
-        assertEquals("5,5 min", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MINUTE));
-        assertEquals("5,5 h", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.HOUR));
-        assertEquals("5,5 d", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.DAY));
-        assertEquals("3,5 wk", formatter.formatAndConvert(THREE_AND_HALF, TimeUnit.WEEK));
-        assertEquals("5,5 mon", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MONTH));
-        assertEquals("5,5 yr", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.YEAR));
-        assertEquals("5th c.", formatter.formatAndConvert(FIVE, TimeUnit.CENTURY));
+        assertEquals("5,5 ns", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.NANOSECOND));
+        assertEquals("5,5 µs", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MICROSECOND));
+        assertEquals("5,5 ms", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MILLISECOND));
+        assertEquals("5,5 s", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.SECOND));
+        assertEquals("5,5 min", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MINUTE));
+        assertEquals("5,5 h", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.HOUR));
+        assertEquals("5,5 d", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.DAY));
+        assertEquals("3,5 wk", formatter.formatAndConvert(DECIMAL_WEEKS, TimeUnit.WEEK));
+        assertEquals("5,5 mon", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MONTH));
+        assertEquals("5,5 yr", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.YEAR));
+        assertEquals("5th c.", formatter.formatAndConvert(WHOLE_VALUE, TimeUnit.CENTURY));
     }
 
     /**
@@ -559,17 +564,17 @@ class TimeFormatterTest {
 
         final var formatter = new TimeFormatter(l);
         formatter.setMaximumFractionDigits(2);
-        assertEquals("5,5 ns", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.NANOSECOND)));
-        assertEquals("5,5 µs", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MICROSECOND)));
-        assertEquals("5,5 ms", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MILLISECOND)));
-        assertEquals("5,5 s", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.SECOND)));
-        assertEquals("5,5 min", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MINUTE)));
-        assertEquals("5,5 h", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.HOUR)));
-        assertEquals("5,5 d", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.DAY)));
-        assertEquals("3,5 wk", formatter.formatAndConvert(new Time(THREE_AND_HALF, TimeUnit.WEEK)));
-        assertEquals("5,5 mon", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MONTH)));
-        assertEquals("5,5 yr", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.YEAR)));
-        assertEquals("5th c.", formatter.formatAndConvert(new Time(FIVE, TimeUnit.CENTURY)));
+        assertEquals("5,5 ns", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.NANOSECOND)));
+        assertEquals("5,5 µs", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MICROSECOND)));
+        assertEquals("5,5 ms", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MILLISECOND)));
+        assertEquals("5,5 s", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.SECOND)));
+        assertEquals("5,5 min", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MINUTE)));
+        assertEquals("5,5 h", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.HOUR)));
+        assertEquals("5,5 d", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.DAY)));
+        assertEquals("3,5 wk", formatter.formatAndConvert(new Time(DECIMAL_WEEKS, TimeUnit.WEEK)));
+        assertEquals("5,5 mon", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MONTH)));
+        assertEquals("5,5 yr", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.YEAR)));
+        assertEquals("5th c.", formatter.formatAndConvert(new Time(WHOLE_VALUE, TimeUnit.CENTURY)));
     }
 
     /**
@@ -614,17 +619,17 @@ class TimeFormatterTest {
 
         final var formatter = new TimeFormatter(l);
         formatter.setMaximumFractionDigits(2);
-        assertEquals("5,5 ns", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.NANOSECOND, null));
-        assertEquals("5,5 µs", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MICROSECOND, null));
-        assertEquals("5,5 ms", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MILLISECOND, null));
-        assertEquals("5,5 s", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.SECOND, null));
-        assertEquals("5,5 min", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MINUTE, null));
-        assertEquals("5,5 h", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.HOUR, null));
-        assertEquals("5,5 d", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.DAY, null));
-        assertEquals("3,5 wk", formatter.formatAndConvert(THREE_AND_HALF, TimeUnit.WEEK, null));
-        assertEquals("5,5 mon", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.MONTH, null));
-        assertEquals("5,5 yr", formatter.formatAndConvert(FIVE_AND_HALF, TimeUnit.YEAR, null));
-        assertEquals("5th c.", formatter.formatAndConvert(FIVE, TimeUnit.CENTURY, null));
+        assertEquals("5,5 ns", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.NANOSECOND, null));
+        assertEquals("5,5 µs", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MICROSECOND, null));
+        assertEquals("5,5 ms", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MILLISECOND, null));
+        assertEquals("5,5 s", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.SECOND, null));
+        assertEquals("5,5 min", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MINUTE, null));
+        assertEquals("5,5 h", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.HOUR, null));
+        assertEquals("5,5 d", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.DAY, null));
+        assertEquals("3,5 wk", formatter.formatAndConvert(DECIMAL_WEEKS, TimeUnit.WEEK, null));
+        assertEquals("5,5 mon", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.MONTH, null));
+        assertEquals("5,5 yr", formatter.formatAndConvert(DECIMAL_VALUE, TimeUnit.YEAR, null));
+        assertEquals("5th c.", formatter.formatAndConvert(WHOLE_VALUE, TimeUnit.CENTURY, null));
     }
 
     /**
@@ -636,27 +641,27 @@ class TimeFormatterTest {
 
         final var formatter = new TimeFormatter(l);
         formatter.setMaximumFractionDigits(2);
-        assertEquals("5,5 ns", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.NANOSECOND),
+        assertEquals("5,5 ns", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.NANOSECOND),
                 null));
-        assertEquals("5,5 µs", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MICROSECOND),
+        assertEquals("5,5 µs", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MICROSECOND),
                 null));
-        assertEquals("5,5 ms", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MILLISECOND),
+        assertEquals("5,5 ms", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MILLISECOND),
                 null));
-        assertEquals("5,5 s", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.SECOND),
+        assertEquals("5,5 s", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.SECOND),
                 null));
-        assertEquals("5,5 min", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MINUTE),
+        assertEquals("5,5 min", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MINUTE),
                 null));
-        assertEquals("5,5 h", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.HOUR),
+        assertEquals("5,5 h", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.HOUR),
                 null));
-        assertEquals("5,5 d", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.DAY),
+        assertEquals("5,5 d", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.DAY),
                 null));
-        assertEquals("3,5 wk", formatter.formatAndConvert(new Time(THREE_AND_HALF, TimeUnit.WEEK),
+        assertEquals("3,5 wk", formatter.formatAndConvert(new Time(DECIMAL_WEEKS, TimeUnit.WEEK),
                 null));
-        assertEquals("5,5 mon", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.MONTH),
+        assertEquals("5,5 mon", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.MONTH),
                 null));
-        assertEquals("5,5 yr", formatter.formatAndConvert(new Time(FIVE_AND_HALF, TimeUnit.YEAR),
+        assertEquals("5,5 yr", formatter.formatAndConvert(new Time(DECIMAL_VALUE, TimeUnit.YEAR),
                 null));
-        assertEquals("5th c.", formatter.formatAndConvert(new Time(FIVE, TimeUnit.CENTURY),
+        assertEquals("5th c.", formatter.formatAndConvert(new Time(WHOLE_VALUE, TimeUnit.CENTURY),
                 null));
     }
 
@@ -978,25 +983,25 @@ class TimeFormatterTest {
     void parse_whenKnownUnitText_returnsTime() throws ParseException, UnknownUnitException {
         final var formatter = new TimeFormatter(new Locale("es", "ES"));
 
-        assertEquals(FIVE, formatter.parse("5 ns").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 ns").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.NANOSECOND, formatter.parse("5 ns").getUnit());
-        assertEquals(FIVE, formatter.parse("5 µs").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 µs").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.MICROSECOND, formatter.parse("5 µs").getUnit());
-        assertEquals(FIVE, formatter.parse("5 ms").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 ms").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.MILLISECOND, formatter.parse("5 ms").getUnit());
-        assertEquals(FIVE, formatter.parse("5 s").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 s").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.SECOND, formatter.parse("5 s").getUnit());
-        assertEquals(FIVE, formatter.parse("5 min").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 min").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.MINUTE, formatter.parse("5 min").getUnit());
-        assertEquals(FIVE, formatter.parse("5 h").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 h").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.HOUR, formatter.parse("5 h").getUnit());
-        assertEquals(FIVE, formatter.parse("5 d").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 d").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.DAY, formatter.parse("5 d").getUnit());
-        assertEquals(FIVE, formatter.parse("5 wk").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 wk").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.WEEK, formatter.parse("5 wk").getUnit());
-        assertEquals(FIVE, formatter.parse("5 mon").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 mon").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.MONTH, formatter.parse("5 mon").getUnit());
-        assertEquals(FIVE, formatter.parse("5 yr").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5 yr").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.YEAR, formatter.parse("5 yr").getUnit());
         assertEquals(1.0, formatter.parse("1st c.").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.CENTURY, formatter.parse("1st c.").getUnit());
@@ -1004,7 +1009,7 @@ class TimeFormatterTest {
         assertEquals(TimeUnit.CENTURY, formatter.parse("2nd c.").getUnit());
         assertEquals(VALUE, formatter.parse("3rd c.").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.CENTURY, formatter.parse("3rd c.").getUnit());
-        assertEquals(FIVE, formatter.parse("5th c.").getValue().doubleValue(), 0.0);
+        assertEquals(WHOLE_VALUE, formatter.parse("5th c.").getValue().doubleValue(), 0.0);
         assertEquals(TimeUnit.CENTURY, formatter.parse("5th c.").getUnit());
     }
 
@@ -1087,10 +1092,10 @@ class TimeFormatterTest {
     void formatHourMinute_whenTime_returnsHourAndMinutes() {
         final var formatter = new TimeFormatter(new Locale("es", "ES"));
 
-        final var t1 = new Time(THREE_AND_QUARTER, TimeUnit.HOUR);
-        final var t2 = new Time(THREE_AND_HALF, TimeUnit.HOUR);
+        final var t1 = new Time(QUARTER_PAST_HOURS, TimeUnit.HOUR);
+        final var t2 = new Time(HALF_PAST_HOURS, TimeUnit.HOUR);
         final var t3 = new Time(FOURTH, TimeUnit.HOUR);
-        final var t4 = new Time(TWELVE_HOURS, TimeUnit.HOUR);
+        final var t4 = new Time(NOON_HOURS, TimeUnit.HOUR);
         final var t5 = new Time(MANY_HOURS, TimeUnit.HOUR);
         final var t6 = new Time(HOURS_WITH_SECONDS, TimeUnit.HOUR);
         final var t7 = new Time(VALUE, TimeUnit.HOUR).addAndReturnNew(new Time(MINUTES_OVER_HOUR, TimeUnit.MINUTE),
@@ -1114,11 +1119,11 @@ class TimeFormatterTest {
 
         final var t1 = TimeConverter.convertAndReturnNew(formatter.parseHourMinute("03:15"), TimeUnit.HOUR);
 
-        assertEquals(THREE_AND_QUARTER, t1.getValue().doubleValue(), ERROR);
+        assertEquals(QUARTER_PAST_HOURS, t1.getValue().doubleValue(), ERROR);
 
         final var t2 = TimeConverter.convertAndReturnNew(formatter.parseHourMinute("03:30"), TimeUnit.HOUR);
 
-        assertEquals(THREE_AND_HALF, t2.getValue().doubleValue(), ERROR);
+        assertEquals(HALF_PAST_HOURS, t2.getValue().doubleValue(), ERROR);
 
         final var t3 = TimeConverter.convertAndReturnNew(formatter.parseHourMinute("04:00"), TimeUnit.HOUR);
 
@@ -1126,7 +1131,7 @@ class TimeFormatterTest {
 
         final var t4 = TimeConverter.convertAndReturnNew(formatter.parseHourMinute("12:00"), TimeUnit.HOUR);
 
-        assertEquals(TWELVE_HOURS, t4.getValue().doubleValue(), ERROR);
+        assertEquals(NOON_HOURS, t4.getValue().doubleValue(), ERROR);
 
         final var t5 = TimeConverter.convertAndReturnNew(formatter.parseHourMinute("123:00"), TimeUnit.HOUR);
 
@@ -1151,10 +1156,10 @@ class TimeFormatterTest {
     void formatHourMinuteSecond_whenTime_returnsHourMinutesAndSeconds() {
         final var formatter = new TimeFormatter(new Locale("es", "ES"));
 
-        final var t1 = new Time(THREE_AND_QUARTER, TimeUnit.HOUR);
-        final var t2 = new Time(THREE_AND_HALF, TimeUnit.HOUR);
+        final var t1 = new Time(QUARTER_PAST_HOURS, TimeUnit.HOUR);
+        final var t2 = new Time(HALF_PAST_HOURS, TimeUnit.HOUR);
         final var t3 = new Time(FOURTH, TimeUnit.HOUR);
-        final var t4 = new Time(TWELVE_HOURS, TimeUnit.HOUR);
+        final var t4 = new Time(NOON_HOURS, TimeUnit.HOUR);
         final var t5 = new Time(MANY_HOURS, TimeUnit.HOUR);
         final var t6 = new Time(HOURS_WITH_SECONDS, TimeUnit.HOUR);
         final var t7 = new Time(VALUE + (MINUTES_FRACTION + (SECONDS_FRACTION / SECONDS_PER_MINUTE))
@@ -1183,12 +1188,12 @@ class TimeFormatterTest {
         final var t1 = TimeConverter.convertAndReturnNew(formatter.parseHourMinuteSecond("03:15:00"),
                 TimeUnit.HOUR);
 
-        assertEquals(THREE_AND_QUARTER, t1.getValue().doubleValue(), ERROR);
+        assertEquals(QUARTER_PAST_HOURS, t1.getValue().doubleValue(), ERROR);
 
         final var t2 = TimeConverter.convertAndReturnNew(formatter.parseHourMinuteSecond("03:30:00"),
                 TimeUnit.HOUR);
 
-        assertEquals(THREE_AND_HALF, t2.getValue().doubleValue(), ERROR);
+        assertEquals(HALF_PAST_HOURS, t2.getValue().doubleValue(), ERROR);
 
         final var t3 = TimeConverter.convertAndReturnNew(formatter.parseHourMinuteSecond("04:00:00"),
                 TimeUnit.HOUR);
@@ -1198,7 +1203,7 @@ class TimeFormatterTest {
         final var t4 = TimeConverter.convertAndReturnNew(formatter.parseHourMinuteSecond("12:00:00"),
                 TimeUnit.HOUR);
 
-        assertEquals(TWELVE_HOURS, t4.getValue().doubleValue(), ERROR);
+        assertEquals(NOON_HOURS, t4.getValue().doubleValue(), ERROR);
 
         final var t5 = TimeConverter.convertAndReturnNew(formatter.parseHourMinuteSecond("123:00:00"),
                 TimeUnit.HOUR);
@@ -1276,28 +1281,28 @@ class TimeFormatterTest {
         final var formatter = new TimeFormatter(new Locale("es", "ES"));
 
         assertEquals("1,5nd c.",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.CENTURY), TimeFormatter.FORMAT_CENTURIES));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.CENTURY), TimeFormatter.FORMAT_CENTURIES));
         assertEquals("150 yr",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.CENTURY), TimeFormatter.FORMAT_YEARS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.CENTURY), TimeFormatter.FORMAT_YEARS));
         assertEquals("18,25 mon",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.YEAR), TimeFormatter.FORMAT_MONTHS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.YEAR), TimeFormatter.FORMAT_MONTHS));
         assertEquals("6,429 wk",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MONTH), TimeFormatter.FORMAT_WEEKS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MONTH), TimeFormatter.FORMAT_WEEKS));
         assertEquals("10,5 d",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.WEEK), TimeFormatter.FORMAT_DAYS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.WEEK), TimeFormatter.FORMAT_DAYS));
         assertEquals("36 h",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.DAY), TimeFormatter.FORMAT_HOURS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.DAY), TimeFormatter.FORMAT_HOURS));
         assertEquals("90 min",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.HOUR), TimeFormatter.FORMAT_MINUTES));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.HOUR), TimeFormatter.FORMAT_MINUTES));
         assertEquals("90 s",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MINUTE), TimeFormatter.FORMAT_SECONDS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MINUTE), TimeFormatter.FORMAT_SECONDS));
         assertEquals("1.500 ms",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.SECOND), TimeFormatter.FORMAT_MILLISECONDS));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.SECOND), TimeFormatter.FORMAT_MILLISECONDS));
         assertEquals("1.500 µs",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MILLISECOND),
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MILLISECOND),
                         TimeFormatter.FORMAT_MICROSECONDS));
         assertEquals("1.500 ns",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MICROSECOND),
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MICROSECOND),
                         TimeFormatter.FORMAT_NANOSECONDS));
     }
 
@@ -1386,30 +1391,30 @@ class TimeFormatterTest {
         final var formatter = new TimeFormatter(new Locale("es", "ES"));
 
         assertEquals("1,5nd c.",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.CENTURY),
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.CENTURY),
                         TimeFormatter.FORMAT_CENTURIES, false));
         assertEquals("150 yr",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.CENTURY), TimeFormatter.FORMAT_YEARS, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.CENTURY), TimeFormatter.FORMAT_YEARS, false));
         assertEquals("18,25 mon",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.YEAR), TimeFormatter.FORMAT_MONTHS, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.YEAR), TimeFormatter.FORMAT_MONTHS, false));
         assertEquals("6,429 wk",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MONTH), TimeFormatter.FORMAT_WEEKS, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MONTH), TimeFormatter.FORMAT_WEEKS, false));
         assertEquals("10,5 d",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.WEEK), TimeFormatter.FORMAT_DAYS, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.WEEK), TimeFormatter.FORMAT_DAYS, false));
         assertEquals("36 h",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.DAY), TimeFormatter.FORMAT_HOURS, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.DAY), TimeFormatter.FORMAT_HOURS, false));
         assertEquals("90 min",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.HOUR), TimeFormatter.FORMAT_MINUTES, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.HOUR), TimeFormatter.FORMAT_MINUTES, false));
         assertEquals("90 s",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MINUTE), TimeFormatter.FORMAT_SECONDS, false));
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MINUTE), TimeFormatter.FORMAT_SECONDS, false));
         assertEquals("1.500 ms",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.SECOND),
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.SECOND),
                         TimeFormatter.FORMAT_MILLISECONDS, false));
         assertEquals("1.500 µs",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MILLISECOND),
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MILLISECOND),
                         TimeFormatter.FORMAT_MICROSECONDS, false));
         assertEquals("1.500 ns",
-                formatter.formatMultiple(new Time(ONE_AND_HALF, TimeUnit.MICROSECOND),
+                formatter.formatMultiple(new Time(SPLIT_VALUE, TimeUnit.MICROSECOND),
                         TimeFormatter.FORMAT_NANOSECONDS, false));
     }
 
@@ -1498,19 +1503,19 @@ class TimeFormatterTest {
         final var formatter = new TimeFormatter(new Locale("es", "ES"));
 
         assertParsedMultiple(formatter, "150 yr", TimeUnit.CENTURY,
-                new Time(ONE_AND_HALF, TimeUnit.CENTURY));
+                new Time(SPLIT_VALUE, TimeUnit.CENTURY));
         assertParsedMultiple(formatter, "36 h", TimeUnit.DAY,
-                new Time(ONE_AND_HALF, TimeUnit.DAY));
+                new Time(SPLIT_VALUE, TimeUnit.DAY));
         assertParsedMultiple(formatter, "90 min", TimeUnit.HOUR,
-                new Time(ONE_AND_HALF, TimeUnit.HOUR));
+                new Time(SPLIT_VALUE, TimeUnit.HOUR));
         assertParsedMultiple(formatter, "90 s", TimeUnit.MINUTE,
-                new Time(ONE_AND_HALF, TimeUnit.MINUTE));
+                new Time(SPLIT_VALUE, TimeUnit.MINUTE));
         assertParsedMultiple(formatter, "1500 ms", TimeUnit.SECOND,
-                new Time(ONE_AND_HALF, TimeUnit.SECOND));
+                new Time(SPLIT_VALUE, TimeUnit.SECOND));
         assertParsedMultiple(formatter, "1500 µs", TimeUnit.MILLISECOND,
-                new Time(ONE_AND_HALF, TimeUnit.MILLISECOND));
+                new Time(SPLIT_VALUE, TimeUnit.MILLISECOND));
         assertParsedMultiple(formatter, "1500 ns", TimeUnit.MICROSECOND,
-                new Time(ONE_AND_HALF, TimeUnit.MICROSECOND));
+                new Time(SPLIT_VALUE, TimeUnit.MICROSECOND));
     }
 
     /**

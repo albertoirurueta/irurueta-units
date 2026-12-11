@@ -37,9 +37,9 @@ class TemperatureFormatterTest {
     private static final double VALUE = 5.5;
 
     /**
-     * Value used to initialize the internal number format of a formatter.
+     * Arbitrary value to be formatted.
      */
-    private static final double HALF = 0.5;
+    private static final double SAMPLE_VALUE = 0.5;
 
     /**
      * Number of digits used when setting digit limits on a formatter.
@@ -145,7 +145,8 @@ class TemperatureFormatterTest {
     @Test
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new TemperatureFormatter();
-        assertNotNull(formatter1.format(HALF, TemperatureUnit.CELSIUS, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(SAMPLE_VALUE, TemperatureUnit.CELSIUS, new StringBuffer(),
+                new FieldPosition(0)));
         final var formatter3 = (TemperatureFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);

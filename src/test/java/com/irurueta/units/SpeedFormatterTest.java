@@ -57,9 +57,9 @@ class SpeedFormatterTest {
     private static final double HIGH_MPH = 65.0;
 
     /**
-     * Half of a unit, used to build a speed to format.
+     * Speed low enough to be formatted in feet per second.
      */
-    private static final double HALF = 0.5;
+    private static final double SLOW_SPEED = 0.5;
 
     /**
      * Number of digits used when limiting or setting digit counts.
@@ -168,7 +168,7 @@ class SpeedFormatterTest {
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new SpeedFormatter();
 
-        assertNotNull(formatter1.format(HALF, SpeedUnit.METERS_PER_SECOND, new StringBuffer(),
+        assertNotNull(formatter1.format(SLOW_SPEED, SpeedUnit.METERS_PER_SECOND, new StringBuffer(),
                 new FieldPosition(0)));
         final var formatter3 = (SpeedFormatter) formatter1.clone();
 
@@ -435,7 +435,7 @@ class SpeedFormatterTest {
         final var formatter = new SpeedFormatter(l);
         formatter.setMaximumFractionDigits(DIGITS);
 
-        assertEquals("0.73 ft/s", formatter.formatAndConvert(HALF, SpeedUnit.MILES_PER_HOUR));
+        assertEquals("0.73 ft/s", formatter.formatAndConvert(SLOW_SPEED, SpeedUnit.MILES_PER_HOUR));
         assertEquals("65 mph", formatter.formatAndConvert(HIGH_MPH, SpeedUnit.MILES_PER_HOUR));
     }
 
@@ -465,7 +465,7 @@ class SpeedFormatterTest {
         final var formatter = new SpeedFormatter(l);
         formatter.setMaximumFractionDigits(DIGITS);
 
-        assertEquals("0.73 ft/s", formatter.formatAndConvert(new Speed(HALF, SpeedUnit.MILES_PER_HOUR)));
+        assertEquals("0.73 ft/s", formatter.formatAndConvert(new Speed(SLOW_SPEED, SpeedUnit.MILES_PER_HOUR)));
         assertEquals("65 mph", formatter.formatAndConvert(new Speed(HIGH_MPH, SpeedUnit.MILES_PER_HOUR)));
     }
 
@@ -541,7 +541,7 @@ class SpeedFormatterTest {
         final var formatter = new SpeedFormatter(l);
         formatter.setMaximumFractionDigits(DIGITS);
 
-        assertEquals("0,73 ft/s", formatter.formatAndConvert(HALF, SpeedUnit.MILES_PER_HOUR,
+        assertEquals("0,73 ft/s", formatter.formatAndConvert(SLOW_SPEED, SpeedUnit.MILES_PER_HOUR,
                 UnitSystem.IMPERIAL));
         assertEquals("65 mph", formatter.formatAndConvert(HIGH_MPH, SpeedUnit.MILES_PER_HOUR,
                 UnitSystem.IMPERIAL));
@@ -577,7 +577,7 @@ class SpeedFormatterTest {
         final var formatter = new SpeedFormatter(l);
         formatter.setMaximumFractionDigits(DIGITS);
 
-        assertEquals("0,73 ft/s", formatter.formatAndConvert(new Speed(HALF, SpeedUnit.MILES_PER_HOUR),
+        assertEquals("0,73 ft/s", formatter.formatAndConvert(new Speed(SLOW_SPEED, SpeedUnit.MILES_PER_HOUR),
                 UnitSystem.IMPERIAL));
         assertEquals("65 mph", formatter.formatAndConvert(new Speed(HIGH_MPH, SpeedUnit.MILES_PER_HOUR),
                 UnitSystem.IMPERIAL));

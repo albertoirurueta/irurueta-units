@@ -49,9 +49,9 @@ class DistanceTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -164,7 +164,7 @@ class DistanceTest {
         final var value = new Random().nextDouble();
         final var d1 = new Distance(value, DistanceUnit.METER);
         final var d2 = new Distance(value, DistanceUnit.METER);
-        final var d3 = new Distance(value + HALF * ERROR, DistanceUnit.METER);
+        final var d3 = new Distance(value + TOLERANCE_FRACTION * ERROR, DistanceUnit.METER);
         final var d5 = new Distance(value * CENTIMETERS_PER_METER, DistanceUnit.CENTIMETER);
 
         assertTrue(d1.equals(d1, 0.0));
@@ -180,7 +180,7 @@ class DistanceTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var d1 = new Distance(value, DistanceUnit.METER);
-        final var d3 = new Distance(value + HALF * ERROR, DistanceUnit.METER);
+        final var d3 = new Distance(value + TOLERANCE_FRACTION * ERROR, DistanceUnit.METER);
         final var d4 = new Distance(value, DistanceUnit.CENTIMETER);
 
         assertFalse(d1.equals(d3, 0.0));

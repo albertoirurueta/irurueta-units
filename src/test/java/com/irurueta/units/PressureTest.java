@@ -47,29 +47,29 @@ class PressureTest {
     private static final double ERROR = 1e-6;
 
     /**
-     * Arbitrary value of 100.0 used by the tests.
+     * Kilopascals in a bar.
      */
-    private static final double VALUE_100_0 = 100.0;
+    private static final double KILOPASCALS_PER_BAR = 100.0;
 
     /**
-     * Arbitrary value of 3.0 used by the tests.
+     * Amount of times a value has been added or subtracted.
      */
-    private static final double VALUE_3_0 = 3.0;
+    private static final double OPERAND_COUNT = 3.0;
 
     /**
-     * Arbitrary value of 100000.0 used by the tests.
+     * Pascals in a bar.
      */
-    private static final double VALUE_100000_0 = 100000.0;
+    private static final double PASCALS_PER_BAR = 100000.0;
 
     /**
-     * Arbitrary value of 10.0 used by the tests.
+     * Value that other values are subtracted from.
      */
-    private static final double VALUE_10_0 = 10.0;
+    private static final double INITIAL_VALUE = 10.0;
 
     /**
-     * Arbitrary value of 4.0 used by the tests.
+     * Amount of times a value has been subtracted, including the result instance.
      */
-    private static final double VALUE_4_0 = 4.0;
+    private static final double OPERAND_COUNT_WITH_RESULT = 4.0;
 
     /**
      * Checks the empty (package-private) constructor.
@@ -140,27 +140,46 @@ class PressureTest {
     }
 
     /**
-     * Checks value and unit accessors.
+     * Checks that a new value can be set.
      */
     @Test
-    void setValueAndSetUnit_whenValid_updateState() {
+    void setValue_whenValidValue_updatesValue() {
         final var p = new Pressure(1, PressureUnit.PASCAL);
 
         p.setValue(VALUE2);
-        p.setUnit(PressureUnit.ATMOSPHERE);
 
         assertEquals(VALUE2, p.getValue());
+    }
+
+    /**
+     * Checks that a new unit can be set.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var p = new Pressure(1, PressureUnit.PASCAL);
+
+        p.setUnit(PressureUnit.ATMOSPHERE);
+
         assertEquals(PressureUnit.ATMOSPHERE, p.getUnit());
     }
 
     /**
-     * Checks that null value or unit is rejected by the setters.
+     * Checks that a null value is rejected.
      */
     @Test
-    void setValueAndSetUnit_whenNull_throwsIllegalArgumentException() {
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
         final var p = new Pressure(1, PressureUnit.PASCAL);
 
         assertThrows(IllegalArgumentException.class, () -> p.setValue(null));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var p = new Pressure(1, PressureUnit.PASCAL);
+
         assertThrows(IllegalArgumentException.class, () -> p.setUnit(null));
     }
 
@@ -171,7 +190,7 @@ class PressureTest {
     void add_whenDoubles_returnsSumInResultUnit() {
         final var result = Pressure.add(VALUE1, PressureUnit.BAR, VALUE2, PressureUnit.BAR, PressureUnit.KILOPASCAL);
 
-        assertEquals((VALUE1 + VALUE2) * VALUE_100_0, result, ERROR);
+        assertEquals((VALUE1 + VALUE2) * KILOPASCALS_PER_BAR, result, ERROR);
     }
 
     /**
@@ -182,7 +201,7 @@ class PressureTest {
         final var result = Pressure.add(BigDecimal.valueOf(VALUE1), PressureUnit.BAR,
                 BigDecimal.valueOf(VALUE2), PressureUnit.BAR, PressureUnit.KILOPASCAL);
 
-        assertEquals((VALUE1 + VALUE2) * VALUE_100_0, result.doubleValue(), ERROR);
+        assertEquals((VALUE1 + VALUE2) * KILOPASCALS_PER_BAR, result.doubleValue(), ERROR);
     }
 
     /**
@@ -235,12 +254,12 @@ class PressureTest {
         p.add(BigDecimal.valueOf(VALUE2), PressureUnit.BAR);
         assertEquals(VALUE1 + 2.0 * VALUE2, p.getValue().doubleValue(), ERROR);
 
-        p.add(new Pressure(VALUE2 * VALUE_100_0, PressureUnit.KILOPASCAL));
-        assertEquals(VALUE1 + VALUE_3_0 * VALUE2, p.getValue().doubleValue(), ERROR);
+        p.add(new Pressure(VALUE2 * KILOPASCALS_PER_BAR, PressureUnit.KILOPASCAL));
+        assertEquals(VALUE1 + OPERAND_COUNT * VALUE2, p.getValue().doubleValue(), ERROR);
 
         final var result = new Pressure(0.0, PressureUnit.PASCAL);
         p.add(new Pressure(1.0, PressureUnit.PASCAL), result);
-        assertEquals(p.getValue().doubleValue() * VALUE_100000_0 + 1.0, result.getValue().doubleValue(), ERROR);
+        assertEquals(p.getValue().doubleValue() * PASCALS_PER_BAR + 1.0, result.getValue().doubleValue(), ERROR);
     }
 
     /**
@@ -251,7 +270,7 @@ class PressureTest {
         final var result = Pressure.subtract(VALUE2, PressureUnit.BAR, VALUE1, PressureUnit.BAR,
                 PressureUnit.KILOPASCAL);
 
-        assertEquals((VALUE2 - VALUE1) * VALUE_100_0, result, ERROR);
+        assertEquals((VALUE2 - VALUE1) * KILOPASCALS_PER_BAR, result, ERROR);
     }
 
     /**
@@ -262,7 +281,7 @@ class PressureTest {
         final var result = Pressure.subtract(BigDecimal.valueOf(VALUE2), PressureUnit.BAR,
                 BigDecimal.valueOf(VALUE1), PressureUnit.BAR, PressureUnit.KILOPASCAL);
 
-        assertEquals((VALUE2 - VALUE1) * VALUE_100_0, result.doubleValue(), ERROR);
+        assertEquals((VALUE2 - VALUE1) * KILOPASCALS_PER_BAR, result.doubleValue(), ERROR);
     }
 
     /**
@@ -310,16 +329,16 @@ class PressureTest {
         final var p = new Pressure(10.0, PressureUnit.BAR);
 
         p.subtract(VALUE1, PressureUnit.BAR);
-        assertEquals(VALUE_10_0 - VALUE1, p.getValue().doubleValue(), ERROR);
+        assertEquals(INITIAL_VALUE - VALUE1, p.getValue().doubleValue(), ERROR);
 
         p.subtract(BigDecimal.valueOf(VALUE1), PressureUnit.BAR);
-        assertEquals(VALUE_10_0 - 2.0 * VALUE1, p.getValue().doubleValue(), ERROR);
+        assertEquals(INITIAL_VALUE - 2.0 * VALUE1, p.getValue().doubleValue(), ERROR);
 
-        p.subtract(new Pressure(VALUE1 * VALUE_100_0, PressureUnit.KILOPASCAL));
-        assertEquals(VALUE_10_0 - VALUE_3_0 * VALUE1, p.getValue().doubleValue(), ERROR);
+        p.subtract(new Pressure(VALUE1 * KILOPASCALS_PER_BAR, PressureUnit.KILOPASCAL));
+        assertEquals(INITIAL_VALUE - OPERAND_COUNT * VALUE1, p.getValue().doubleValue(), ERROR);
 
         final var result = new Pressure(0.0, PressureUnit.BAR);
         p.subtract(new Pressure(VALUE1, PressureUnit.BAR), result);
-        assertEquals(VALUE_10_0 - VALUE_4_0 * VALUE1, result.getValue().doubleValue(), ERROR);
+        assertEquals(INITIAL_VALUE - OPERAND_COUNT_WITH_RESULT * VALUE1, result.getValue().doubleValue(), ERROR);
     }
 }

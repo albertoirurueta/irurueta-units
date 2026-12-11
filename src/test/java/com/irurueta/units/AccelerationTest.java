@@ -44,9 +44,9 @@ class AccelerationTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -159,7 +159,7 @@ class AccelerationTest {
         final var value = new Random().nextDouble();
         final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a2 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a3 = new Acceleration(value + HALF * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a3 = new Acceleration(value + TOLERANCE_FRACTION * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a5 = new Acceleration(AccelerationConverter.convert(value, AccelerationUnit.METERS_PER_SQUARED_SECOND,
                 AccelerationUnit.FEET_PER_SQUARED_SECOND), AccelerationUnit.FEET_PER_SQUARED_SECOND);
 
@@ -176,7 +176,7 @@ class AccelerationTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var a1 = new Acceleration(value, AccelerationUnit.METERS_PER_SQUARED_SECOND);
-        final var a3 = new Acceleration(value + HALF * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
+        final var a3 = new Acceleration(value + TOLERANCE_FRACTION * ERROR, AccelerationUnit.METERS_PER_SQUARED_SECOND);
         final var a4 = new Acceleration(value, AccelerationUnit.FEET_PER_SQUARED_SECOND);
 
         assertFalse(a1.equals(a3, 0.0));

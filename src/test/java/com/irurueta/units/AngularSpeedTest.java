@@ -49,9 +49,9 @@ class AngularSpeedTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -165,7 +165,7 @@ class AngularSpeedTest {
         final var value = new Random().nextDouble();
         final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s2 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s3 = new AngularSpeed(value + HALF * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s3 = new AngularSpeed(value + TOLERANCE_FRACTION * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s5 = new AngularSpeed(value * RADIANS_PER_DEGREE, AngularSpeedUnit.RADIANS_PER_SECOND);
 
         assertTrue(s1.equals(s1, 0.0));
@@ -181,7 +181,7 @@ class AngularSpeedTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var s1 = new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND);
-        final var s3 = new AngularSpeed(value + HALF * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
+        final var s3 = new AngularSpeed(value + TOLERANCE_FRACTION * ERROR, AngularSpeedUnit.DEGREES_PER_SECOND);
         final var s4 = new AngularSpeed(value, AngularSpeedUnit.RADIANS_PER_SECOND);
 
         assertFalse(s1.equals(s3, 0.0));

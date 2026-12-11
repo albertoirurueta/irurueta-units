@@ -34,38 +34,51 @@ class EnergyTest {
     private static final double ERROR = 1e-6;
 
     /**
-     * Arbitrary value of 323 used by the tests.
+     * Arbitrary energy value.
      */
-    private static final int VALUE_323 = 323;
+    private static final int ENERGY_VALUE = 323;
 
     /**
-     * Arbitrary value of 2.5 used by the tests.
+     * Value to be set on an existing instance.
      */
-    private static final double VALUE_2_5 = 2.5;
+    private static final double NEW_VALUE = 2.5;
 
     /**
-     * Checks the empty constructor, the constructor with value and unit, and that a null value or unit is
-     * rejected.
+     * Checks that the empty constructor sets neither value nor unit.
      */
     @Test
-    void constructor_whenEmptyOrValueAndUnit_storesThemAndRejectsNulls() {
-        // test empty constructor
+    void constructor_whenEmpty_hasNoValueNorUnit() {
         final var s = new Energy();
 
-        // check
         assertNull(s.getValue());
         assertNull(s.getUnit());
+    }
 
-        // test constructor with value and unit
-        final var s2 = new Energy(VALUE_323, EnergyUnit.JOULE);
+    /**
+     * Checks the constructor with value and unit.
+     */
+    @Test
+    void constructor_whenValueAndUnit_storesThem() {
+        final var s = new Energy(ENERGY_VALUE, EnergyUnit.JOULE);
 
-        // check
-        assertEquals(VALUE_323, s2.getValue());
-        assertEquals(EnergyUnit.JOULE, s2.getUnit());
+        assertEquals(ENERGY_VALUE, s.getValue());
+        assertEquals(EnergyUnit.JOULE, s.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null value is rejected by the constructor.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new Energy(null, EnergyUnit.JOULE));
-        assertThrows(IllegalArgumentException.class, () -> new Energy(VALUE_323, null));
+    }
+
+    /**
+     * Checks that a null unit is rejected by the constructor.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Energy(ENERGY_VALUE, null));
     }
 
     /**
@@ -130,42 +143,66 @@ class EnergyTest {
     }
 
     /**
-     * Checks getter and setter of value, and that a null value is rejected.
+     * Checks that the initial value is returned.
      */
     @Test
-    void setValue_whenValueOrNull_updatesValueOrThrows() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var s = new Energy(1, EnergyUnit.JOULE);
 
-        // check
         assertEquals(1, s.getValue());
+    }
 
-        // set new value
-        s.setValue(VALUE_2_5);
+    /**
+     * Checks that a new value can be set.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var s = new Energy(1, EnergyUnit.JOULE);
 
-        // check
-        assertEquals(VALUE_2_5, s.getValue());
+        s.setValue(NEW_VALUE);
 
-        //force IllegalArgumentException
+        assertEquals(NEW_VALUE, s.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var s = new Energy(1, EnergyUnit.JOULE);
+
         assertThrows(IllegalArgumentException.class, () -> s.setValue(null));
     }
 
     /**
-     * Checks getter and setter of unit, and that a null unit is rejected.
+     * Checks that the initial unit is returned.
      */
     @Test
-    void setUnit_whenUnitOrNull_updatesUnitOrThrows() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var s = new Energy(1, EnergyUnit.JOULE);
 
-        // check
         assertEquals(EnergyUnit.JOULE, s.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a new unit can be set.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var s = new Energy(1, EnergyUnit.JOULE);
+
         s.setUnit(EnergyUnit.KILOJOULE);
 
-        // check
         assertEquals(EnergyUnit.KILOJOULE, s.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var s = new Energy(1, EnergyUnit.JOULE);
+
         assertThrows(IllegalArgumentException.class, () -> s.setUnit(null));
     }
 

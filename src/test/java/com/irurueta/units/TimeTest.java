@@ -49,9 +49,9 @@ class TimeTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -166,7 +166,7 @@ class TimeTest {
         final var value = new Random().nextDouble();
         final var t1 = new Time(value, TimeUnit.SECOND);
         final var t2 = new Time(value, TimeUnit.SECOND);
-        final var t3 = new Time(value + HALF * ERROR, TimeUnit.SECOND);
+        final var t3 = new Time(value + TOLERANCE_FRACTION * ERROR, TimeUnit.SECOND);
         final var t5 = new Time(value * MILLISECONDS_PER_SECOND, TimeUnit.MILLISECOND);
 
         assertTrue(t1.equals(t1, 0.0));
@@ -182,7 +182,7 @@ class TimeTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var t1 = new Time(value, TimeUnit.SECOND);
-        final var t3 = new Time(value + HALF * ERROR, TimeUnit.SECOND);
+        final var t3 = new Time(value + TOLERANCE_FRACTION * ERROR, TimeUnit.SECOND);
         final var t4 = new Time(value, TimeUnit.MILLISECOND);
 
         assertFalse(t1.equals(t3, 0.0));

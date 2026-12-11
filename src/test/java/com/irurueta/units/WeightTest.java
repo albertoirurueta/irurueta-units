@@ -49,9 +49,9 @@ class WeightTest {
     private static final double NEW_VALUE = 2.5;
 
     /**
-     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     * Fraction of the tolerance by which two values considered equal differ.
      */
-    private static final double HALF = 0.5;
+    private static final double TOLERANCE_FRACTION = 0.5;
 
     /**
      * Checks that the empty constructor leaves value and unit unset.
@@ -166,7 +166,7 @@ class WeightTest {
         final var value = new Random().nextDouble();
         final var w1 = new Weight(value, WeightUnit.GRAM);
         final var w2 = new Weight(value, WeightUnit.GRAM);
-        final var w3 = new Weight(value + HALF * ERROR, WeightUnit.GRAM);
+        final var w3 = new Weight(value + TOLERANCE_FRACTION * ERROR, WeightUnit.GRAM);
         final var w5 = new Weight(value * MILLIGRAMS_PER_GRAM, WeightUnit.MILLIGRAM);
 
         assertTrue(w1.equals(w1, 0.0));
@@ -182,7 +182,7 @@ class WeightTest {
     void equals_whenOutsideTolerance_returnsFalse() {
         final var value = new Random().nextDouble();
         final var w1 = new Weight(value, WeightUnit.GRAM);
-        final var w3 = new Weight(value + HALF * ERROR, WeightUnit.GRAM);
+        final var w3 = new Weight(value + TOLERANCE_FRACTION * ERROR, WeightUnit.GRAM);
         final var w4 = new Weight(value, WeightUnit.MILLIGRAM);
 
         assertFalse(w1.equals(w3, 0.0));

@@ -32,44 +32,42 @@ import static org.junit.jupiter.api.Assertions.*;
 class EnergyFormatterTest {
 
     /**
-     * Arbitrary value of 0.5 used by the tests.
+     * Arbitrary value to be formatted.
      */
-    private static final double VALUE_0_5 = 0.5;
+    private static final double SAMPLE_VALUE = 0.5;
 
     /**
-     * Arbitrary value of 0.1 used by the tests.
+     * Value small enough to be formatted in joules.
      */
-    private static final double VALUE_0_1 = 0.1;
+    private static final double SMALL_VALUE = 0.1;
 
     /**
-     * Arbitrary value of 5000.0 used by the tests.
+     * Joules formatted as kilojoules.
      */
-    private static final double VALUE_5000_0 = 5000.0;
+    private static final double JOULES_AS_KILOJOULES = 5000.0;
 
     /**
-     * Arbitrary value of 7200000.0 used by the tests.
+     * Joules formatted as kilowatt-hours.
      */
-    private static final double VALUE_7200000_0 = 7200000.0;
+    private static final double JOULES_AS_KILOWATT_HOURS = 7200000.0;
 
     /**
-     * Arbitrary value of 65.0 used by the tests.
+     * Amount of British thermal units to be formatted.
      */
-    private static final double VALUE_65_0 = 65.0;
+    private static final double BTUS = 65.0;
 
     /**
-     * Arbitrary value of 5.5 used by the tests.
+     * Value expected when parsing.
      */
-    private static final double VALUE_5_5 = 5.5;
+    private static final double PARSED_VALUE = 5.5;
 
     /**
-     * Checks the empty, locale and copy constructors, and that a null locale or formatter is rejected.
+     * Checks that the empty constructor uses the default locale.
      */
     @Test
-    void constructor_whenEmptyLocaleOrCopy_initializesExpectedState() {
-        // test empty constructor
+    void constructor_whenEmpty_usesDefaultLocale() {
         final var formatter = new EnergyFormatter();
 
-        // check
         assertEquals(Locale.getDefault(), formatter.getLocale());
         assertEquals(NumberFormat.getInstance().getMaximumFractionDigits(), formatter.getMaximumFractionDigits());
         assertEquals(NumberFormat.getInstance().getMaximumIntegerDigits(), formatter.getMaximumIntegerDigits());
@@ -80,33 +78,47 @@ class EnergyFormatterTest {
         assertEquals(NumberFormat.getInstance().isGroupingUsed(), formatter.isGroupingUsed());
         assertEquals(NumberFormat.getInstance().isParseIntegerOnly(), formatter.isParseIntegerOnly());
         assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+    }
 
-        // test constructor with locale
+    /**
+     * Checks that the constructor with a locale uses it.
+     */
+    @Test
+    void constructor_whenLocale_usesLocale() {
         final var locale = new Locale("es", "ES");
-        final var formatter2 = new EnergyFormatter(locale);
+        final var formatter = new EnergyFormatter(locale);
 
-        // check
-        assertEquals(locale, formatter2.getLocale());
+        assertEquals(locale, formatter.getLocale());
         assertEquals(NumberFormat.getInstance(locale).getMaximumFractionDigits(),
-                formatter2.getMaximumFractionDigits());
-        assertEquals(NumberFormat.getInstance(locale).getMaximumIntegerDigits(), formatter2.getMaximumIntegerDigits());
+                formatter.getMaximumFractionDigits());
+        assertEquals(NumberFormat.getInstance(locale).getMaximumIntegerDigits(), formatter.getMaximumIntegerDigits());
         assertEquals(NumberFormat.getInstance(locale).getMinimumFractionDigits(),
-                formatter2.getMinimumFractionDigits());
-        assertEquals(NumberFormat.getInstance(locale).getMinimumIntegerDigits(), formatter2.getMinimumIntegerDigits());
-        assertEquals(NumberFormat.getInstance(locale).getRoundingMode(), formatter2.getRoundingMode());
-        assertEquals(UnitLocale.getFrom(locale), formatter2.getUnitSystem());
-        assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), formatter2.isGroupingUsed());
-        assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), formatter2.isParseIntegerOnly());
-        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter2.getValueAndUnitFormatPattern());
+                formatter.getMinimumFractionDigits());
+        assertEquals(NumberFormat.getInstance(locale).getMinimumIntegerDigits(), formatter.getMinimumIntegerDigits());
+        assertEquals(NumberFormat.getInstance(locale).getRoundingMode(), formatter.getRoundingMode());
+        assertEquals(UnitLocale.getFrom(locale), formatter.getUnitSystem());
+        assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), formatter.isGroupingUsed());
+        assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), formatter.isParseIntegerOnly());
+        assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null locale is rejected.
+     */
+    @Test
+    void constructor_whenNullLocale_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new EnergyFormatter((Locale) null));
+    }
 
-        // test copy constructor
-        final var formatter3 = new EnergyFormatter(locale);
-        final var copy = new EnergyFormatter(formatter3);
+    /**
+     * Checks that the copy constructor copies the locale.
+     */
+    @Test
+    void constructor_whenFormatter_copiesLocale() {
+        final var locale = new Locale("es", "ES");
+        final var formatter = new EnergyFormatter(locale);
+        final var copy = new EnergyFormatter(formatter);
 
-        // check
         assertEquals(locale, copy.getLocale());
         assertEquals(NumberFormat.getInstance(locale).getMaximumFractionDigits(),
                 copy.getMaximumFractionDigits());
@@ -119,7 +131,13 @@ class EnergyFormatterTest {
         assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), copy.isGroupingUsed());
         assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), copy.isParseIntegerOnly());
         assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, copy.getValueAndUnitFormatPattern());
+    }
 
+    /**
+     * Checks that a null formatter is rejected.
+     */
+    @Test
+    void constructor_whenNullFormatter_throwsNullPointerException() {
         //noinspection DataFlowIssue
         assertThrows(NullPointerException.class, () -> new EnergyFormatter((EnergyFormatter) null));
     }
@@ -139,7 +157,7 @@ class EnergyFormatterTest {
         assertEquals(formatter1, formatter2);
 
         // test after initializing internal number format
-        assertNotNull(formatter1.format(VALUE_0_5, EnergyUnit.JOULE, new StringBuffer(),
+        assertNotNull(formatter1.format(SAMPLE_VALUE, EnergyUnit.JOULE, new StringBuffer(),
                 new FieldPosition(0)));
         final var formatter3 = (EnergyFormatter) formatter1.clone();
 
@@ -357,18 +375,18 @@ class EnergyFormatterTest {
         final var formatter = new EnergyFormatter(new Locale("es", "ES"));
         formatter.setMaximumFractionDigits(2);
 
-        assertEquals("0,1 J", formatter.formatAndConvert(VALUE_0_1, EnergyUnit.JOULE));
-        assertEquals("5 kJ", formatter.formatAndConvert(VALUE_5000_0, EnergyUnit.JOULE));
-        assertEquals("2 kWh", formatter.formatAndConvert(VALUE_7200000_0, EnergyUnit.JOULE));
+        assertEquals("0,1 J", formatter.formatAndConvert(SMALL_VALUE, EnergyUnit.JOULE));
+        assertEquals("5 kJ", formatter.formatAndConvert(JOULES_AS_KILOJOULES, EnergyUnit.JOULE));
+        assertEquals("2 kWh", formatter.formatAndConvert(JOULES_AS_KILOWATT_HOURS, EnergyUnit.JOULE));
         assertEquals("4,18 kJ", formatter.formatAndConvert(1.0, EnergyUnit.KILOCALORIE));
-        assertEquals("527,53 J", formatter.formatAndConvert(VALUE_0_5, EnergyUnit.BTU));
+        assertEquals("527,53 J", formatter.formatAndConvert(SAMPLE_VALUE, EnergyUnit.BTU));
 
         // test for imperial system
         final var formatter2 = new EnergyFormatter(new Locale("en", "US"));
         formatter2.setMaximumFractionDigits(2);
 
         assertEquals("0.95 BTU", formatter2.formatAndConvert(1.0, EnergyUnit.KILOJOULE));
-        assertEquals("65 BTU", formatter2.formatAndConvert(VALUE_65_0, EnergyUnit.BTU));
+        assertEquals("65 BTU", formatter2.formatAndConvert(BTUS, EnergyUnit.BTU));
     }
 
     /**
@@ -380,18 +398,18 @@ class EnergyFormatterTest {
         final var formatter = new EnergyFormatter(new Locale("es", "ES"));
         formatter.setMaximumFractionDigits(2);
 
-        assertEquals("0,1 J", formatter.formatAndConvert(new Energy(VALUE_0_1, EnergyUnit.JOULE)));
-        assertEquals("5 kJ", formatter.formatAndConvert(new Energy(VALUE_5000_0, EnergyUnit.JOULE)));
-        assertEquals("2 kWh", formatter.formatAndConvert(new Energy(VALUE_7200000_0, EnergyUnit.JOULE)));
+        assertEquals("0,1 J", formatter.formatAndConvert(new Energy(SMALL_VALUE, EnergyUnit.JOULE)));
+        assertEquals("5 kJ", formatter.formatAndConvert(new Energy(JOULES_AS_KILOJOULES, EnergyUnit.JOULE)));
+        assertEquals("2 kWh", formatter.formatAndConvert(new Energy(JOULES_AS_KILOWATT_HOURS, EnergyUnit.JOULE)));
         assertEquals("4,18 kJ", formatter.formatAndConvert(new Energy(1.0, EnergyUnit.KILOCALORIE)));
-        assertEquals("527,53 J", formatter.formatAndConvert(new Energy(VALUE_0_5, EnergyUnit.BTU)));
+        assertEquals("527,53 J", formatter.formatAndConvert(new Energy(SAMPLE_VALUE, EnergyUnit.BTU)));
 
         // test for imperial system
         final var formatter2 = new EnergyFormatter(new Locale("en", "US"));
         formatter2.setMaximumFractionDigits(2);
 
         assertEquals("0.95 BTU", formatter2.formatAndConvert(new Energy(1.0, EnergyUnit.KILOJOULE)));
-        assertEquals("65 BTU", formatter2.formatAndConvert(new Energy(VALUE_65_0, EnergyUnit.BTU)));
+        assertEquals("65 BTU", formatter2.formatAndConvert(new Energy(BTUS, EnergyUnit.BTU)));
     }
 
     /**
@@ -422,13 +440,14 @@ class EnergyFormatterTest {
         final var formatter = new EnergyFormatter(new Locale("es", "ES"));
         formatter.setMaximumFractionDigits(2);
 
-        assertEquals("0,1 J", formatter.formatAndConvert(VALUE_0_1, EnergyUnit.JOULE, UnitSystem.METRIC));
-        assertEquals("5 kJ", formatter.formatAndConvert(VALUE_5000_0, EnergyUnit.JOULE, UnitSystem.METRIC));
-        assertEquals("2 kWh", formatter.formatAndConvert(VALUE_7200000_0, EnergyUnit.JOULE, UnitSystem.METRIC));
+        assertEquals("0,1 J", formatter.formatAndConvert(SMALL_VALUE, EnergyUnit.JOULE, UnitSystem.METRIC));
+        assertEquals("5 kJ", formatter.formatAndConvert(JOULES_AS_KILOJOULES, EnergyUnit.JOULE, UnitSystem.METRIC));
+        assertEquals("2 kWh",
+                formatter.formatAndConvert(JOULES_AS_KILOWATT_HOURS, EnergyUnit.JOULE, UnitSystem.METRIC));
         assertEquals("4,18 kJ", formatter.formatAndConvert(1.0, EnergyUnit.KILOCALORIE, UnitSystem.METRIC));
 
         assertEquals("0,95 BTU", formatter.formatAndConvert(1.0, EnergyUnit.KILOJOULE, UnitSystem.IMPERIAL));
-        assertEquals("65 BTU", formatter.formatAndConvert(VALUE_65_0, EnergyUnit.BTU, UnitSystem.IMPERIAL));
+        assertEquals("65 BTU", formatter.formatAndConvert(BTUS, EnergyUnit.BTU, UnitSystem.IMPERIAL));
     }
 
     /**
@@ -439,15 +458,16 @@ class EnergyFormatterTest {
         final var formatter = new EnergyFormatter(new Locale("es", "ES"));
         formatter.setMaximumFractionDigits(2);
 
-        assertEquals("0,1 J", formatter.formatAndConvert(new Energy(VALUE_0_1, EnergyUnit.JOULE), UnitSystem.METRIC));
-        assertEquals("5 kJ", formatter.formatAndConvert(new Energy(VALUE_5000_0, EnergyUnit.JOULE), UnitSystem.METRIC));
+        assertEquals("0,1 J", formatter.formatAndConvert(new Energy(SMALL_VALUE, EnergyUnit.JOULE), UnitSystem.METRIC));
+        assertEquals("5 kJ",
+                formatter.formatAndConvert(new Energy(JOULES_AS_KILOJOULES, EnergyUnit.JOULE), UnitSystem.METRIC));
         assertEquals("2 kWh",
-                formatter.formatAndConvert(new Energy(VALUE_7200000_0, EnergyUnit.JOULE), UnitSystem.METRIC));
+                formatter.formatAndConvert(new Energy(JOULES_AS_KILOWATT_HOURS, EnergyUnit.JOULE), UnitSystem.METRIC));
         assertEquals("4,18 kJ", formatter.formatAndConvert(new Energy(1.0, EnergyUnit.KILOCALORIE), UnitSystem.METRIC));
 
         assertEquals("0,95 BTU",
                 formatter.formatAndConvert(new Energy(1.0, EnergyUnit.KILOJOULE), UnitSystem.IMPERIAL));
-        assertEquals("65 BTU", formatter.formatAndConvert(new Energy(VALUE_65_0, EnergyUnit.BTU), UnitSystem.IMPERIAL));
+        assertEquals("65 BTU", formatter.formatAndConvert(new Energy(BTUS, EnergyUnit.BTU), UnitSystem.IMPERIAL));
     }
 
     /**
@@ -779,32 +799,32 @@ class EnergyFormatterTest {
 
         final var text = "5,5 J";
         final var s = formatter.parse(text);
-        assertEquals(VALUE_5_5, s.getValue().doubleValue(), 0.0);
+        assertEquals(PARSED_VALUE, s.getValue().doubleValue(), 0.0);
         assertEquals(EnergyUnit.JOULE, s.getUnit());
 
         final var text2 = "5,5 kJ";
         final var s2 = formatter.parse(text2);
-        assertEquals(VALUE_5_5, s2.getValue().doubleValue(), 0.0);
+        assertEquals(PARSED_VALUE, s2.getValue().doubleValue(), 0.0);
         assertEquals(EnergyUnit.KILOJOULE, s2.getUnit());
 
         final var text3 = "5,5 cal";
         final var s3 = formatter.parse(text3);
-        assertEquals(VALUE_5_5, s3.getValue().doubleValue(), 0.0);
+        assertEquals(PARSED_VALUE, s3.getValue().doubleValue(), 0.0);
         assertEquals(EnergyUnit.CALORIE, s3.getUnit());
 
         final var text4 = "5,5 kcal";
         final var s4 = formatter.parse(text4);
-        assertEquals(VALUE_5_5, s4.getValue().doubleValue(), 0.0);
+        assertEquals(PARSED_VALUE, s4.getValue().doubleValue(), 0.0);
         assertEquals(EnergyUnit.KILOCALORIE, s4.getUnit());
 
         final var text5 = "5,5 kWh";
         final var s5 = formatter.parse(text5);
-        assertEquals(VALUE_5_5, s5.getValue().doubleValue(), 0.0);
+        assertEquals(PARSED_VALUE, s5.getValue().doubleValue(), 0.0);
         assertEquals(EnergyUnit.KILOWATT_HOUR, s5.getUnit());
 
         final var text6 = "5,5 BTU";
         final var s6 = formatter.parse(text6);
-        assertEquals(VALUE_5_5, s6.getValue().doubleValue(), 0.0);
+        assertEquals(PARSED_VALUE, s6.getValue().doubleValue(), 0.0);
         assertEquals(EnergyUnit.BTU, s6.getUnit());
 
         // Force UnknownUnitException

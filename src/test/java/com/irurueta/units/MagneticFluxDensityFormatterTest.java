@@ -77,9 +77,9 @@ class MagneticFluxDensityFormatterTest {
     private static final double MICROTESLAS_AS_MILLITESLAS = 5500.0;
 
     /**
-     * Half of a unit, used to build a magnetic flux density to format.
+     * Arbitrary value to be formatted.
      */
-    private static final double HALF = 0.5;
+    private static final double SAMPLE_VALUE = 0.5;
 
     /**
      * Checks that the empty constructor uses the default locale.
@@ -179,7 +179,7 @@ class MagneticFluxDensityFormatterTest {
     @Test
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new MagneticFluxDensityFormatter();
-        assertNotNull(formatter1.format(HALF, MagneticFluxDensityUnit.TESLA, new StringBuffer(),
+        assertNotNull(formatter1.format(SAMPLE_VALUE, MagneticFluxDensityUnit.TESLA, new StringBuffer(),
                 new FieldPosition(0)));
         final var formatter3 = (MagneticFluxDensityFormatter) formatter1.clone();
 

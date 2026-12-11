@@ -47,9 +47,9 @@ class FrequencyFormatterTest {
     private static final double HERTZ_AS_MEGAHERTZ_VALUE = 5500000.0;
 
     /**
-     * Half of a unit, used to build a frequency to format.
+     * Arbitrary value to be formatted.
      */
-    private static final double HALF = 0.5;
+    private static final double SAMPLE_VALUE = 0.5;
 
     /**
      * Number of digits used when limiting or setting digit counts.
@@ -158,7 +158,7 @@ class FrequencyFormatterTest {
     @Test
     void clone_whenNumberFormatInitialized_returnsEqualCopy() throws CloneNotSupportedException {
         final var formatter1 = new FrequencyFormatter();
-        assertNotNull(formatter1.format(HALF, FrequencyUnit.HERTZ, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(SAMPLE_VALUE, FrequencyUnit.HERTZ, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (FrequencyFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);

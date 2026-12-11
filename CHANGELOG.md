@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-11
+
 ### Changed
 
 - Code and tests now follow the project's Java conventions (member ordering, `var` for locals, test naming and
@@ -108,7 +110,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Project migrated from Travis CI to GitHub Actions, with Checkstyle rules and SonarCloud/code-quality
   tooling in place.
 
-[Unreleased]: https://github.com/albertoirurueta/irurueta-units/compare/1.4.1...HEAD
+[Unreleased]: https://github.com/albertoirurueta/irurueta-units/compare/1.4.2...HEAD
+[1.4.2]: https://github.com/albertoirurueta/irurueta-units/compare/1.4.1...1.4.2
 [1.4.1]: https://github.com/albertoirurueta/irurueta-units/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/albertoirurueta/irurueta-units/compare/1.3.2...1.4.0
 [1.3.2]: https://github.com/albertoirurueta/irurueta-units/compare/1.3.1...1.3.2

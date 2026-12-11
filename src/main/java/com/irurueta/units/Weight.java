@@ -112,6 +112,45 @@ public class Weight extends Measurement<WeightUnit> {
     }
 
     /**
+     * Adds provided weight value and unit and updates current weight instance.
+     *
+     * @param value weight value to be added.
+     * @param unit  unit of weight value.
+     */
+    public void add(final double value, final WeightUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided weight value and unit and updates current weight instance.
+     *
+     * @param value weight value to be added.
+     * @param unit  unit of weight value.
+     */
+    public void add(final Number value, final WeightUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided weight and updates current weight.
+     *
+     * @param weight weight to be added.
+     */
+    public void add(final Weight weight) {
+        add(this, weight, this);
+    }
+
+    /**
+     * Adds provided weight and stores the result into provided weight.
+     *
+     * @param w      weight to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Weight w, final Weight result) {
+        add(this, w, result);
+    }
+
+    /**
      * Adds two weights.
      *
      * @param arg1 1st argument.
@@ -170,45 +209,6 @@ public class Weight extends Measurement<WeightUnit> {
     }
 
     /**
-     * Adds provided weight value and unit and updates current weight instance.
-     *
-     * @param value weight value to be added.
-     * @param unit  unit of weight value.
-     */
-    public void add(final double value, final WeightUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided weight value and unit and updates current weight instance.
-     *
-     * @param value weight value to be added.
-     * @param unit  unit of weight value.
-     */
-    public void add(final Number value, final WeightUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided weight and updates current weight.
-     *
-     * @param weight weight to be added.
-     */
-    public void add(final Weight weight) {
-        add(this, weight, this);
-    }
-
-    /**
-     * Adds provided weight and stores the result into provided weight.
-     *
-     * @param w      weight to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Weight w, final Weight result) {
-        add(this, w, result);
-    }
-
-    /**
      * Subtracts two weight values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,48 @@ public class Weight extends Measurement<WeightUnit> {
     public static void subtract(final Weight arg1, final Weight arg2, final Weight result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(),
                 arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided weight value and unit and updates current weight
+     * instance.
+     *
+     * @param value weight value to be subtracted.
+     * @param unit  unit of weight value.
+     */
+    public void subtract(final double value, final WeightUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided weight value and unit and updates current weight
+     * instance.
+     *
+     * @param value weight value to be subtracted.
+     * @param unit  unit of weight value.
+     */
+    public void subtract(final Number value, final WeightUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided weight and updates current weight.
+     *
+     * @param weight weight to be subtracted.
+     */
+    public void subtract(final Weight weight) {
+        subtract(this, weight, this);
+    }
+
+    /**
+     * Subtracts provided weight and stores the result into provided
+     * weight.
+     *
+     * @param w      weight to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Weight w, final Weight result) {
+        subtract(this, w, result);
     }
 
     /**
@@ -313,47 +355,5 @@ public class Weight extends Measurement<WeightUnit> {
      */
     public Weight subtractAndReturnNew(final Weight w, final WeightUnit unit) {
         return subtractAndReturnNew(this, w, unit);
-    }
-
-    /**
-     * Subtracts provided weight value and unit and updates current weight
-     * instance.
-     *
-     * @param value weight value to be subtracted.
-     * @param unit  unit of weight value.
-     */
-    public void subtract(final double value, final WeightUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided weight value and unit and updates current weight
-     * instance.
-     *
-     * @param value weight value to be subtracted.
-     * @param unit  unit of weight value.
-     */
-    public void subtract(final Number value, final WeightUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided weight and updates current weight.
-     *
-     * @param weight weight to be subtracted.
-     */
-    public void subtract(final Weight weight) {
-        subtract(this, weight, this);
-    }
-
-    /**
-     * Subtracts provided weight and stores the result into provided
-     * weight.
-     *
-     * @param w      weight to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Weight w, final Weight result) {
-        subtract(this, w, result);
     }
 }

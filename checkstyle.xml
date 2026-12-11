@@ -59,6 +59,8 @@
 		<module name="SuperFinalize"/>
 		<module name="PackageDeclaration"/>
 		<module name="DeclarationOrder"/>
+		<module name="OverloadMethodsDeclarationOrder"/>
+		<module name="FinalParameters"/>
 		<module name="ParameterAssignment"/>
 		<module name="ExplicitInitialization"/>
 		<module name="DefaultComesLast"/>

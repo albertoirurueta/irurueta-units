@@ -52,6 +52,41 @@ class ForceFormatterTest {
     private static final int FRACTION_DIGITS = 2;
 
     /**
+     * Arbitrary value of 0.5 used by the tests.
+     */
+    private static final double VALUE_0_5 = 0.5;
+
+    /**
+     * Arbitrary value of 999.0 used by the tests.
+     */
+    private static final double VALUE_999_0 = 999.0;
+
+    /**
+     * Arbitrary value of 1000.0 used by the tests.
+     */
+    private static final double VALUE_1000_0 = 1000.0;
+
+    /**
+     * Arbitrary value of 1500.0 used by the tests.
+     */
+    private static final double VALUE_1500_0 = 1500.0;
+
+    /**
+     * Arbitrary value of 100000.0 used by the tests.
+     */
+    private static final double VALUE_100000_0 = 100000.0;
+
+    /**
+     * Arbitrary value of 65.0 used by the tests.
+     */
+    private static final double VALUE_65_0 = 65.0;
+
+    /**
+     * Arbitrary value of 10.0 used by the tests.
+     */
+    private static final double VALUE_10_0 = 10.0;
+
+    /**
      * Checks that unit symbols are the expected ones.
      */
     @Test
@@ -141,7 +176,7 @@ class ForceFormatterTest {
         assertNotSame(formatter1, formatter2);
         assertEquals(formatter1, formatter2);
 
-        assertNotNull(formatter1.format(0.5, ForceUnit.NEWTON, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(VALUE_0_5, ForceUnit.NEWTON, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (ForceFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);
@@ -276,15 +311,15 @@ class ForceFormatterTest {
         final var formatter = new ForceFormatter(SPAIN);
         formatter.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("0,5 N", formatter.formatAndConvertMetric(BigDecimal.valueOf(0.5), ForceUnit.NEWTON));
-        assertEquals("999 N", formatter.formatAndConvertMetric(BigDecimal.valueOf(999.0), ForceUnit.NEWTON));
-        assertEquals("1 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(1000.0), ForceUnit.NEWTON));
-        assertEquals("1,5 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(1500.0), ForceUnit.NEWTON));
+        assertEquals("0,5 N", formatter.formatAndConvertMetric(BigDecimal.valueOf(VALUE_0_5), ForceUnit.NEWTON));
+        assertEquals("999 N", formatter.formatAndConvertMetric(BigDecimal.valueOf(VALUE_999_0), ForceUnit.NEWTON));
+        assertEquals("1 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(VALUE_1000_0), ForceUnit.NEWTON));
+        assertEquals("1,5 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(VALUE_1500_0), ForceUnit.NEWTON));
         assertEquals("2 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(2.0), ForceUnit.KILONEWTON));
-        assertEquals("-1,5 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(-1500.0), ForceUnit.NEWTON));
+        assertEquals("-1,5 kN", formatter.formatAndConvertMetric(BigDecimal.valueOf(-VALUE_1500_0), ForceUnit.NEWTON));
         assertEquals("4,45 N", formatter.formatAndConvertMetric(BigDecimal.ONE, ForceUnit.POUND_FORCE));
         assertEquals("9,81 N", formatter.formatAndConvertMetric(BigDecimal.ONE, ForceUnit.KILOGRAM_FORCE));
-        assertEquals("1 N", formatter.formatAndConvertMetric(BigDecimal.valueOf(100000.0), ForceUnit.DYNE));
+        assertEquals("1 N", formatter.formatAndConvertMetric(BigDecimal.valueOf(VALUE_100000_0), ForceUnit.DYNE));
     }
 
     /**
@@ -297,7 +332,8 @@ class ForceFormatterTest {
 
         assertEquals("2.25 lbf", formatter.formatAndConvertImperial(BigDecimal.TEN, ForceUnit.NEWTON));
         assertEquals("224.81 lbf", formatter.formatAndConvertImperial(BigDecimal.ONE, ForceUnit.KILONEWTON));
-        assertEquals("65 lbf", formatter.formatAndConvertImperial(BigDecimal.valueOf(65.0), ForceUnit.POUND_FORCE));
+        assertEquals("65 lbf",
+                formatter.formatAndConvertImperial(BigDecimal.valueOf(VALUE_65_0), ForceUnit.POUND_FORCE));
     }
 
     /**
@@ -308,7 +344,7 @@ class ForceFormatterTest {
         final var formatter = new ForceFormatter(SPAIN);
         formatter.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("1,5 kN", formatter.formatAndConvert(BigDecimal.valueOf(1500.0), ForceUnit.NEWTON,
+        assertEquals("1,5 kN", formatter.formatAndConvert(BigDecimal.valueOf(VALUE_1500_0), ForceUnit.NEWTON,
                 UnitSystem.METRIC));
         assertEquals("2,25 lbf", formatter.formatAndConvert(BigDecimal.TEN, ForceUnit.NEWTON, UnitSystem.IMPERIAL));
     }
@@ -321,8 +357,8 @@ class ForceFormatterTest {
         final var formatter = new ForceFormatter(SPAIN);
         formatter.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("1,5 kN", formatter.formatAndConvert(1500.0, ForceUnit.NEWTON, UnitSystem.METRIC));
-        assertEquals("2,25 lbf", formatter.formatAndConvert(10.0, ForceUnit.NEWTON, UnitSystem.IMPERIAL));
+        assertEquals("1,5 kN", formatter.formatAndConvert(VALUE_1500_0, ForceUnit.NEWTON, UnitSystem.METRIC));
+        assertEquals("2,25 lbf", formatter.formatAndConvert(VALUE_10_0, ForceUnit.NEWTON, UnitSystem.IMPERIAL));
     }
 
     /**
@@ -333,8 +369,9 @@ class ForceFormatterTest {
         final var formatter = new ForceFormatter(SPAIN);
         formatter.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("1,5 kN", formatter.formatAndConvert(new Force(1500.0, ForceUnit.NEWTON), UnitSystem.METRIC));
-        assertEquals("2,25 lbf", formatter.formatAndConvert(new Force(10.0, ForceUnit.NEWTON),
+        assertEquals("1,5 kN",
+                formatter.formatAndConvert(new Force(VALUE_1500_0, ForceUnit.NEWTON), UnitSystem.METRIC));
+        assertEquals("2,25 lbf", formatter.formatAndConvert(new Force(VALUE_10_0, ForceUnit.NEWTON),
                 UnitSystem.IMPERIAL));
     }
 
@@ -348,13 +385,13 @@ class ForceFormatterTest {
         final var imperial = new ForceFormatter(US);
         imperial.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("1,5 kN", metric.formatAndConvert(BigDecimal.valueOf(1500.0), ForceUnit.NEWTON));
-        assertEquals("1,5 kN", metric.formatAndConvert(1500.0, ForceUnit.NEWTON));
-        assertEquals("1,5 kN", metric.formatAndConvert(new Force(1500.0, ForceUnit.NEWTON)));
+        assertEquals("1,5 kN", metric.formatAndConvert(BigDecimal.valueOf(VALUE_1500_0), ForceUnit.NEWTON));
+        assertEquals("1,5 kN", metric.formatAndConvert(VALUE_1500_0, ForceUnit.NEWTON));
+        assertEquals("1,5 kN", metric.formatAndConvert(new Force(VALUE_1500_0, ForceUnit.NEWTON)));
 
         assertEquals("2.25 lbf", imperial.formatAndConvert(BigDecimal.TEN, ForceUnit.NEWTON));
-        assertEquals("2.25 lbf", imperial.formatAndConvert(10.0, ForceUnit.NEWTON));
-        assertEquals("2.25 lbf", imperial.formatAndConvert(new Force(10.0, ForceUnit.NEWTON)));
+        assertEquals("2.25 lbf", imperial.formatAndConvert(VALUE_10_0, ForceUnit.NEWTON));
+        assertEquals("2.25 lbf", imperial.formatAndConvert(new Force(VALUE_10_0, ForceUnit.NEWTON)));
     }
 
     /**

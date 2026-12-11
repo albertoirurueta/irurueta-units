@@ -115,6 +115,47 @@ public class AngularSpeed extends Measurement<AngularSpeedUnit> {
     }
 
     /**
+     * Adds provided angular speed value and unit and updates current angular speed
+     * instance.
+     *
+     * @param value angular speed value to be added.
+     * @param unit  unit of angular speed value.
+     */
+    public void add(final double value, final AngularSpeedUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided angular speed value and unit and updates current angular speed
+     * instance.
+     *
+     * @param value angular speed value to be added.
+     * @param unit  unit of angular speed value.
+     */
+    public void add(final Number value, final AngularSpeedUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided angular speed and updates current angular speed.
+     *
+     * @param s angular speed to be added.
+     */
+    public void add(final AngularSpeed s) {
+        add(this, s, this);
+    }
+
+    /**
+     * Adds provided angular speed and stores the result into provided angular speed.
+     *
+     * @param s      angular speed to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final AngularSpeed s, final AngularSpeed result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two angular speeds.
      *
      * @param arg1 1st argument.
@@ -177,47 +218,6 @@ public class AngularSpeed extends Measurement<AngularSpeedUnit> {
     }
 
     /**
-     * Adds provided angular speed value and unit and updates current angular speed
-     * instance.
-     *
-     * @param value angular speed value to be added.
-     * @param unit  unit of angular speed value.
-     */
-    public void add(final double value, final AngularSpeedUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided angular speed value and unit and updates current angular speed
-     * instance.
-     *
-     * @param value angular speed value to be added.
-     * @param unit  unit of angular speed value.
-     */
-    public void add(final Number value, final AngularSpeedUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided angular speed and updates current angular speed.
-     *
-     * @param s angular speed to be added.
-     */
-    public void add(final AngularSpeed s) {
-        add(this, s, this);
-    }
-
-    /**
-     * Adds provided angular speed and stores the result into provided angular speed.
-     *
-     * @param s      angular speed to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final AngularSpeed s, final AngularSpeed result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two angular speed values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -263,6 +263,48 @@ public class AngularSpeed extends Measurement<AngularSpeedUnit> {
     public static void subtract(
             final AngularSpeed arg1, final AngularSpeed arg2, final AngularSpeed result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided angular speed value and unit and updates current angular
+     * speed instance.
+     *
+     * @param value angular speed value to be subtracted.
+     * @param unit  unit of angular speed value.
+     */
+    public void subtract(final double value, final AngularSpeedUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided angular speed value and unit and updates current angular
+     * speed instance.
+     *
+     * @param value angular speed value to be subtracted.
+     * @param unit  unit of angular speed value.
+     */
+    public void subtract(final Number value, final AngularSpeedUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided angular speed and updates current angular speed.
+     *
+     * @param s angular speed to be subtracted.
+     */
+    public void subtract(final AngularSpeed s) {
+        subtract(this, s, this);
+    }
+
+    /**
+     * Subtracts provided angular speed and stores the result into provided
+     * angular speed.
+     *
+     * @param s      angular speed to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final AngularSpeed s, final AngularSpeed result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -325,47 +367,5 @@ public class AngularSpeed extends Measurement<AngularSpeedUnit> {
      */
     public AngularSpeed subtractAndReturnNew(final AngularSpeed s, final AngularSpeedUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided angular speed value and unit and updates current angular
-     * speed instance.
-     *
-     * @param value angular speed value to be subtracted.
-     * @param unit  unit of angular speed value.
-     */
-    public void subtract(final double value, final AngularSpeedUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided angular speed value and unit and updates current angular
-     * speed instance.
-     *
-     * @param value angular speed value to be subtracted.
-     * @param unit  unit of angular speed value.
-     */
-    public void subtract(final Number value, final AngularSpeedUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided angular speed and updates current angular speed.
-     *
-     * @param s angular speed to be subtracted.
-     */
-    public void subtract(final AngularSpeed s) {
-        subtract(this, s, this);
-    }
-
-    /**
-     * Subtracts provided angular speed and stores the result into provided
-     * angular speed.
-     *
-     * @param s      angular speed to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final AngularSpeed s, final AngularSpeed result) {
-        subtract(this, s, result);
     }
 }

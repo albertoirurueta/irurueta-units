@@ -22,12 +22,36 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for {@link TemperatureConverter}.
+ */
 class TemperatureConverterTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Numerator of the Fahrenheit to Celsius degree ratio.
+     */
+    private static final double NINE = 9.0;
+
+    /**
+     * Denominator of the Fahrenheit to Celsius degree ratio.
+     */
+    private static final double FIVE = 5.0;
+
+    /**
+     * Fahrenheit value equivalent to zero degrees Celsius.
+     */
+    private static final double FREEZING_POINT_FAHRENHEIT = 32.0;
+
+    /**
+     * Checks conversion between kelvin and Celsius in both directions.
+     */
     @Test
-    void testKelvinCelsius() {
+    void kelvinToCelsius_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue + TemperatureConverter.ABSOLUTE_ZERO,
@@ -41,13 +65,18 @@ class TemperatureConverterTest {
                 TemperatureConverter.celsiusToKelvin(inputValue)), ERROR);
     }
 
+    /**
+     * Checks conversion between Celsius and Fahrenheit in both directions.
+     */
     @Test
-    void testCelsiusFahrenheit() {
+    void celsiusToFahrenheit_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
-        assertEquals(inputValue * 9.0 / 5.0 + 32.0, TemperatureConverter.celsiusToFahrenheit(inputValue),
+        assertEquals(inputValue * NINE / FIVE + FREEZING_POINT_FAHRENHEIT,
+                TemperatureConverter.celsiusToFahrenheit(inputValue),
                 ERROR);
-        assertEquals((inputValue - 32.0) * 5.0 / 9.0, TemperatureConverter.fahrenheitToCelsius(inputValue),
+        assertEquals((inputValue - FREEZING_POINT_FAHRENHEIT) * FIVE / NINE,
+                TemperatureConverter.fahrenheitToCelsius(inputValue),
                 ERROR);
 
         assertEquals(inputValue, TemperatureConverter.fahrenheitToCelsius(
@@ -56,8 +85,11 @@ class TemperatureConverterTest {
                 TemperatureConverter.fahrenheitToCelsius(inputValue)), ERROR);
     }
 
+    /**
+     * Checks that a double value is converted between every pair of units.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValueAndUnits_returnsConvertedValue() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue, TemperatureConverter.convert(inputValue,
@@ -82,16 +114,22 @@ class TemperatureConverterTest {
                 TemperatureUnit.KELVIN), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value converted to the same unit is unchanged.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenBigDecimalValueAndSameUnit_returnsSameValue() {
         final var inputValue = BigDecimal.valueOf(new Random().nextDouble());
 
         assertEquals(inputValue.doubleValue(), TemperatureConverter.convert(inputValue,
                         TemperatureUnit.KELVIN, TemperatureUnit.KELVIN).doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a temperature converted to a unit is stored in the output without modifying the input.
+     */
     @Test
-    void testConvertTemperature() {
+    void convert_whenTemperatureAndOutputUnit_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputTemperature = new Temperature(value, TemperatureUnit.CELSIUS);
 
@@ -107,8 +145,11 @@ class TemperatureConverterTest {
                 outputTemperature.getUnit()), outputTemperature.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a temperature is converted in place to the requested unit.
+     */
     @Test
-    void testConvertAndUpdateTemperature() {
+    void convert_whenTemperatureAndUnit_updatesTemperatureInPlace() {
         final var value = new Random().nextDouble();
         final var temperature = new Temperature(value, TemperatureUnit.CELSIUS);
 
@@ -120,8 +161,11 @@ class TemperatureConverterTest {
                 TemperatureUnit.KELVIN), temperature.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a new converted temperature is returned without modifying the input.
+     */
     @Test
-    void testConvertAndReturnNewTemperature() {
+    void convertAndReturnNew_whenTemperatureAndUnit_returnsNewConvertedTemperature() {
         final var value = new Random().nextDouble();
         final var inputTemperature = new Temperature(value, TemperatureUnit.CELSIUS);
 
@@ -137,8 +181,11 @@ class TemperatureConverterTest {
                 outputTemperature.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a temperature is converted into the unit of the output temperature.
+     */
     @Test
-    void testConvertToOutputTemperatureUnit() {
+    void convert_whenInputAndOutputTemperature_storesConvertedValueInOutput() {
         final var value = new Random().nextDouble();
         final var inputTemperature = new Temperature(value, TemperatureUnit.CELSIUS);
 

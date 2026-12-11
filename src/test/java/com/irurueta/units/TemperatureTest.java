@@ -23,118 +23,247 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link Temperature}.
+ */
 class TemperatureTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var t = new Temperature();
+    /**
+     * Temperature value used to build instances in constructor and setter tests.
+     */
+    private static final int TEMPERATURE_VALUE = 1000;
 
-        // check
+    /**
+     * Value used when replacing the value of an existing temperature.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     */
+    private static final double HALF = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var t = new Temperature();
+
         assertNull(t.getValue());
         assertNull(t.getUnit());
-
-        // test constructor with value and unit
-        t = new Temperature(1000, TemperatureUnit.CELSIUS);
-
-        // check
-        assertEquals(1000, t.getValue());
-        assertEquals(TemperatureUnit.CELSIUS, t.getUnit());
-
-        // Force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> new Temperature(null, TemperatureUnit.CELSIUS));
-        assertThrows(IllegalArgumentException.class, () -> new Temperature(1000, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var t = new Temperature(TEMPERATURE_VALUE, TemperatureUnit.CELSIUS);
+
+        assertEquals(TEMPERATURE_VALUE, t.getValue());
+        assertEquals(TemperatureUnit.CELSIUS, t.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Temperature(null, TemperatureUnit.CELSIUS));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Temperature(TEMPERATURE_VALUE, null));
+    }
+
+    /**
+     * Checks that temperatures with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value, TemperatureUnit.CELSIUS);
-        final var t3 = new Temperature(value + 1.0, TemperatureUnit.CELSIUS);
-        final var t4 = new Temperature(value, TemperatureUnit.KELVIN);
 
         //noinspection EqualsWithItself
         assertEquals(t1, t1);
         assertEquals(t1, t2);
+    }
+
+    /**
+     * Checks that temperatures with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
+        final var t3 = new Temperature(value + 1.0, TemperatureUnit.CELSIUS);
+        final var t4 = new Temperature(value, TemperatureUnit.KELVIN);
+
         assertNotEquals(t1, t3);
         assertNotEquals(t1, t4);
+    }
+
+    /**
+     * Checks that a temperature is not equal to null or to an object of a different type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
 
         assertNotEquals(null, t1);
         assertNotEquals(t1, new Object());
     }
 
+    /**
+     * Checks that equal temperatures have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualTemperatures_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value, TemperatureUnit.CELSIUS);
-        final var t3 = new Temperature(value + 1.0, TemperatureUnit.CELSIUS);
-        final var t4 = new Temperature(value, TemperatureUnit.KELVIN);
 
         assertEquals(t1.hashCode(), t1.hashCode());
         assertEquals(t1.hashCode(), t2.hashCode());
+    }
+
+    /**
+     * Checks that temperatures with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
+        final var t3 = new Temperature(value + 1.0, TemperatureUnit.CELSIUS);
+        final var t4 = new Temperature(value, TemperatureUnit.KELVIN);
+
         assertNotEquals(t1.hashCode(), t3.hashCode());
         assertNotEquals(t1.hashCode(), t4.hashCode());
     }
 
+    /**
+     * Checks that temperatures that differ by less than the tolerance, or are equivalent in another unit, are equal.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value, TemperatureUnit.CELSIUS);
-        final var t3 = new Temperature(value + 0.5 * ERROR, TemperatureUnit.CELSIUS);
-        final var t4 = new Temperature(value, TemperatureUnit.FAHRENHEIT);
+        final var t3 = new Temperature(value + HALF * ERROR, TemperatureUnit.CELSIUS);
         final var t5 = new Temperature(TemperatureConverter.celsiusToKelvin(value), TemperatureUnit.KELVIN);
 
         assertTrue(t1.equals(t1, 0.0));
         assertTrue(t1.equals(t2, 0.0));
-        assertFalse(t1.equals(t3, 0.0));
         assertTrue(t1.equals(t3, ERROR));
-        assertFalse(t1.equals(t4, ERROR));
         assertTrue(t1.equals(t5, ERROR));
+    }
+
+    /**
+     * Checks that temperatures that differ by more than the tolerance are not equal.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
+        final var t3 = new Temperature(value + HALF * ERROR, TemperatureUnit.CELSIUS);
+        final var t4 = new Temperature(value, TemperatureUnit.FAHRENHEIT);
+
+        assertFalse(t1.equals(t3, 0.0));
+        assertFalse(t1.equals(t4, ERROR));
+    }
+
+    /**
+     * Checks that a null temperature is never equal within a tolerance.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
 
         assertFalse(t1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the value provided at construction is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var t = new Temperature(1, TemperatureUnit.CELSIUS);
 
-        // check
         assertEquals(1, t.getValue());
+    }
 
-        // set new value
-        t.setValue(2.5);
+    /**
+     * Checks that a new value replaces the previous one.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var t = new Temperature(1, TemperatureUnit.CELSIUS);
 
-        // check
-        assertEquals(2.5, t.getValue());
+        t.setValue(NEW_VALUE);
 
-        // force IllegalArgumentException
+        assertEquals(NEW_VALUE, t.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var t = new Temperature(1, TemperatureUnit.CELSIUS);
+
         assertThrows(IllegalArgumentException.class, () -> t.setValue(null));
     }
 
+    /**
+     * Checks that the unit provided at construction is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var t = new Temperature(1, TemperatureUnit.CELSIUS);
 
-        // check
         assertEquals(TemperatureUnit.CELSIUS, t.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a new unit replaces the previous one.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var t = new Temperature(1, TemperatureUnit.CELSIUS);
+
         t.setUnit(TemperatureUnit.KELVIN);
 
-        // check
         assertEquals(TemperatureUnit.KELVIN, t.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var t = new Temperature(1, TemperatureUnit.CELSIUS);
+
         assertThrows(IllegalArgumentException.class, () -> t.setUnit(null));
     }
 
+    /**
+     * Checks that two double values with units are added into the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -155,8 +284,11 @@ class TemperatureTest {
         assertEquals(expected, result2, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values with units are added into the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -177,8 +309,11 @@ class TemperatureTest {
         assertEquals(expected, result2.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two temperatures are added and the sum is stored in the result without modifying the inputs.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoTemperaturesAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -212,8 +347,11 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding two temperatures returns a new temperature in the result unit.
+     */
     @Test
-    void testAddAndReturnNew1() {
+    void addAndReturnNew_whenTwoTemperaturesAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -245,8 +383,11 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a double value to an instance returns a new temperature.
+     */
     @Test
-    void testAddAndReturnNew2() {
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -264,8 +405,11 @@ class TemperatureTest {
         assertEquals(expected, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a BigDecimal value to an instance returns a new temperature.
+     */
     @Test
-    void testAddAndReturnNew3() {
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -283,8 +427,11 @@ class TemperatureTest {
         assertEquals(expected, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a temperature to an instance returns a new temperature in the result unit.
+     */
     @Test
-    void testAddAndReturnNew4() {
+    void addAndReturnNew_whenTemperatureAndResultUnit_returnsNewSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -316,13 +463,16 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value with unit is added to the instance.
+     */
     @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
-        var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
 
         t1.add(value2, TemperatureUnit.CELSIUS);
 
@@ -332,22 +482,25 @@ class TemperatureTest {
 
         // test again for different units
         final var value2b = TemperatureConverter.celsiusToFahrenheit(value2);
-        t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1b = new Temperature(value1, TemperatureUnit.CELSIUS);
 
-        t1.add(value2b, TemperatureUnit.FAHRENHEIT);
+        t1b.add(value2b, TemperatureUnit.FAHRENHEIT);
 
         // check
-        assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
-        assertEquals(value1 + value2, t1.getValue().doubleValue(), ERROR);
+        assertEquals(TemperatureUnit.CELSIUS, t1b.getUnit());
+        assertEquals(value1 + value2, t1b.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value with unit is added to the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
-        var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
 
         t1.add(new BigDecimal(value2), TemperatureUnit.CELSIUS);
 
@@ -357,22 +510,25 @@ class TemperatureTest {
 
         // test again for different units
         final var value2b = TemperatureConverter.celsiusToFahrenheit(value2);
-        t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1b = new Temperature(value1, TemperatureUnit.CELSIUS);
 
-        t1.add(new BigDecimal(value2b), TemperatureUnit.FAHRENHEIT);
+        t1b.add(new BigDecimal(value2b), TemperatureUnit.FAHRENHEIT);
 
         // check
-        assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
-        assertEquals(value1 + value2, t1.getValue().doubleValue(), ERROR);
+        assertEquals(TemperatureUnit.CELSIUS, t1b.getUnit());
+        assertEquals(value1 + value2, t1b.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a temperature is added to the instance without modifying the argument.
+     */
     @Test
-    void testAdd6() {
+    void add_whenTemperature_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
-        var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value2, TemperatureUnit.CELSIUS);
 
         t1.add(t2);
@@ -386,21 +542,24 @@ class TemperatureTest {
 
         // test again for different units
         final var value2b = TemperatureConverter.celsiusToFahrenheit(value2);
-        t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1b = new Temperature(value1, TemperatureUnit.CELSIUS);
         final var t2b = new Temperature(value2b, TemperatureUnit.FAHRENHEIT);
 
-        t1.add(t2b);
+        t1b.add(t2b);
 
         // check
-        assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
-        assertEquals(value1 + value2, t1.getValue().doubleValue(), ERROR);
+        assertEquals(TemperatureUnit.CELSIUS, t1b.getUnit());
+        assertEquals(value1 + value2, t1b.getValue().doubleValue(), ERROR);
 
         assertEquals(TemperatureUnit.FAHRENHEIT, t2b.getUnit());
         assertEquals(value2b, t2b.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the sum of the instance and a temperature is stored in the result.
+     */
     @Test
-    void testAdd7() {
+    void add_whenTemperatureAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -408,7 +567,7 @@ class TemperatureTest {
         final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value2, TemperatureUnit.CELSIUS);
 
-        final Temperature result = new Temperature(0.0, TemperatureUnit.KELVIN);
+        final var result = new Temperature(0.0, TemperatureUnit.KELVIN);
         t1.add(t2, result);
 
         // check
@@ -434,8 +593,11 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two double values with units are subtracted into the result unit.
+     */
     @Test
-    void testSubtract1() {
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -456,8 +618,11 @@ class TemperatureTest {
         assertEquals(expected, result2, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values with units are subtracted into the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -478,8 +643,12 @@ class TemperatureTest {
         assertEquals(expected, result2.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two temperatures are subtracted and the difference is stored in the result without modifying the
+     * inputs.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoTemperaturesAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -513,8 +682,11 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting two temperatures returns a new temperature in the result unit.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
+    void subtractAndReturnNew_whenTwoTemperaturesAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -546,8 +718,11 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a double value from an instance returns a new temperature.
+     */
     @Test
-    void testSubtractAndReturnNew2() {
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -560,13 +735,16 @@ class TemperatureTest {
         assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
         assertEquals(value1, t1.getValue().doubleValue(), 0.0);
 
-        final double expected = TemperatureConverter.celsiusToKelvin(value1 - value2);
+        final var expected = TemperatureConverter.celsiusToKelvin(value1 - value2);
         assertEquals(TemperatureUnit.KELVIN, result.getUnit());
         assertEquals(expected, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a BigDecimal value from an instance returns a new temperature.
+     */
     @Test
-    void testSubtractAndReturnNew3() {
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -585,8 +763,11 @@ class TemperatureTest {
         assertEquals(expected, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a temperature from an instance returns a new temperature in the result unit.
+     */
     @Test
-    void testSubtractAndReturnNew4() {
+    void subtractAndReturnNew_whenTemperatureAndResultUnit_returnsNewDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -618,13 +799,16 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a double value with unit is subtracted from the instance.
+     */
     @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
-        var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
 
         t1.subtract(value2, TemperatureUnit.CELSIUS);
 
@@ -634,22 +818,25 @@ class TemperatureTest {
 
         // test again for different units
         final var value2b = TemperatureConverter.celsiusToFahrenheit(value2);
-        t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1b = new Temperature(value1, TemperatureUnit.CELSIUS);
 
-        t1.subtract(value2b, TemperatureUnit.FAHRENHEIT);
+        t1b.subtract(value2b, TemperatureUnit.FAHRENHEIT);
 
         // check
-        assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
-        assertEquals(value1 - value2, t1.getValue().doubleValue(), ERROR);
+        assertEquals(TemperatureUnit.CELSIUS, t1b.getUnit());
+        assertEquals(value1 - value2, t1b.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value with unit is subtracted from the instance.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
-        var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
 
         t1.subtract(new BigDecimal(value2), TemperatureUnit.CELSIUS);
 
@@ -659,22 +846,25 @@ class TemperatureTest {
 
         // test again for different units
         final var value2b = TemperatureConverter.celsiusToFahrenheit(value2);
-        t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1b = new Temperature(value1, TemperatureUnit.CELSIUS);
 
-        t1.subtract(new BigDecimal(value2b), TemperatureUnit.FAHRENHEIT);
+        t1b.subtract(new BigDecimal(value2b), TemperatureUnit.FAHRENHEIT);
 
         // check
-        assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
-        assertEquals(value1 - value2, t1.getValue().doubleValue(), ERROR);
+        assertEquals(TemperatureUnit.CELSIUS, t1b.getUnit());
+        assertEquals(value1 - value2, t1b.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a temperature is subtracted from the instance without modifying the argument.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenTemperature_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
 
-        var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
         final var t2 = new Temperature(value2, TemperatureUnit.CELSIUS);
 
         t1.subtract(t2);
@@ -688,21 +878,24 @@ class TemperatureTest {
 
         // test again for different units
         final var value2b = TemperatureConverter.celsiusToFahrenheit(value2);
-        t1 = new Temperature(value1, TemperatureUnit.CELSIUS);
+        final var t1b = new Temperature(value1, TemperatureUnit.CELSIUS);
         final var t2b = new Temperature(value2b, TemperatureUnit.FAHRENHEIT);
 
-        t1.subtract(t2b);
+        t1b.subtract(t2b);
 
         // check
-        assertEquals(TemperatureUnit.CELSIUS, t1.getUnit());
-        assertEquals(value1 - value2, t1.getValue().doubleValue(), ERROR);
+        assertEquals(TemperatureUnit.CELSIUS, t1b.getUnit());
+        assertEquals(value1 - value2, t1b.getValue().doubleValue(), ERROR);
 
         assertEquals(TemperatureUnit.FAHRENHEIT, t2b.getUnit());
         assertEquals(value2b, t2b.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the difference of the instance and a temperature is stored in the result.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenTemperatureAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -736,8 +929,11 @@ class TemperatureTest {
         assertEquals(expected, result2.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a serialized and deserialized temperature equals the original but is a different instance.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var t1 = new Temperature(value, TemperatureUnit.CELSIUS);
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 Alberto Irurueta Carro (alberto@irurueta.com)
+ * Copyright (C) 2026 Alberto Irurueta Carro (alberto@irurueta.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,18 +22,27 @@ import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link BuildInfo}.
+ */
 class BuildInfoTest {
 
+    /**
+     * Checks that the singleton instance is always the same.
+     */
     @Test
-    void testGetInstance() {
+    void getInstance_whenCalledTwice_returnsSameInstance() {
         final var info1 = BuildInfo.getInstance();
         final var info2 = BuildInfo.getInstance();
 
         assertSame(info1, info2);
     }
 
+    /**
+     * Checks that optional build information can be read.
+     */
     @Test
-    void testGetters() {
+    void getBuildNumber_whenCalled_canBeRead() {
         final var info = BuildInfo.getInstance();
 
         final var buildNumber = info.getBuildNumber();
@@ -49,6 +58,14 @@ class BuildInfoTest {
         if (branch != null) {
             Logger.getGlobal().log(Level.INFO, "Branch: {0}", branch);
         }
+    }
+
+    /**
+     * Checks that mandatory build information is available.
+     */
+    @Test
+    void getBuildTimestamp_whenCalled_returnsMandatoryInformation() {
+        final var info = BuildInfo.getInstance();
 
         final var buildTimestamp = info.getBuildTimestamp();
         final var groupId = info.getGroupId();

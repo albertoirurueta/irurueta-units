@@ -58,6 +58,31 @@ class PressureFormatterTest {
     private static final Locale US = Locale.forLanguageTag("en-US");
 
     /**
+     * Arbitrary value of 0.5 used by the tests.
+     */
+    private static final double VALUE_0_5 = 0.5;
+
+    /**
+     * Arbitrary value of 500.0 used by the tests.
+     */
+    private static final double VALUE_500_0 = 500.0;
+
+    /**
+     * Arbitrary value of 1000.0 used by the tests.
+     */
+    private static final double VALUE_1000_0 = 1000.0;
+
+    /**
+     * Arbitrary value of 100.0 used by the tests.
+     */
+    private static final double VALUE_100_0 = 100.0;
+
+    /**
+     * Arbitrary value of 5.5 used by the tests.
+     */
+    private static final double VALUE_5_5 = 5.5;
+
+    /**
      * Checks the default constructor.
      */
     @Test
@@ -123,7 +148,7 @@ class PressureFormatterTest {
         assertNotSame(formatter1, formatter2);
         assertEquals(formatter1, formatter2);
 
-        assertNotNull(formatter1.format(0.5, PressureUnit.PASCAL, new StringBuffer(), new FieldPosition(0)));
+        assertNotNull(formatter1.format(VALUE_0_5, PressureUnit.PASCAL, new StringBuffer(), new FieldPosition(0)));
         final var formatter3 = (PressureFormatter) formatter1.clone();
 
         assertNotSame(formatter1, formatter3);
@@ -178,13 +203,13 @@ class PressureFormatterTest {
         final var formatter = new PressureFormatter(SPAIN);
         formatter.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("500 Pa", formatter.formatAndConvertMetric(500.0, PressureUnit.PASCAL));
-        assertEquals("1 kPa", formatter.formatAndConvertMetric(1000.0, PressureUnit.PASCAL));
-        assertEquals("50 kPa", formatter.formatAndConvertMetric(0.5, PressureUnit.BAR));
-        assertEquals("1 bar", formatter.formatAndConvertMetric(100.0, PressureUnit.KILOPASCAL));
+        assertEquals("500 Pa", formatter.formatAndConvertMetric(VALUE_500_0, PressureUnit.PASCAL));
+        assertEquals("1 kPa", formatter.formatAndConvertMetric(VALUE_1000_0, PressureUnit.PASCAL));
+        assertEquals("50 kPa", formatter.formatAndConvertMetric(VALUE_0_5, PressureUnit.BAR));
+        assertEquals("1 bar", formatter.formatAndConvertMetric(VALUE_100_0, PressureUnit.KILOPASCAL));
         assertEquals("1,01 bar", formatter.formatAndConvertMetric(1.0, PressureUnit.ATMOSPHERE));
         assertEquals("6,89 kPa", formatter.formatAndConvertMetric(1.0, PressureUnit.PSI));
-        assertEquals("-500 Pa", formatter.formatAndConvertMetric(-500.0, PressureUnit.PASCAL));
+        assertEquals("-500 Pa", formatter.formatAndConvertMetric(-VALUE_500_0, PressureUnit.PASCAL));
     }
 
     /**
@@ -209,15 +234,16 @@ class PressureFormatterTest {
         final var formatter = new PressureFormatter(SPAIN);
         formatter.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("50 kPa", formatter.formatAndConvert(BigDecimal.valueOf(0.5), PressureUnit.BAR,
+        assertEquals("50 kPa", formatter.formatAndConvert(BigDecimal.valueOf(VALUE_0_5), PressureUnit.BAR,
                 UnitSystem.METRIC));
-        assertEquals("50 kPa", formatter.formatAndConvert(0.5, PressureUnit.BAR, UnitSystem.METRIC));
-        assertEquals("50 kPa", formatter.formatAndConvert(new Pressure(0.5, PressureUnit.BAR), UnitSystem.METRIC));
+        assertEquals("50 kPa", formatter.formatAndConvert(VALUE_0_5, PressureUnit.BAR, UnitSystem.METRIC));
+        assertEquals("50 kPa",
+                formatter.formatAndConvert(new Pressure(VALUE_0_5, PressureUnit.BAR), UnitSystem.METRIC));
 
-        assertEquals("7,25 psi", formatter.formatAndConvert(BigDecimal.valueOf(0.5), PressureUnit.BAR,
+        assertEquals("7,25 psi", formatter.formatAndConvert(BigDecimal.valueOf(VALUE_0_5), PressureUnit.BAR,
                 UnitSystem.IMPERIAL));
-        assertEquals("7,25 psi", formatter.formatAndConvert(0.5, PressureUnit.BAR, UnitSystem.IMPERIAL));
-        assertEquals("7,25 psi", formatter.formatAndConvert(new Pressure(0.5, PressureUnit.BAR),
+        assertEquals("7,25 psi", formatter.formatAndConvert(VALUE_0_5, PressureUnit.BAR, UnitSystem.IMPERIAL));
+        assertEquals("7,25 psi", formatter.formatAndConvert(new Pressure(VALUE_0_5, PressureUnit.BAR),
                 UnitSystem.IMPERIAL));
     }
 
@@ -231,13 +257,13 @@ class PressureFormatterTest {
         final var imperial = new PressureFormatter(US);
         imperial.setMaximumFractionDigits(FRACTION_DIGITS);
 
-        assertEquals("50 kPa", metric.formatAndConvert(BigDecimal.valueOf(0.5), PressureUnit.BAR));
-        assertEquals("50 kPa", metric.formatAndConvert(0.5, PressureUnit.BAR));
-        assertEquals("50 kPa", metric.formatAndConvert(new Pressure(0.5, PressureUnit.BAR)));
+        assertEquals("50 kPa", metric.formatAndConvert(BigDecimal.valueOf(VALUE_0_5), PressureUnit.BAR));
+        assertEquals("50 kPa", metric.formatAndConvert(VALUE_0_5, PressureUnit.BAR));
+        assertEquals("50 kPa", metric.formatAndConvert(new Pressure(VALUE_0_5, PressureUnit.BAR)));
 
-        assertEquals("7.25 psi", imperial.formatAndConvert(BigDecimal.valueOf(0.5), PressureUnit.BAR));
-        assertEquals("7.25 psi", imperial.formatAndConvert(0.5, PressureUnit.BAR));
-        assertEquals("7.25 psi", imperial.formatAndConvert(new Pressure(0.5, PressureUnit.BAR)));
+        assertEquals("7.25 psi", imperial.formatAndConvert(BigDecimal.valueOf(VALUE_0_5), PressureUnit.BAR));
+        assertEquals("7.25 psi", imperial.formatAndConvert(VALUE_0_5, PressureUnit.BAR));
+        assertEquals("7.25 psi", imperial.formatAndConvert(new Pressure(VALUE_0_5, PressureUnit.BAR)));
     }
 
     /**
@@ -333,7 +359,7 @@ class PressureFormatterTest {
 
         for (var i = 0; i < units.length; i++) {
             final var p = formatter.parse(texts[i]);
-            assertEquals(5.5, p.getValue().doubleValue(), 0.0);
+            assertEquals(VALUE_5_5, p.getValue().doubleValue(), 0.0);
             assertEquals(units[i], p.getUnit());
         }
     }

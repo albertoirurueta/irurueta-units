@@ -26,14 +26,28 @@ import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link AngularSpeedFormatter}.
+ */
 class AngularSpeedFormatterTest {
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var formatter = new AngularSpeedFormatter();
+    /**
+     * Value used when formatting and parsing angular speeds.
+     */
+    private static final double VALUE = 5.5;
 
-        // check
+    /**
+     * Number of digits used when limiting or setting digit counts.
+     */
+    private static final int DIGITS = 2;
+
+    /**
+     * Checks that the empty constructor uses the default locale.
+     */
+    @Test
+    void constructor_whenEmpty_usesDefaultLocale() {
+        final var formatter = new AngularSpeedFormatter();
+
         assertEquals(Locale.getDefault(), formatter.getLocale());
         assertEquals(NumberFormat.getInstance().getMaximumFractionDigits(), formatter.getMaximumFractionDigits());
         assertEquals(NumberFormat.getInstance().getMaximumIntegerDigits(), formatter.getMaximumIntegerDigits());
@@ -44,12 +58,16 @@ class AngularSpeedFormatterTest {
         assertEquals(NumberFormat.getInstance().isGroupingUsed(), formatter.isGroupingUsed());
         assertEquals(NumberFormat.getInstance().isParseIntegerOnly(), formatter.isParseIntegerOnly());
         assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+    }
 
-        // test constructor with locale
+    /**
+     * Checks that the constructor with locale uses that locale.
+     */
+    @Test
+    void constructor_whenLocale_usesLocale() {
         final var locale = new Locale("es", "ES");
-        formatter = new AngularSpeedFormatter(locale);
+        final var formatter = new AngularSpeedFormatter(locale);
 
-        // check
         assertEquals(locale, formatter.getLocale());
         assertEquals(NumberFormat.getInstance(locale).getMaximumFractionDigits(), formatter.getMaximumFractionDigits());
         assertEquals(NumberFormat.getInstance(locale).getMaximumIntegerDigits(), formatter.getMaximumIntegerDigits());
@@ -60,15 +78,25 @@ class AngularSpeedFormatterTest {
         assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), formatter.isGroupingUsed());
         assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), formatter.isParseIntegerOnly());
         assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null locale is rejected.
+     */
+    @Test
+    void constructor_whenNullLocale_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new AngularSpeedFormatter((Locale) null));
+    }
 
-        // test copy constructor
-        formatter = new AngularSpeedFormatter(locale);
+    /**
+     * Checks that the copy constructor copies the configuration of another formatter.
+     */
+    @Test
+    void constructor_whenFormatter_copiesFormatter() {
+        final var locale = new Locale("es", "ES");
+        final var formatter = new AngularSpeedFormatter(locale);
         final var formatter2 = new AngularSpeedFormatter(formatter);
 
-        // check
         assertEquals(locale, formatter2.getLocale());
         assertEquals(NumberFormat.getInstance(locale).getMaximumFractionDigits(),
                 formatter2.getMaximumFractionDigits());
@@ -81,129 +109,154 @@ class AngularSpeedFormatterTest {
         assertEquals(NumberFormat.getInstance(locale).isGroupingUsed(), formatter2.isGroupingUsed());
         assertEquals(NumberFormat.getInstance(locale).isParseIntegerOnly(), formatter2.isParseIntegerOnly());
         assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter2.getValueAndUnitFormatPattern());
+    }
 
+    /**
+     * Checks that a null formatter is rejected by the copy constructor.
+     */
+    @Test
+    void constructor_whenNullFormatter_throwsNullPointerException() {
         //noinspection DataFlowIssue
         assertThrows(NullPointerException.class, () -> new AngularSpeedFormatter((AngularSpeedFormatter) null));
     }
 
+    /**
+     * Checks that formatters with the same locale are equal.
+     */
     @Test
-    void testEquals() {
+    void equals_whenSameLocale_returnsTrue() {
         final var formatter1 = new AngularSpeedFormatter(Locale.ENGLISH);
         final var formatter2 = new AngularSpeedFormatter(Locale.ENGLISH);
-        final var formatter3 = new AngularSpeedFormatter(Locale.FRENCH);
 
-        // check
         //noinspection EqualsWithItself
         assertEquals(formatter1, formatter1);
         assertEquals(formatter1, formatter2);
+    }
+
+    /**
+     * Checks that formatters with a different locale are not equal.
+     */
+    @Test
+    void equals_whenDifferentLocale_returnsFalse() {
+        final var formatter1 = new AngularSpeedFormatter(Locale.ENGLISH);
+        final var formatter3 = new AngularSpeedFormatter(Locale.FRENCH);
+
         assertNotEquals(formatter1, formatter3);
+    }
+
+    /**
+     * Checks that a formatter is not equal to null or to an object of a different type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var formatter1 = new AngularSpeedFormatter(Locale.ENGLISH);
 
         assertNotEquals(formatter1, new Object());
-
         assertNotEquals(null, formatter1);
     }
 
+    /**
+     * Checks that formatters with the same locale have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenSameLocale_returnsSameHashCode() {
         final var formatter1 = new AngularSpeedFormatter(Locale.ENGLISH);
         final var formatter2 = new AngularSpeedFormatter(Locale.ENGLISH);
-        final var formatter3 = new AngularSpeedFormatter(Locale.FRENCH);
 
         assertEquals(formatter1.hashCode(), formatter1.hashCode());
         assertEquals(formatter1.hashCode(), formatter2.hashCode());
+    }
+
+    /**
+     * Checks that formatters with a different locale have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentLocale_returnsDifferentHashCode() {
+        final var formatter1 = new AngularSpeedFormatter(Locale.ENGLISH);
+        final var formatter3 = new AngularSpeedFormatter(Locale.FRENCH);
+
         assertNotEquals(formatter1.hashCode(), formatter3.hashCode());
     }
 
+    /**
+     * Checks that a BigDecimal value is formatted with every unit symbol.
+     */
     @Test
-    void testFormatNumber() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenBigDecimalAndUnit_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngularSpeedFormatter(l);
-
-        assertEquals("5,5 º/s", formatter.format(new BigDecimal(value), AngularSpeedUnit.DEGREES_PER_SECOND));
-        assertEquals("5,5 rad/s", formatter.format(new BigDecimal(value),
-                AngularSpeedUnit.RADIANS_PER_SECOND));
+        assertEquals("5,5 º/s", formatter.format(new BigDecimal(VALUE), AngularSpeedUnit.DEGREES_PER_SECOND));
+        assertEquals("5,5 rad/s", formatter.format(new BigDecimal(VALUE), AngularSpeedUnit.RADIANS_PER_SECOND));
     }
 
+    /**
+     * Checks that a BigDecimal value is formatted into a buffer with every unit symbol.
+     */
     @Test
-    void testFormatNumberAndStringBuffer() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenBigDecimalUnitAndBuffer_appendsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngularSpeedFormatter(l);
-
-        var buffer = new StringBuffer();
-        assertEquals("5,5 º/s", formatter.format(new BigDecimal(value), AngularSpeedUnit.DEGREES_PER_SECOND,
-                buffer, new FieldPosition(0)).toString());
-
-        buffer = new StringBuffer();
-        assertEquals("5,5 rad/s", formatter.format(new BigDecimal(value), AngularSpeedUnit.RADIANS_PER_SECOND,
-                buffer, new FieldPosition(0)).toString());
+        assertEquals("5,5 º/s", formatter.format(new BigDecimal(VALUE), AngularSpeedUnit.DEGREES_PER_SECOND,
+                new StringBuffer(), new FieldPosition(0)).toString());
+        assertEquals("5,5 rad/s", formatter.format(new BigDecimal(VALUE), AngularSpeedUnit.RADIANS_PER_SECOND,
+                new StringBuffer(), new FieldPosition(0)).toString());
     }
 
+    /**
+     * Checks that a primitive value is formatted with every unit symbol.
+     */
     @Test
-    void testFormatDouble() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenDoubleAndUnit_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngularSpeedFormatter(l);
-
-        assertEquals("5,5 º/s", formatter.format(value, AngularSpeedUnit.DEGREES_PER_SECOND));
-        assertEquals("5,5 rad/s", formatter.format(value, AngularSpeedUnit.RADIANS_PER_SECOND));
+        assertEquals("5,5 º/s", formatter.format(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND));
+        assertEquals("5,5 rad/s", formatter.format(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND));
     }
 
+    /**
+     * Checks that a primitive value is formatted into a buffer with every unit symbol.
+     */
     @Test
-    void testFormatDoubleAndStringBuffer() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenDoubleUnitAndBuffer_appendsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngularSpeedFormatter(l);
-
-        var buffer = new StringBuffer();
-        assertEquals("5,5 º/s", formatter.format(value, AngularSpeedUnit.DEGREES_PER_SECOND, buffer,
+        assertEquals("5,5 º/s", formatter.format(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND, new StringBuffer(),
                 new FieldPosition(0)).toString());
-
-        buffer = new StringBuffer();
-        assertEquals("5,5 rad/s", formatter.format(value, AngularSpeedUnit.RADIANS_PER_SECOND, buffer,
+        assertEquals("5,5 rad/s", formatter.format(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND, new StringBuffer(),
                 new FieldPosition(0)).toString());
     }
 
+    /**
+     * Checks that an angular speed is formatted with its unit symbol.
+     */
     @Test
-    void testFormatAngularSpeed() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenAngularSpeed_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngularSpeedFormatter(l);
-
-        assertEquals("5,5 º/s", formatter.format(new AngularSpeed(value,
-                AngularSpeedUnit.DEGREES_PER_SECOND)));
-        assertEquals("5,5 rad/s", formatter.format(new AngularSpeed(value,
-                AngularSpeedUnit.RADIANS_PER_SECOND)));
+        assertEquals("5,5 º/s", formatter.format(new AngularSpeed(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND)));
+        assertEquals("5,5 rad/s", formatter.format(new AngularSpeed(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND)));
     }
 
+    /**
+     * Checks that an angular speed is formatted into a buffer with its unit symbol.
+     */
     @Test
-    void testFormatAngularSpeedAndStringBuffer() {
-        final var value = 5.50;
-        final var l = new Locale("es", "ES");
+    void format_whenAngularSpeedAndBuffer_appendsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        final var formatter = new AngularSpeedFormatter(l);
-
-        var buffer = new StringBuffer();
-        assertEquals("5,5 º/s", formatter.format(new AngularSpeed(value, AngularSpeedUnit.DEGREES_PER_SECOND),
-                buffer, new FieldPosition(0)).toString());
-
-        buffer = new StringBuffer();
-        assertEquals("5,5 rad/s", formatter.format(new AngularSpeed(value,
-                        AngularSpeedUnit.RADIANS_PER_SECOND), buffer, new FieldPosition(0)).toString());
+        assertEquals("5,5 º/s", formatter.format(new AngularSpeed(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND),
+                new StringBuffer(), new FieldPosition(0)).toString());
+        assertEquals("5,5 rad/s", formatter.format(new AngularSpeed(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND),
+                new StringBuffer(), new FieldPosition(0)).toString());
     }
 
+    /**
+     * Checks that a BigDecimal value is formatted and converted using the locale unit system.
+     */
     @Test
-    void testFormatAndConvertNumber() {
-        final var l = new Locale("es", "ES");
-
-        final var formatter = new AngularSpeedFormatter(l);
-        formatter.setMaximumFractionDigits(2);
+    void formatAndConvert_whenBigDecimalAndUnit_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
         assertEquals("5,5 º/s", formatter.formatAndConvert(new BigDecimal("5.50"),
                 AngularSpeedUnit.DEGREES_PER_SECOND));
@@ -211,36 +264,39 @@ class AngularSpeedFormatterTest {
                 AngularSpeedUnit.RADIANS_PER_SECOND));
     }
 
+    /**
+     * Checks that a primitive value is formatted and converted using the locale unit system.
+     */
     @Test
-    void testFormatAndConvertDouble() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenDoubleAndUnit_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngularSpeedFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º/s", formatter.formatAndConvert(5.50, AngularSpeedUnit.DEGREES_PER_SECOND));
-        assertEquals("5,5 rad/s", formatter.formatAndConvert(5.50, AngularSpeedUnit.RADIANS_PER_SECOND));
+        assertEquals("5,5 º/s", formatter.formatAndConvert(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND));
+        assertEquals("5,5 rad/s", formatter.formatAndConvert(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND));
     }
 
+    /**
+     * Checks that an angular speed is formatted and converted using the locale unit system.
+     */
     @Test
-    void testFormatAndConvertAngularSpeed() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenAngularSpeed_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngularSpeedFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º/s", formatter.formatAndConvert(new AngularSpeed(5.50,
+        assertEquals("5,5 º/s", formatter.formatAndConvert(new AngularSpeed(VALUE,
                 AngularSpeedUnit.DEGREES_PER_SECOND)));
-        assertEquals("5,5 rad/s", formatter.formatAndConvert(new AngularSpeed(5.50,
+        assertEquals("5,5 rad/s", formatter.formatAndConvert(new AngularSpeed(VALUE,
                 AngularSpeedUnit.RADIANS_PER_SECOND)));
     }
 
+    /**
+     * Checks that a BigDecimal value is formatted and converted for both unit systems.
+     */
     @Test
-    void testFormatAndConvertNumberAndUnitSystem() {
-        final var l = new Locale("es", "ES");
-
-        final var formatter = new AngularSpeedFormatter(l);
-        formatter.setMaximumFractionDigits(2);
+    void formatAndConvert_whenBigDecimalAndUnitSystem_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
         assertEquals("5,5 º/s", formatter.formatAndConvert(new BigDecimal("5.50"),
                 AngularSpeedUnit.DEGREES_PER_SECOND, UnitSystem.METRIC));
@@ -253,166 +309,265 @@ class AngularSpeedFormatterTest {
                 AngularSpeedUnit.RADIANS_PER_SECOND, UnitSystem.IMPERIAL));
     }
 
+    /**
+     * Checks that a primitive value is formatted and converted for both unit systems.
+     */
     @Test
-    void testFormatAndConvertDoubleAndUnitSystem() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenDoubleAndUnitSystem_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngularSpeedFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º/s", formatter.formatAndConvert(5.50, AngularSpeedUnit.DEGREES_PER_SECOND,
+        assertEquals("5,5 º/s", formatter.formatAndConvert(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND,
                 UnitSystem.METRIC));
-        assertEquals("5,5 rad/s", formatter.formatAndConvert(5.50, AngularSpeedUnit.RADIANS_PER_SECOND,
+        assertEquals("5,5 rad/s", formatter.formatAndConvert(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND,
                 UnitSystem.METRIC));
 
-        assertEquals("5,5 º/s", formatter.formatAndConvert(5.50, AngularSpeedUnit.DEGREES_PER_SECOND,
+        assertEquals("5,5 º/s", formatter.formatAndConvert(VALUE, AngularSpeedUnit.DEGREES_PER_SECOND,
                 UnitSystem.IMPERIAL));
-        assertEquals("5,5 rad/s", formatter.formatAndConvert(5.50, AngularSpeedUnit.RADIANS_PER_SECOND,
+        assertEquals("5,5 rad/s", formatter.formatAndConvert(VALUE, AngularSpeedUnit.RADIANS_PER_SECOND,
                 UnitSystem.IMPERIAL));
     }
 
+    /**
+     * Checks that an angular speed is formatted and converted for both unit systems.
+     */
     @Test
-    void testFormatAndConvertAngularSpeedAndUnitSystem() {
-        final var l = new Locale("es", "ES");
+    void formatAndConvert_whenAngularSpeedAndUnitSystem_returnsValueAndSymbol() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+        formatter.setMaximumFractionDigits(DIGITS);
 
-        final var formatter = new AngularSpeedFormatter(l);
-        formatter.setMaximumFractionDigits(2);
-
-        assertEquals("5,5 º/s", formatter.formatAndConvert(new AngularSpeed(5.50,
+        assertEquals("5,5 º/s", formatter.formatAndConvert(new AngularSpeed(VALUE,
                 AngularSpeedUnit.DEGREES_PER_SECOND), UnitSystem.METRIC));
-        assertEquals("5,5 rad/s", formatter.formatAndConvert(new AngularSpeed(5.50,
+        assertEquals("5,5 rad/s", formatter.formatAndConvert(new AngularSpeed(VALUE,
                 AngularSpeedUnit.RADIANS_PER_SECOND), UnitSystem.METRIC));
 
-        assertEquals("5,5 º/s", formatter.formatAndConvert(new AngularSpeed(5.50,
+        assertEquals("5,5 º/s", formatter.formatAndConvert(new AngularSpeed(VALUE,
                 AngularSpeedUnit.DEGREES_PER_SECOND), UnitSystem.IMPERIAL));
-        assertEquals("5,5 rad/s", formatter.formatAndConvert(new AngularSpeed(5.50,
+        assertEquals("5,5 rad/s", formatter.formatAndConvert(new AngularSpeed(VALUE,
                 AngularSpeedUnit.RADIANS_PER_SECOND), UnitSystem.IMPERIAL));
     }
 
+    /**
+     * Checks that the available locales are those of the number format.
+     */
     @Test
-    void testGetAvailableLocales() {
+    void getAvailableLocales_whenCalled_returnsNumberFormatLocales() {
         final var locales = AngularSpeedFormatter.getAvailableLocales();
+
         assertArrayEquals(locales, NumberFormat.getAvailableLocales());
     }
 
+    /**
+     * Checks that the default maximum fraction digits are those of the number format.
+     */
     @Test
-    void testGetSetMaximumFractionDigits() {
+    void getMaximumFractionDigits_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.getMaximumFractionDigits(), NumberFormat.getInstance().getMaximumFractionDigits());
-
-        // set new value
-        formatter.setMaximumFractionDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMaximumFractionDigits());
     }
 
+    /**
+     * Checks that the maximum fraction digits can be set.
+     */
     @Test
-    void testGetSetMaximumIntegerDigits() {
+    void setMaximumFractionDigits_whenValue_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
+        formatter.setMaximumFractionDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMaximumFractionDigits());
+    }
+
+    /**
+     * Checks that the default maximum integer digits are those of the number format.
+     */
+    @Test
+    void getMaximumIntegerDigits_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.getMaximumIntegerDigits(), NumberFormat.getInstance().getMaximumIntegerDigits());
-
-        // set new value
-        formatter.setMaximumIntegerDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMaximumIntegerDigits());
     }
 
+    /**
+     * Checks that the maximum integer digits can be set.
+     */
     @Test
-    void testGetSetMinimumFractionDigits() {
+    void setMaximumIntegerDigits_whenValue_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
+        formatter.setMaximumIntegerDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMaximumIntegerDigits());
+    }
+
+    /**
+     * Checks that the default minimum fraction digits are those of the number format.
+     */
+    @Test
+    void getMinimumFractionDigits_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.getMinimumFractionDigits(), NumberFormat.getInstance().getMinimumFractionDigits());
-
-        // set new value
-        formatter.setMinimumFractionDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMinimumFractionDigits());
     }
 
+    /**
+     * Checks that the minimum fraction digits can be set.
+     */
     @Test
-    void testGetSetMinimumIntegerDigits() {
+    void setMinimumFractionDigits_whenValue_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
+        formatter.setMinimumFractionDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMinimumFractionDigits());
+    }
+
+    /**
+     * Checks that the default minimum integer digits are those of the number format.
+     */
+    @Test
+    void getMinimumIntegerDigits_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.getMinimumIntegerDigits(), NumberFormat.getInstance().getMinimumIntegerDigits());
-
-        // set new value
-        formatter.setMinimumIntegerDigits(2);
-
-        // check correctness
-        assertEquals(2, formatter.getMinimumIntegerDigits());
     }
 
+    /**
+     * Checks that the minimum integer digits can be set.
+     */
     @Test
-    void testGetSetRoundingMode() {
+    void setMinimumIntegerDigits_whenValue_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
+        formatter.setMinimumIntegerDigits(DIGITS);
+
+        assertEquals(DIGITS, formatter.getMinimumIntegerDigits());
+    }
+
+    /**
+     * Checks that the default rounding mode is that of the number format.
+     */
+    @Test
+    void getRoundingMode_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.getRoundingMode(), NumberFormat.getInstance().getRoundingMode());
+    }
 
-        // set new value
+    /**
+     * Checks that the rounding mode can be set.
+     */
+    @Test
+    void setRoundingMode_whenValue_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
         formatter.setRoundingMode(RoundingMode.UNNECESSARY);
 
-        // check correctness
         assertEquals(RoundingMode.UNNECESSARY, formatter.getRoundingMode());
     }
 
+    /**
+     * Checks that grouping is used by default as in the number format.
+     */
     @Test
-    void testIsSetGroupingUsed() {
+    void isGroupingUsed_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.isGroupingUsed(), NumberFormat.getInstance().isGroupingUsed());
+    }
 
-        // set new value
+    /**
+     * Checks that grouping use can be toggled.
+     */
+    @Test
+    void setGroupingUsed_whenToggled_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
         formatter.setGroupingUsed(!formatter.isGroupingUsed());
 
-        // check correctness
         assertEquals(formatter.isGroupingUsed(), !NumberFormat.getInstance().isGroupingUsed());
     }
 
+    /**
+     * Checks that integer-only parsing is disabled by default as in the number format.
+     */
     @Test
-    void testIsSetParseIntegerOnly() {
+    void isParseIntegerOnly_whenDefault_returnsNumberFormatDefault() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(formatter.isParseIntegerOnly(), NumberFormat.getInstance().isParseIntegerOnly());
+    }
 
-        // set new value
+    /**
+     * Checks that integer-only parsing can be toggled.
+     */
+    @Test
+    void setParseIntegerOnly_whenToggled_updatesValue() {
+        final var formatter = new AngularSpeedFormatter();
+
         formatter.setParseIntegerOnly(!formatter.isParseIntegerOnly());
 
-        // check correctness
         assertEquals(formatter.isParseIntegerOnly(), !NumberFormat.getInstance().isParseIntegerOnly());
     }
 
+    /**
+     * Checks that the default value and unit format pattern is returned.
+     */
     @Test
-    void testGetSetValueAndUnitFormatPattern() {
+    void getValueAndUnitFormatPattern_whenDefault_returnsDefaultPattern() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(MeasureFormatter.DEFAULT_VALUE_AND_UNIT_FORMAT_PATTERN, formatter.getValueAndUnitFormatPattern());
+    }
 
-        // new value
+    /**
+     * Checks that the value and unit format pattern can be set.
+     */
+    @Test
+    void setValueAndUnitFormatPattern_whenPattern_updatesPattern() {
+        final var formatter = new AngularSpeedFormatter();
+
         formatter.setValueAndUnitFormatPattern("{0}{1}");
 
-        // check correctness
         assertEquals("{0}{1}", formatter.getValueAndUnitFormatPattern());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null value and unit format pattern is rejected.
+     */
+    @Test
+    void setValueAndUnitFormatPattern_whenNullPattern_throwsIllegalArgumentException() {
+        final var formatter = new AngularSpeedFormatter();
+
         assertThrows(IllegalArgumentException.class, () -> formatter.setValueAndUnitFormatPattern(null));
     }
 
+    /**
+     * Checks that a metric locale yields the metric unit system.
+     */
     @Test
-    void testGetUnitSystem() {
-        var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
-        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem());
+    void getUnitSystem_whenMetricLocale_returnsMetric() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        formatter = new AngularSpeedFormatter(new Locale("en", "US"));
+        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem());
+    }
+
+    /**
+     * Checks that an imperial locale yields the imperial unit system.
+     */
+    @Test
+    void getUnitSystem_whenImperialLocale_returnsImperial() {
+        final var formatter = new AngularSpeedFormatter(new Locale("en", "US"));
+
         assertEquals(UnitSystem.IMPERIAL, formatter.getUnitSystem());
     }
 
+    /**
+     * Checks that every unit symbol, with or without trailing space, is a valid unit.
+     */
     @Test
-    void testIsValidUnit() {
+    void isValidUnit_whenKnownSymbol_returnsTrue() {
         final var formatter = new AngularSpeedFormatter();
 
         assertTrue(formatter.isValidUnit("º/s"));
@@ -420,103 +575,146 @@ class AngularSpeedFormatterTest {
 
         assertTrue(formatter.isValidUnit("rad/s"));
         assertTrue(formatter.isValidUnit("rad/s "));
+    }
+
+    /**
+     * Checks that an unknown symbol is not a valid unit.
+     */
+    @Test
+    void isValidUnit_whenUnknownSymbol_returnsFalse() {
+        final var formatter = new AngularSpeedFormatter();
 
         assertFalse(formatter.isValidUnit("w"));
     }
 
+    /**
+     * Checks that texts with a value and a known unit are valid measurements.
+     */
     @Test
-    void testIsValidMeasurement() {
+    void isValidMeasurement_whenKnownUnit_returnsTrue() {
         final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º/s";
-        assertTrue(formatter.isValidMeasurement(text));
-
-        text = "5,5 rad/s";
-        assertTrue(formatter.isValidMeasurement(text));
-
-        text = "m";
-        assertFalse(formatter.isValidMeasurement(text));
+        assertTrue(formatter.isValidMeasurement("5,5 º/s"));
+        assertTrue(formatter.isValidMeasurement("5,5 rad/s"));
     }
 
+    /**
+     * Checks that a text without a value and a known unit is not a valid measurement.
+     */
     @Test
-    void testIsMetricUnit() {
+    void isValidMeasurement_whenUnknownUnitOrNoValue_returnsFalse() {
         final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º/s";
-        assertTrue(formatter.isMetricUnit(text));
-
-        text = "5,5 rad/s";
-        assertTrue(formatter.isMetricUnit(text));
-
-        text = "5,5 s";
-        assertFalse(formatter.isMetricUnit(text));
+        assertFalse(formatter.isValidMeasurement("m"));
     }
 
+    /**
+     * Checks that metric units are detected in texts and unknown units are not.
+     */
     @Test
-    void testIsImperialUnit() {
+    void isMetricUnit_whenText_detectsMetricUnits() {
         final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º/s";
-        assertFalse(formatter.isImperialUnit(text));
-
-        text = "5,5 rad/s";
-        assertFalse(formatter.isImperialUnit(text));
-
-        text = "5,5 s";
-        assertFalse(formatter.isImperialUnit(text));
+        assertTrue(formatter.isMetricUnit("5,5 º/s"));
+        assertTrue(formatter.isMetricUnit("5,5 rad/s"));
+        assertFalse(formatter.isMetricUnit("5,5 s"));
     }
 
+    /**
+     * Checks that no unit of the family is imperial.
+     */
     @Test
-    void testGetUnitSystemFromSource() {
+    void isImperialUnit_whenText_returnsFalse() {
         final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º/s";
-        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem(text));
-
-        text = "5,5 rad/s";
-        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem(text));
-
-        text = "5,5 s";
-        assertNull(formatter.getUnitSystem(text));
+        assertFalse(formatter.isImperialUnit("5,5 º/s"));
+        assertFalse(formatter.isImperialUnit("5,5 rad/s"));
+        assertFalse(formatter.isImperialUnit("5,5 s"));
     }
 
+    /**
+     * Checks that the unit system is found from texts with a known unit.
+     */
     @Test
-    void testParse() throws ParseException, UnknownUnitException {
+    void getUnitSystem_whenKnownUnitText_returnsUnitSystem() {
         final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º/s";
-        var s = formatter.parse(text);
-        assertEquals(5.5, s.getValue().doubleValue(), 0.0);
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s.getUnit());
+        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem("5,5 º/s"));
+        assertEquals(UnitSystem.METRIC, formatter.getUnitSystem("5,5 rad/s"));
+    }
 
-        text = "5,5 rad/s";
-        s = formatter.parse(text);
-        assertEquals(5.5, s.getValue().doubleValue(), 0.0);
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, s.getUnit());
+    /**
+     * Checks that no unit system is found from a text with an unknown unit.
+     */
+    @Test
+    void getUnitSystem_whenUnknownUnitText_returnsNull() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        // Force UnknownUnitException
+        assertNull(formatter.getUnitSystem("5,5 s"));
+    }
+
+    /**
+     * Checks that texts with a known unit are parsed into angular speeds.
+     */
+    @Test
+    void parse_whenKnownUnitText_returnsAngularSpeed() throws ParseException, UnknownUnitException {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+
+        final var s1 = formatter.parse("5,5 º/s");
+        assertEquals(VALUE, s1.getValue().doubleValue(), 0.0);
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, s1.getUnit());
+
+        final var s2 = formatter.parse("5,5 rad/s");
+        assertEquals(VALUE, s2.getValue().doubleValue(), 0.0);
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, s2.getUnit());
+    }
+
+    /**
+     * Checks that a text with an unknown unit is rejected.
+     */
+    @Test
+    void parse_whenUnknownUnit_throwsUnknownUnitException() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+
         assertThrows(UnknownUnitException.class, () -> formatter.parse("5,5 s"));
+    }
 
-        // Force ParseException
+    /**
+     * Checks that a text without a value is rejected.
+     */
+    @Test
+    void parse_whenNoValue_throwsParseException() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+
         assertThrows(ParseException.class, () -> formatter.parse("m"));
     }
 
+    /**
+     * Checks that the unit is found from texts with a known unit.
+     */
     @Test
-    void testFindUnit() {
+    void findUnit_whenKnownUnitText_returnsUnit() {
         final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
 
-        var text = "5,5 º/s";
-        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, formatter.findUnit(text));
-
-        text = "5,5 rad/s";
-        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, formatter.findUnit(text));
-
-        text = "5,5 s";
-        assertNull(formatter.findUnit(text));
+        assertEquals(AngularSpeedUnit.DEGREES_PER_SECOND, formatter.findUnit("5,5 º/s"));
+        assertEquals(AngularSpeedUnit.RADIANS_PER_SECOND, formatter.findUnit("5,5 rad/s"));
     }
 
+    /**
+     * Checks that no unit is found from a text with an unknown unit.
+     */
     @Test
-    void testGetUnitSymbol() {
+    void findUnit_whenUnknownUnitText_returnsNull() {
+        final var formatter = new AngularSpeedFormatter(new Locale("es", "ES"));
+
+        assertNull(formatter.findUnit("5,5 s"));
+    }
+
+    /**
+     * Checks that the symbol of every unit is returned.
+     */
+    @Test
+    void getUnitSymbol_whenValidUnit_returnsSymbol() {
         final var formatter = new AngularSpeedFormatter();
 
         assertEquals(AngularSpeedFormatter.DEGREES_PER_SECOND,

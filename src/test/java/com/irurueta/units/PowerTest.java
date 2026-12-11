@@ -42,6 +42,21 @@ class PowerTest {
     private static final double VALUE2 = 2.5;
 
     /**
+     * Arbitrary value of 323 used by the tests.
+     */
+    private static final int VALUE_323 = 323;
+
+    /**
+     * Arbitrary value of 2.5 used by the tests.
+     */
+    private static final double VALUE_2_5 = 2.5;
+
+    /**
+     * Arbitrary value of 1000.0 used by the tests.
+     */
+    private static final double VALUE_1000_0 = 1000.0;
+
+    /**
      * Checks constructors.
      */
     @Test
@@ -59,7 +74,7 @@ class PowerTest {
     void constructor_whenValueAndUnit_setsThem() {
         final var p = new Power(323, PowerUnit.WATT);
 
-        assertEquals(323, p.getValue());
+        assertEquals(VALUE_323, p.getValue());
         assertEquals(PowerUnit.WATT, p.getUnit());
     }
 
@@ -69,7 +84,7 @@ class PowerTest {
     @Test
     void constructor_whenNullArgument_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new Power(null, PowerUnit.WATT));
-        assertThrows(IllegalArgumentException.class, () -> new Power(323, null));
+        assertThrows(IllegalArgumentException.class, () -> new Power(VALUE_323, null));
     }
 
     /**
@@ -115,8 +130,8 @@ class PowerTest {
     void setValue_whenNull_throwsIllegalArgumentException() {
         final var p = new Power(1, PowerUnit.WATT);
 
-        p.setValue(2.5);
-        assertEquals(2.5, p.getValue());
+        p.setValue(VALUE_2_5);
+        assertEquals(VALUE_2_5, p.getValue());
         assertThrows(IllegalArgumentException.class, () -> p.setValue(null));
 
         p.setUnit(PowerUnit.KILOWATT);
@@ -151,7 +166,7 @@ class PowerTest {
         assertEquals(expected, result.getValue().doubleValue(), ERROR);
 
         assertEquals(expected, Power.addAndReturnNew(p1, p2, PowerUnit.WATT).getValue().doubleValue(), ERROR);
-        assertEquals(expected / 1000.0,
+        assertEquals(expected / VALUE_1000_0,
                 p1.addAndReturnNew(VALUE2, PowerUnit.KILOWATT, PowerUnit.KILOWATT).getValue().doubleValue(), ERROR);
         assertEquals(expected, p1.addAndReturnNew(BigDecimal.valueOf(VALUE2), PowerUnit.KILOWATT,
                 PowerUnit.WATT).getValue().doubleValue(), ERROR);
@@ -202,7 +217,7 @@ class PowerTest {
 
         assertEquals(expected,
                 Power.subtractAndReturnNew(p1, p2, PowerUnit.WATT).getValue().doubleValue(), ERROR);
-        assertEquals(expected / 1000.0, p1.subtractAndReturnNew(VALUE2, PowerUnit.KILOWATT,
+        assertEquals(expected / VALUE_1000_0, p1.subtractAndReturnNew(VALUE2, PowerUnit.KILOWATT,
                 PowerUnit.KILOWATT).getValue().doubleValue(), ERROR);
         assertEquals(expected, p1.subtractAndReturnNew(BigDecimal.valueOf(VALUE2), PowerUnit.KILOWATT,
                 PowerUnit.WATT).getValue().doubleValue(), ERROR);

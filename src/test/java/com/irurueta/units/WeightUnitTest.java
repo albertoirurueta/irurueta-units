@@ -19,10 +19,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link WeightUnit}.
+ */
 class WeightUnitTest {
 
+    /**
+     * Checks that every unit maps to its expected unit system.
+     */
     @Test
-    void testGetUnitSystem() {
+    void getUnitSystem_whenValidUnit_returnsExpectedSystem() {
         assertEquals(UnitSystem.IMPERIAL, WeightUnit.getUnitSystem(WeightUnit.US_TON));
         assertEquals(UnitSystem.IMPERIAL, WeightUnit.getUnitSystem(WeightUnit.UK_TON));
         assertEquals(UnitSystem.IMPERIAL, WeightUnit.getUnitSystem(WeightUnit.POUND));
@@ -35,13 +41,21 @@ class WeightUnitTest {
         assertEquals(UnitSystem.METRIC, WeightUnit.getUnitSystem(WeightUnit.KILOGRAM));
         assertEquals(UnitSystem.METRIC, WeightUnit.getUnitSystem(WeightUnit.TONNE));
         assertEquals(UnitSystem.METRIC, WeightUnit.getUnitSystem(WeightUnit.MEGATONNE));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void getUnitSystem_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> WeightUnit.getUnitSystem(null));
     }
 
+    /**
+     * Checks that metric units are metric and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetMetricUnits() {
+    void getMetricUnits_whenCalled_returnsOnlyMetricUnits() {
         final var metricUnits = WeightUnit.getMetricUnits();
         final var imperialUnits = WeightUnit.getImperialUnits();
 
@@ -53,8 +67,11 @@ class WeightUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, WeightUnit.values().length);
     }
 
+    /**
+     * Checks that imperial units are imperial and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetImperialUnits() {
+    void getImperialUnits_whenCalled_returnsOnlyImperialUnits() {
         final var metricUnits = WeightUnit.getMetricUnits();
         final var imperialUnits = WeightUnit.getImperialUnits();
 
@@ -66,8 +83,11 @@ class WeightUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, WeightUnit.values().length);
     }
 
+    /**
+     * Checks metric detection for every unit.
+     */
     @Test
-    void testIsMetric() {
+    void isMetric_whenValidUnit_returnsExpectedResult() {
         assertTrue(WeightUnit.isMetric(WeightUnit.PICOGRAM));
         assertTrue(WeightUnit.isMetric(WeightUnit.NANOGRAM));
         assertTrue(WeightUnit.isMetric(WeightUnit.MICROGRAM));
@@ -76,18 +96,25 @@ class WeightUnitTest {
         assertTrue(WeightUnit.isMetric(WeightUnit.KILOGRAM));
         assertTrue(WeightUnit.isMetric(WeightUnit.TONNE));
         assertTrue(WeightUnit.isMetric(WeightUnit.MEGATONNE));
-
         assertFalse(WeightUnit.isMetric(WeightUnit.US_TON));
         assertFalse(WeightUnit.isMetric(WeightUnit.UK_TON));
         assertFalse(WeightUnit.isMetric(WeightUnit.POUND));
         assertFalse(WeightUnit.isMetric(WeightUnit.OUNCE));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isMetric_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> WeightUnit.isMetric(null));
     }
 
+    /**
+     * Checks imperial detection for every unit.
+     */
     @Test
-    void testIsImperial() {
+    void isImperial_whenValidUnit_returnsExpectedResult() {
         assertFalse(WeightUnit.isImperial(WeightUnit.PICOGRAM));
         assertFalse(WeightUnit.isImperial(WeightUnit.NANOGRAM));
         assertFalse(WeightUnit.isImperial(WeightUnit.MICROGRAM));
@@ -96,13 +123,17 @@ class WeightUnitTest {
         assertFalse(WeightUnit.isImperial(WeightUnit.KILOGRAM));
         assertFalse(WeightUnit.isImperial(WeightUnit.TONNE));
         assertFalse(WeightUnit.isImperial(WeightUnit.MEGATONNE));
-
         assertTrue(WeightUnit.isImperial(WeightUnit.US_TON));
         assertTrue(WeightUnit.isImperial(WeightUnit.UK_TON));
         assertTrue(WeightUnit.isImperial(WeightUnit.POUND));
         assertTrue(WeightUnit.isImperial(WeightUnit.OUNCE));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isImperial_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> WeightUnit.isImperial(null));
     }
 }

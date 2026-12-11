@@ -23,116 +23,250 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link Frequency}.
+ */
 class FrequencyTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var f = new Frequency();
+    /**
+     * Number of hertz in one kilohertz.
+     */
+    private static final double HERTZ_PER_KILOHERTZ = 1000.0;
 
-        // check
+    /**
+     * Frequency value used to build instances in constructor and setter tests.
+     */
+    private static final int FREQUENCY_VALUE = 1000;
+
+    /**
+     * Value used when replacing the value of an existing frequency.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     */
+    private static final double HALF = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var f = new Frequency();
+
         assertNull(f.getValue());
         assertNull(f.getUnit());
-
-        // test constructor with value and unit
-        f = new Frequency(1000, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(1000, f.getValue());
-        assertEquals(FrequencyUnit.HERTZ, f.getUnit());
-
-        // force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> new Frequency(null, FrequencyUnit.GIGAHERTZ));
-        assertThrows(IllegalArgumentException.class, () -> new Frequency(1000, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var f = new Frequency(FREQUENCY_VALUE, FrequencyUnit.HERTZ);
+
+        assertEquals(FREQUENCY_VALUE, f.getValue());
+        assertEquals(FrequencyUnit.HERTZ, f.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Frequency(null, FrequencyUnit.GIGAHERTZ));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Frequency(FREQUENCY_VALUE, null));
+    }
+
+    /**
+     * Checks that frequencies with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var f1 = new Frequency(value, FrequencyUnit.HERTZ);
         final var f2 = new Frequency(value, FrequencyUnit.HERTZ);
+
+        assertEquals(f1, f2);
+    }
+
+    /**
+     * Checks that frequencies with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var f1 = new Frequency(value, FrequencyUnit.HERTZ);
         final var f3 = new Frequency(value + 1.0, FrequencyUnit.HERTZ);
         final var f4 = new Frequency(value, FrequencyUnit.KILOHERTZ);
 
-        assertEquals(f1, f2);
         assertNotEquals(f1, f3);
         assertNotEquals(f1, f4);
+    }
+
+    /**
+     * Checks that a frequency is not equal to null or to an object of another type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var f1 = new Frequency(value, FrequencyUnit.HERTZ);
 
         assertNotEquals(null, f1);
         assertNotEquals(f1, new Object());
     }
 
+    /**
+     * Checks that equal frequencies have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualFrequencies_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var f1 = new Frequency(value, FrequencyUnit.HERTZ);
         final var f2 = new Frequency(value, FrequencyUnit.HERTZ);
-        final var f3 = new Frequency(value + 1.0, FrequencyUnit.HERTZ);
-        final var f4 = new Frequency(value, FrequencyUnit.KILOHERTZ);
 
         assertEquals(f1.hashCode(), f1.hashCode());
         assertEquals(f1.hashCode(), f2.hashCode());
+    }
+
+    /**
+     * Checks that frequencies with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var f1 = new Frequency(value, FrequencyUnit.HERTZ);
+        final var f3 = new Frequency(value + 1.0, FrequencyUnit.HERTZ);
+        final var f4 = new Frequency(value, FrequencyUnit.KILOHERTZ);
+
         assertNotEquals(f1.hashCode(), f3.hashCode());
         assertNotEquals(f1.hashCode(), f4.hashCode());
     }
 
+    /**
+     * Checks that equality with tolerance holds for equivalent frequencies within the tolerance.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var f1 = new Frequency(value, FrequencyUnit.KILOHERTZ);
         final var f2 = new Frequency(value, FrequencyUnit.KILOHERTZ);
-        final var f3 = new Frequency(value + 0.5 * ERROR, FrequencyUnit.KILOHERTZ);
-        final var f4 = new Frequency(value, FrequencyUnit.HERTZ);
-        final var f5 = new Frequency(value * 1000.0, FrequencyUnit.HERTZ);
+        final var f3 = new Frequency(value + HALF * ERROR, FrequencyUnit.KILOHERTZ);
+        final var f5 = new Frequency(value * HERTZ_PER_KILOHERTZ, FrequencyUnit.HERTZ);
 
         assertTrue(f1.equals(f1, 0.0));
         assertTrue(f1.equals(f2, 0.0));
-        assertFalse(f1.equals(f3, 0.0));
         assertTrue(f1.equals(f3, ERROR));
-        assertFalse(f1.equals(f4, ERROR));
         assertTrue(f1.equals(f5, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance fails when values differ more than the tolerance or units differ.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var f1 = new Frequency(value, FrequencyUnit.KILOHERTZ);
+        final var f3 = new Frequency(value + HALF * ERROR, FrequencyUnit.KILOHERTZ);
+        final var f4 = new Frequency(value, FrequencyUnit.HERTZ);
+
+        assertFalse(f1.equals(f3, 0.0));
+        assertFalse(f1.equals(f4, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance returns false for a null frequency.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var f1 = new Frequency(value, FrequencyUnit.KILOHERTZ);
 
         assertFalse(f1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the value provided at construction is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var f = new Frequency(1, FrequencyUnit.HERTZ);
 
-        // check
         assertEquals(1, f.getValue());
+    }
 
-        // set new value
-        f.setValue(2.5);
+    /**
+     * Checks that a new value replaces the previous one.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var f = new Frequency(1, FrequencyUnit.HERTZ);
 
-        // check
-        assertEquals(2.5, f.getValue());
+        f.setValue(NEW_VALUE);
 
-        // force IllegalArgumentException
+        assertEquals(NEW_VALUE, f.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var f = new Frequency(1, FrequencyUnit.HERTZ);
+
         assertThrows(IllegalArgumentException.class, () -> f.setValue(null));
     }
 
+    /**
+     * Checks that the unit provided at construction is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var f = new Frequency(1, FrequencyUnit.HERTZ);
 
-        // check
         assertEquals(FrequencyUnit.HERTZ, f.getUnit());
+    }
 
-        // set new value
-        f.setUnit(FrequencyUnit.HERTZ);
+    /**
+     * Checks that a new unit replaces the previous one.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var f = new Frequency(1, FrequencyUnit.HERTZ);
 
-        // check
-        assertEquals(FrequencyUnit.HERTZ, f.getUnit());
+        f.setUnit(FrequencyUnit.KILOHERTZ);
 
-        // force IllegalArgumentException
+        assertEquals(FrequencyUnit.KILOHERTZ, f.getUnit());
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var f = new Frequency(1, FrequencyUnit.HERTZ);
+
         assertThrows(IllegalArgumentException.class, () -> f.setUnit(null));
     }
 
+    /**
+     * Checks that two primitive values are added and returned in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -141,11 +275,14 @@ class FrequencyTest {
                 FrequencyUnit.HERTZ);
 
         // check
-        assertEquals((value1 + value2) * 1000.0, result, ERROR);
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are added and returned in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -154,11 +291,14 @@ class FrequencyTest {
                 FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
 
         // check
-        assertEquals((value1 + value2) * 1000.0, result.doubleValue(), ERROR);
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two frequencies are added into a result frequency leaving the operands untouched.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoFrequenciesAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -177,91 +317,14 @@ class FrequencyTest {
         assertEquals(value2, f2.getValue().doubleValue(), 0.0);
 
         assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a primitive value is added to the instance.
+     */
     @Test
-    void testAddAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
-
-        final var result = Frequency.addAndReturnNew(f1, f2, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
-        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-
-        final var result = f1.addAndReturnNew(value2, FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-
-        final var result = f1.addAndReturnNew(new BigDecimal(value2), FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
-
-        final var result = f1.addAndReturnNew(f2, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
-        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -275,8 +338,11 @@ class FrequencyTest {
         assertEquals(value1 + value2, f1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is added to the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -290,8 +356,11 @@ class FrequencyTest {
         assertEquals(value1 + value2, f1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a frequency is added to the instance leaving the operand untouched.
+     */
     @Test
-    void testAdd6() {
+    void add_whenFrequency_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -309,8 +378,11 @@ class FrequencyTest {
         assertEquals(value2, f2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that the instance and a frequency are added into a result frequency leaving both untouched.
+     */
     @Test
-    void testAdd7() {
+    void add_whenFrequencyAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -329,11 +401,106 @@ class FrequencyTest {
         assertEquals(value2, f2.getValue().doubleValue(), 0.0);
 
         assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two frequencies are added into a new frequency leaving the operands untouched.
+     */
     @Test
-    void testSubtract1() {
+    void addAndReturnNew_whenTwoFrequenciesAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
+
+        final var result = Frequency.addAndReturnNew(f1, f2, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
+        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value is added to the instance returning a new frequency.
+     */
+    @Test
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+
+        final var result = f1.addAndReturnNew(value2, FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a BigDecimal value is added to the instance returning a new frequency.
+     */
+    @Test
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+
+        final var result = f1.addAndReturnNew(new BigDecimal(value2), FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a frequency is added to the instance returning a new frequency.
+     */
+    @Test
+    void addAndReturnNew_whenFrequencyAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
+
+        final var result = f1.addAndReturnNew(f2, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
+        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 + value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that two primitive values are subtracted and returned in the result unit.
+     */
+    @Test
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -342,11 +509,14 @@ class FrequencyTest {
                 FrequencyUnit.HERTZ);
 
         // check
-        assertEquals((value1 - value2) * 1000.0, result, ERROR);
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result, ERROR);
     }
 
+    /**
+     * Checks that two BigDecimal values are subtracted and returned in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -355,11 +525,14 @@ class FrequencyTest {
                 FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
 
         // check
-        assertEquals((value1 - value2) * 1000.0, result.doubleValue(), ERROR);
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two frequencies are subtracted into a result frequency leaving the operands untouched.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoFrequenciesAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -378,92 +551,14 @@ class FrequencyTest {
         assertEquals(value2, f2.getValue().doubleValue(), 0.0);
 
         assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a primitive value is subtracted from the instance.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
-
-        final var result = Frequency.subtractAndReturnNew(f1, f2, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
-        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-
-        final var result = f1.subtractAndReturnNew(value2, FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-
-        final var result = f1.subtractAndReturnNew(new BigDecimal(value2), FrequencyUnit.KILOHERTZ,
-                FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
-        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
-
-        final var result = f1.subtractAndReturnNew(f2, FrequencyUnit.HERTZ);
-
-        // check
-        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
-        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
-        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
-
-        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -477,8 +572,11 @@ class FrequencyTest {
         assertEquals(value1 - value2, f1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -492,8 +590,11 @@ class FrequencyTest {
         assertEquals(value1 - value2, f1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a frequency is subtracted from the instance leaving the operand untouched.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenFrequency_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -511,8 +612,11 @@ class FrequencyTest {
         assertEquals(value2, f2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that a frequency is subtracted from the instance into a result frequency leaving both untouched.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenFrequencyAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -531,11 +635,107 @@ class FrequencyTest {
         assertEquals(value2, f2.getValue().doubleValue(), 0.0);
 
         assertEquals(FrequencyUnit.HERTZ, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that two frequencies are subtracted into a new frequency leaving the operands untouched.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void subtractAndReturnNew_whenTwoFrequenciesAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
+
+        final var result = Frequency.subtractAndReturnNew(f1, f2, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
+        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a primitive value is subtracted from the instance returning a new frequency.
+     */
+    @Test
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+
+        final var result = f1.subtractAndReturnNew(value2, FrequencyUnit.KILOHERTZ, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a BigDecimal value is subtracted from the instance returning a new frequency.
+     */
+    @Test
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+
+        final var result = f1.subtractAndReturnNew(new BigDecimal(value2), FrequencyUnit.KILOHERTZ,
+                FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a frequency is subtracted from the instance returning a new frequency.
+     */
+    @Test
+    void subtractAndReturnNew_whenFrequencyAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var f1 = new Frequency(value1, FrequencyUnit.KILOHERTZ);
+        final var f2 = new Frequency(value2, FrequencyUnit.KILOHERTZ);
+
+        final var result = f1.subtractAndReturnNew(f2, FrequencyUnit.HERTZ);
+
+        // check
+        assertEquals(FrequencyUnit.KILOHERTZ, f1.getUnit());
+        assertEquals(value1, f1.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.KILOHERTZ, f2.getUnit());
+        assertEquals(value2, f2.getValue().doubleValue(), 0.0);
+
+        assertEquals(FrequencyUnit.HERTZ, result.getUnit());
+        assertEquals((value1 - value2) * HERTZ_PER_KILOHERTZ, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a serialized and deserialized frequency equals the original but is a different instance.
+     */
+    @Test
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var f1 = new Frequency(value, FrequencyUnit.HERTZ);
 

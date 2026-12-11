@@ -15,7 +15,6 @@
  */
 package com.irurueta.units;
 
-import java.io.InputStream;
 import java.lang.ref.SoftReference;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -127,7 +126,7 @@ public final class BuildInfo {
      */
     private BuildInfo() {
         // loads properties file data.
-        try (InputStream stream = BuildInfo.class.getResourceAsStream(BUILD_INFO_PROPERTIES)) {
+        try (var stream = BuildInfo.class.getResourceAsStream(BUILD_INFO_PROPERTIES)) {
             final var props = new Properties();
             props.load(stream);
 
@@ -152,7 +151,7 @@ public final class BuildInfo {
      * @return singleton instance.
      */
     public static synchronized BuildInfo getInstance() {
-        BuildInfo info = sReference != null ? sReference.get() : null;
+        var info = sReference != null ? sReference.get() : null;
         if (info == null) {
             info = new BuildInfo();
             sReference = new SoftReference<>(info);

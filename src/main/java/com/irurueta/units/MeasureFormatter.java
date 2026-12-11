@@ -92,22 +92,6 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
     }
 
     /**
-     * Validates that provided locale is not null.
-     * Validation is performed here (instead of directly within the constructor) so that no exception
-     * is thrown from the constructor body itself.
-     *
-     * @param formatLocale locale to be checked.
-     * @return provided locale.
-     * @throws IllegalArgumentException if locale is null.
-     */
-    private static Locale requireLocale(final Locale formatLocale) {
-        if (formatLocale == null) {
-            throw new IllegalArgumentException();
-        }
-        return formatLocale;
-    }
-
-    /**
      * Determines if two measure formatters are equal by comparing all of its internal
      * parameters.
      *
@@ -313,15 +297,6 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
     }
 
     /**
-     * Gets internal number formatter used by this instance.
-     *
-     * @return internal number formatter.
-     */
-    final NumberFormat getNumberFormat() {
-        return numberFormat;
-    }
-
-    /**
      * Returns available locales for this formatter.
      *
      * @return available locales.
@@ -503,6 +478,16 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
     }
 
     /**
+     * Gets unit system for detected unit into provided string representation
+     * of a measurement.
+     *
+     * @param source a measurement string representation to be checked.
+     * @return a unit system (either metric or imperial) or null if unit
+     * cannot be determined.
+     */
+    public abstract UnitSystem getUnitSystem(String source);
+
+    /**
      * Indicates whether provided string representation contains a valid
      * measurement unit or not.
      *
@@ -556,16 +541,6 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
     }
 
     /**
-     * Gets unit system for detected unit into provided string representation
-     * of a measurement.
-     *
-     * @param source a measurement string representation to be checked.
-     * @return a unit system (either metric or imperial) or null if unit
-     * cannot be determined.
-     */
-    public abstract UnitSystem getUnitSystem(String source);
-
-    /**
      * Parses a string into a measure.
      *
      * @param source text to be parsed.
@@ -591,6 +566,27 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
      * @return measure unit symbol.
      */
     public abstract String getUnitSymbol(U unit);
+
+    /**
+     * Creates a copy of this measure formatter.
+     *
+     * @return a copy of this instance.
+     * @throws CloneNotSupportedException if cloning is not supported.
+     */
+    @Override
+    protected MeasureFormatter<M, U> clone() throws CloneNotSupportedException {
+        //noinspection unchecked
+        return internalClone((MeasureFormatter<M, U>) super.clone());
+    }
+
+    /**
+     * Gets internal number formatter used by this instance.
+     *
+     * @return internal number formatter.
+     */
+    final NumberFormat getNumberFormat() {
+        return numberFormat;
+    }
 
     /**
      * Internal method to parse a string into a measure.
@@ -653,14 +649,18 @@ public abstract class MeasureFormatter<M extends Measurement<U>, U extends Enum<
     }
 
     /**
-     * Creates a copy of this measure formatter.
+     * Validates that provided locale is not null.
+     * Validation is performed here (instead of directly within the constructor) so that no exception
+     * is thrown from the constructor body itself.
      *
-     * @return a copy of this instance.
-     * @throws CloneNotSupportedException if cloning is not supported.
+     * @param formatLocale locale to be checked.
+     * @return provided locale.
+     * @throws IllegalArgumentException if locale is null.
      */
-    @Override
-    protected MeasureFormatter<M, U> clone() throws CloneNotSupportedException {
-        //noinspection unchecked
-        return internalClone((MeasureFormatter<M, U>) super.clone());
+    private static Locale requireLocale(final Locale formatLocale) {
+        if (formatLocale == null) {
+            throw new IllegalArgumentException();
+        }
+        return formatLocale;
     }
 }

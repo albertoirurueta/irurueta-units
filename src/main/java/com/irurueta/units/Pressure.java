@@ -111,6 +111,45 @@ public class Pressure extends Measurement<PressureUnit> {
     }
 
     /**
+     * Adds provided pressure value and unit and updates current pressure instance.
+     *
+     * @param value pressure value to be added.
+     * @param unit  unit of pressure value.
+     */
+    public void add(final double value, final PressureUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided pressure value and unit and updates current pressure instance.
+     *
+     * @param value pressure value to be added.
+     * @param unit  unit of pressure value.
+     */
+    public void add(final Number value, final PressureUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided pressure and updates current pressure.
+     *
+     * @param pressure pressure to be added.
+     */
+    public void add(final Pressure pressure) {
+        add(this, pressure, this);
+    }
+
+    /**
+     * Adds provided pressure and stores the result into provided pressure.
+     *
+     * @param s      pressure to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Pressure s, final Pressure result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two pressure instances.
      *
      * @param arg1 1st argument.
@@ -171,45 +210,6 @@ public class Pressure extends Measurement<PressureUnit> {
     }
 
     /**
-     * Adds provided pressure value and unit and updates current pressure instance.
-     *
-     * @param value pressure value to be added.
-     * @param unit  unit of pressure value.
-     */
-    public void add(final double value, final PressureUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided pressure value and unit and updates current pressure instance.
-     *
-     * @param value pressure value to be added.
-     * @param unit  unit of pressure value.
-     */
-    public void add(final Number value, final PressureUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided pressure and updates current pressure.
-     *
-     * @param pressure pressure to be added.
-     */
-    public void add(final Pressure pressure) {
-        add(this, pressure, this);
-    }
-
-    /**
-     * Adds provided pressure and stores the result into provided pressure.
-     *
-     * @param s      pressure to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Pressure s, final Pressure result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two pressure values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,45 @@ public class Pressure extends Measurement<PressureUnit> {
      */
     public static void subtract(final Pressure arg1, final Pressure arg2, final Pressure result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided pressure value and unit and updates current pressure instance.
+     *
+     * @param value pressure value to be subtracted.
+     * @param unit  unit of pressure value.
+     */
+    public void subtract(final double value, final PressureUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided pressure value and unit and updates current pressure instance.
+     *
+     * @param value pressure value to be subtracted.
+     * @param unit  unit of pressure value.
+     */
+    public void subtract(final Number value, final PressureUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided pressure and updates current pressure.
+     *
+     * @param pressure pressure to be subtracted.
+     */
+    public void subtract(final Pressure pressure) {
+        subtract(this, pressure, this);
+    }
+
+    /**
+     * Subtracts provided pressure and stores the result into provided pressure.
+     *
+     * @param s      pressure to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Pressure s, final Pressure result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -315,44 +354,5 @@ public class Pressure extends Measurement<PressureUnit> {
      */
     public Pressure subtractAndReturnNew(final Pressure s, final PressureUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided pressure value and unit and updates current pressure instance.
-     *
-     * @param value pressure value to be subtracted.
-     * @param unit  unit of pressure value.
-     */
-    public void subtract(final double value, final PressureUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided pressure value and unit and updates current pressure instance.
-     *
-     * @param value pressure value to be subtracted.
-     * @param unit  unit of pressure value.
-     */
-    public void subtract(final Number value, final PressureUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided pressure and updates current pressure.
-     *
-     * @param pressure pressure to be subtracted.
-     */
-    public void subtract(final Pressure pressure) {
-        subtract(this, pressure, this);
-    }
-
-    /**
-     * Subtracts provided pressure and stores the result into provided pressure.
-     *
-     * @param s      pressure to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Pressure s, final Pressure result) {
-        subtract(this, s, result);
     }
 }

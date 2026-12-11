@@ -34,28 +34,38 @@ class EnergyTest {
     private static final double ERROR = 1e-6;
 
     /**
+     * Arbitrary value of 323 used by the tests.
+     */
+    private static final int VALUE_323 = 323;
+
+    /**
+     * Arbitrary value of 2.5 used by the tests.
+     */
+    private static final double VALUE_2_5 = 2.5;
+
+    /**
      * Checks the empty constructor, the constructor with value and unit, and that a null value or unit is
      * rejected.
      */
     @Test
     void constructor_whenEmptyOrValueAndUnit_storesThemAndRejectsNulls() {
         // test empty constructor
-        var s = new Energy();
+        final var s = new Energy();
 
         // check
         assertNull(s.getValue());
         assertNull(s.getUnit());
 
         // test constructor with value and unit
-        s = new Energy(323, EnergyUnit.JOULE);
+        final var s2 = new Energy(VALUE_323, EnergyUnit.JOULE);
 
         // check
-        assertEquals(323, s.getValue());
-        assertEquals(EnergyUnit.JOULE, s.getUnit());
+        assertEquals(VALUE_323, s2.getValue());
+        assertEquals(EnergyUnit.JOULE, s2.getUnit());
 
         // force IllegalArgumentException
         assertThrows(IllegalArgumentException.class, () -> new Energy(null, EnergyUnit.JOULE));
-        assertThrows(IllegalArgumentException.class, () -> new Energy(323, null));
+        assertThrows(IllegalArgumentException.class, () -> new Energy(VALUE_323, null));
     }
 
     /**
@@ -130,10 +140,10 @@ class EnergyTest {
         assertEquals(1, s.getValue());
 
         // set new value
-        s.setValue(2.5);
+        s.setValue(VALUE_2_5);
 
         // check
-        assertEquals(2.5, s.getValue());
+        assertEquals(VALUE_2_5, s.getValue());
 
         //force IllegalArgumentException
         assertThrows(IllegalArgumentException.class, () -> s.setValue(null));

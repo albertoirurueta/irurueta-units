@@ -98,19 +98,6 @@ public final class WeightConverter {
     }
 
     /**
-     * Converts a weight to requested output unit.
-     *
-     * @param input      input weight to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted weight.
-     */
-    public static Weight convertAndReturnNew(final Weight input, final WeightUnit outputUnit) {
-        final var result = new Weight();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a weight to requested output unit.
      *
      * @param weight     input weight to be converted and updated.
@@ -187,6 +174,19 @@ public final class WeightConverter {
             default -> grams;
         };
 
+    }
+
+    /**
+     * Converts a weight to requested output unit.
+     *
+     * @param input      input weight to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted weight.
+     */
+    public static Weight convertAndReturnNew(final Weight input, final WeightUnit outputUnit) {
+        final var result = new Weight();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

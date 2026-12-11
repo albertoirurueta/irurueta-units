@@ -111,6 +111,45 @@ public class Power extends Measurement<PowerUnit> {
     }
 
     /**
+     * Adds provided power value and unit and updates current power instance.
+     *
+     * @param value power value to be added.
+     * @param unit  unit of power value.
+     */
+    public void add(final double value, final PowerUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided power value and unit and updates current power instance.
+     *
+     * @param value power value to be added.
+     * @param unit  unit of power value.
+     */
+    public void add(final Number value, final PowerUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided power and updates current power.
+     *
+     * @param power power to be added.
+     */
+    public void add(final Power power) {
+        add(this, power, this);
+    }
+
+    /**
+     * Adds provided power and stores the result into provided power.
+     *
+     * @param s      power to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Power s, final Power result) {
+        add(this, s, result);
+    }
+
+    /**
      * Adds two power instances.
      *
      * @param arg1 1st argument.
@@ -171,45 +210,6 @@ public class Power extends Measurement<PowerUnit> {
     }
 
     /**
-     * Adds provided power value and unit and updates current power instance.
-     *
-     * @param value power value to be added.
-     * @param unit  unit of power value.
-     */
-    public void add(final double value, final PowerUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided power value and unit and updates current power instance.
-     *
-     * @param value power value to be added.
-     * @param unit  unit of power value.
-     */
-    public void add(final Number value, final PowerUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided power and updates current power.
-     *
-     * @param power power to be added.
-     */
-    public void add(final Power power) {
-        add(this, power, this);
-    }
-
-    /**
-     * Adds provided power and stores the result into provided power.
-     *
-     * @param s      power to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Power s, final Power result) {
-        add(this, s, result);
-    }
-
-    /**
      * Subtracts two power values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,45 @@ public class Power extends Measurement<PowerUnit> {
      */
     public static void subtract(final Power arg1, final Power arg2, final Power result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided power value and unit and updates current power instance.
+     *
+     * @param value power value to be subtracted.
+     * @param unit  unit of power value.
+     */
+    public void subtract(final double value, final PowerUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided power value and unit and updates current power instance.
+     *
+     * @param value power value to be subtracted.
+     * @param unit  unit of power value.
+     */
+    public void subtract(final Number value, final PowerUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided power and updates current power.
+     *
+     * @param power power to be subtracted.
+     */
+    public void subtract(final Power power) {
+        subtract(this, power, this);
+    }
+
+    /**
+     * Subtracts provided power and stores the result into provided power.
+     *
+     * @param s      power to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Power s, final Power result) {
+        subtract(this, s, result);
     }
 
     /**
@@ -315,44 +354,5 @@ public class Power extends Measurement<PowerUnit> {
      */
     public Power subtractAndReturnNew(final Power s, final PowerUnit unit) {
         return subtractAndReturnNew(this, s, unit);
-    }
-
-    /**
-     * Subtracts provided power value and unit and updates current power instance.
-     *
-     * @param value power value to be subtracted.
-     * @param unit  unit of power value.
-     */
-    public void subtract(final double value, final PowerUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided power value and unit and updates current power instance.
-     *
-     * @param value power value to be subtracted.
-     * @param unit  unit of power value.
-     */
-    public void subtract(final Number value, final PowerUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided power and updates current power.
-     *
-     * @param power power to be subtracted.
-     */
-    public void subtract(final Power power) {
-        subtract(this, power, this);
-    }
-
-    /**
-     * Subtracts provided power and stores the result into provided power.
-     *
-     * @param s      power to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Power s, final Power result) {
-        subtract(this, s, result);
     }
 }

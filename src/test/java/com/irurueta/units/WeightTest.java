@@ -23,118 +23,252 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link Weight}.
+ */
 class WeightTest {
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
-    @Test
-    void testConstructor() {
-        // test empty constructor
-        var w = new Weight();
+    /**
+     * Number of milligrams in one gram.
+     */
+    private static final double MILLIGRAMS_PER_GRAM = 1000.0;
 
-        // check
+    /**
+     * Weight value used to build instances in constructor tests.
+     */
+    private static final int WEIGHT_VALUE = 123;
+
+    /**
+     * Value used when replacing the value of an existing weight.
+     */
+    private static final double NEW_VALUE = 2.5;
+
+    /**
+     * Fraction of the tolerance used to create values that differ by less than the tolerance.
+     */
+    private static final double HALF = 0.5;
+
+    /**
+     * Checks that the empty constructor leaves value and unit unset.
+     */
+    @Test
+    void constructor_whenEmpty_hasNullValueAndUnit() {
+        final var w = new Weight();
+
         assertNull(w.getValue());
         assertNull(w.getUnit());
-
-        // test constructor with value and unit
-        w = new Weight(123, WeightUnit.GRAM);
-
-        // check
-        assertEquals(123, w.getValue());
-        assertEquals(WeightUnit.GRAM, w.getUnit());
-
-        // Force IllegalArgumentException
-        assertThrows(IllegalArgumentException.class, () -> new Weight(null, WeightUnit.GRAM));
-        assertThrows(IllegalArgumentException.class, () -> new Weight(123, null));
     }
 
+    /**
+     * Checks that the constructor stores the provided value and unit.
+     */
     @Test
-    void testEquals() {
+    void constructor_whenValueAndUnit_storesValueAndUnit() {
+        final var w = new Weight(WEIGHT_VALUE, WeightUnit.GRAM);
+
+        assertEquals(WEIGHT_VALUE, w.getValue());
+        assertEquals(WeightUnit.GRAM, w.getUnit());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void constructor_whenNullValue_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Weight(null, WeightUnit.GRAM));
+    }
+
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void constructor_whenNullUnit_throwsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Weight(WEIGHT_VALUE, null));
+    }
+
+    /**
+     * Checks that weights with the same value and unit are equal.
+     */
+    @Test
+    void equals_whenSameValueAndUnit_returnsTrue() {
         final var value = new Random().nextDouble();
         final var w1 = new Weight(value, WeightUnit.GRAM);
         final var w2 = new Weight(value, WeightUnit.GRAM);
-        final var w3 = new Weight(value + 1.0, WeightUnit.GRAM);
-        final var w4 = new Weight(value, WeightUnit.KILOGRAM);
 
         //noinspection EqualsWithItself
         assertEquals(w1, w1);
         assertEquals(w1, w2);
+    }
+
+    /**
+     * Checks that weights with a different value or unit are not equal.
+     */
+    @Test
+    void equals_whenDifferentValueOrUnit_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var w1 = new Weight(value, WeightUnit.GRAM);
+        final var w3 = new Weight(value + 1.0, WeightUnit.GRAM);
+        final var w4 = new Weight(value, WeightUnit.KILOGRAM);
+
         assertNotEquals(w1, w3);
         assertNotEquals(w1, w4);
+    }
+
+    /**
+     * Checks that a weight is not equal to null or to an object of another type.
+     */
+    @Test
+    void equals_whenNullOrDifferentType_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var w1 = new Weight(value, WeightUnit.GRAM);
 
         assertNotEquals(null, w1);
         assertNotEquals(w1, new Object());
     }
 
+    /**
+     * Checks that equal weights have the same hash code.
+     */
     @Test
-    void testHashCode() {
+    void hashCode_whenEqualWeights_returnsSameHashCode() {
         final var value = new Random().nextDouble();
         final var w1 = new Weight(value, WeightUnit.GRAM);
         final var w2 = new Weight(value, WeightUnit.GRAM);
-        final var w3 = new Weight(value + 1.0, WeightUnit.GRAM);
-        final var w4 = new Weight(value, WeightUnit.KILOGRAM);
 
         assertEquals(w1.hashCode(), w1.hashCode());
         assertEquals(w1.hashCode(), w2.hashCode());
+    }
+
+    /**
+     * Checks that weights with a different value or unit have different hash codes.
+     */
+    @Test
+    void hashCode_whenDifferentValueOrUnit_returnsDifferentHashCode() {
+        final var value = new Random().nextDouble();
+        final var w1 = new Weight(value, WeightUnit.GRAM);
+        final var w3 = new Weight(value + 1.0, WeightUnit.GRAM);
+        final var w4 = new Weight(value, WeightUnit.KILOGRAM);
+
         assertNotEquals(w1.hashCode(), w3.hashCode());
         assertNotEquals(w1.hashCode(), w4.hashCode());
     }
 
+    /**
+     * Checks that equality with tolerance holds for equivalent weights within the tolerance.
+     */
     @Test
-    void testEqualsWithTolerance() {
+    void equals_whenWithinTolerance_returnsTrue() {
         final var value = new Random().nextDouble();
         final var w1 = new Weight(value, WeightUnit.GRAM);
         final var w2 = new Weight(value, WeightUnit.GRAM);
-        final var w3 = new Weight(value + 0.5 * ERROR, WeightUnit.GRAM);
-        final var w4 = new Weight(value, WeightUnit.MILLIGRAM);
-        final var w5 = new Weight(value * 1000.0, WeightUnit.MILLIGRAM);
+        final var w3 = new Weight(value + HALF * ERROR, WeightUnit.GRAM);
+        final var w5 = new Weight(value * MILLIGRAMS_PER_GRAM, WeightUnit.MILLIGRAM);
 
         assertTrue(w1.equals(w1, 0.0));
         assertTrue(w1.equals(w2, 0.0));
-        assertFalse(w1.equals(w3, 0.0));
         assertTrue(w1.equals(w3, ERROR));
-        assertFalse(w1.equals(w4, ERROR));
         assertTrue(w1.equals(w5, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance fails when values differ more than the tolerance or units differ.
+     */
+    @Test
+    void equals_whenOutsideTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var w1 = new Weight(value, WeightUnit.GRAM);
+        final var w3 = new Weight(value + HALF * ERROR, WeightUnit.GRAM);
+        final var w4 = new Weight(value, WeightUnit.MILLIGRAM);
+
+        assertFalse(w1.equals(w3, 0.0));
+        assertFalse(w1.equals(w4, ERROR));
+    }
+
+    /**
+     * Checks that equality with tolerance returns false for a null weight.
+     */
+    @Test
+    void equals_whenNullAndTolerance_returnsFalse() {
+        final var value = new Random().nextDouble();
+        final var w1 = new Weight(value, WeightUnit.GRAM);
 
         assertFalse(w1.equals(null, ERROR));
     }
 
+    /**
+     * Checks that the initial value is returned.
+     */
     @Test
-    void testGetSetValue() {
+    void getValue_whenCreated_returnsInitialValue() {
         final var w = new Weight(1.0, WeightUnit.GRAM);
 
-        // check
         assertEquals(1.0, w.getValue());
+    }
 
-        // set new value
-        w.setValue(2.5);
+    /**
+     * Checks that a new value can be set.
+     */
+    @Test
+    void setValue_whenValidValue_updatesValue() {
+        final var w = new Weight(1.0, WeightUnit.GRAM);
 
-        // check
-        assertEquals(2.5, w.getValue());
+        w.setValue(NEW_VALUE);
 
-        // force IllegalArgumentException
+        assertEquals(NEW_VALUE, w.getValue());
+    }
+
+    /**
+     * Checks that a null value is rejected.
+     */
+    @Test
+    void setValue_whenNullValue_throwsIllegalArgumentException() {
+        final var w = new Weight(1.0, WeightUnit.GRAM);
+
         assertThrows(IllegalArgumentException.class, () -> w.setValue(null));
     }
 
+    /**
+     * Checks that the initial unit is returned.
+     */
     @Test
-    void testGetSetUnit() {
+    void getUnit_whenCreated_returnsInitialUnit() {
         final var w = new Weight(1.0, WeightUnit.GRAM);
 
-        // check
         assertEquals(WeightUnit.GRAM, w.getUnit());
+    }
 
-        // set new value
+    /**
+     * Checks that a new unit can be set.
+     */
+    @Test
+    void setUnit_whenValidUnit_updatesUnit() {
+        final var w = new Weight(1.0, WeightUnit.GRAM);
+
         w.setUnit(WeightUnit.KILOGRAM);
 
-        // check
         assertEquals(WeightUnit.KILOGRAM, w.getUnit());
+    }
 
-        // force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void setUnit_whenNullUnit_throwsIllegalArgumentException() {
+        final var w = new Weight(1.0, WeightUnit.GRAM);
+
         assertThrows(IllegalArgumentException.class, () -> w.setUnit(null));
     }
 
+    /**
+     * Checks that adding two primitive values returns the sum in the result unit.
+     */
     @Test
-    void testAdd1() {
+    void add_whenTwoDoublesAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -142,11 +276,14 @@ class WeightTest {
         final var result = Weight.add(value1, WeightUnit.GRAM, value2, WeightUnit.GRAM, WeightUnit.MILLIGRAM);
 
         // check
-        assertEquals((value1 + value2) * 1000.0, result, ERROR);
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result, ERROR);
     }
 
+    /**
+     * Checks that adding two BigDecimal values returns the sum in the result unit.
+     */
     @Test
-    void testAdd2() {
+    void add_whenTwoBigDecimalsAndResultUnit_returnsSum() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -155,11 +292,14 @@ class WeightTest {
                 WeightUnit.MILLIGRAM);
 
         // check
-        assertEquals((value1 + value2) * 1000.0, result.doubleValue(), ERROR);
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding two weights stores the sum in the result and leaves the operands unchanged.
+     */
     @Test
-    void testAdd3() {
+    void add_whenTwoWeightsAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -178,91 +318,14 @@ class WeightTest {
         assertEquals(value2, w2.getValue().doubleValue(), 0.0);
 
         assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a primitive value updates the instance.
+     */
     @Test
-    void testAddAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-        final var w2 = new Weight(value2, WeightUnit.GRAM);
-
-        final var result = Weight.addAndReturnNew(w1, w2, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.GRAM, w2.getUnit());
-        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-
-        final var result = w1.addAndReturnNew(value2, WeightUnit.GRAM, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-
-        final var result = w1.addAndReturnNew(new BigDecimal(value2), WeightUnit.GRAM, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAddAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-        final var w2 = new Weight(value2, WeightUnit.GRAM);
-
-        final var result = w1.addAndReturnNew(w2, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.GRAM, w2.getUnit());
-        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testAdd4() {
+    void add_whenDoubleValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -276,8 +339,11 @@ class WeightTest {
         assertEquals(value1 + value2, w1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a BigDecimal value updates the instance.
+     */
     @Test
-    void testAdd5() {
+    void add_whenBigDecimalValueAndUnit_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -291,8 +357,11 @@ class WeightTest {
         assertEquals(value1 + value2, w1.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that adding a weight updates the instance and leaves the operand unchanged.
+     */
     @Test
-    void testAdd6() {
+    void add_whenWeight_addsToInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -310,8 +379,11 @@ class WeightTest {
         assertEquals(value2, w2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that adding a weight stores the sum in the result and leaves both operands unchanged.
+     */
     @Test
-    void testAdd7() {
+    void add_whenWeightAndResult_storesSumInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -330,11 +402,106 @@ class WeightTest {
         assertEquals(value2, w2.getValue().doubleValue(), 0.0);
 
         assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 + value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a new weight with the sum of two weights is returned in the result unit.
+     */
     @Test
-    void testSubtract1() {
+    void addAndReturnNew_whenTwoWeightsAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+        final var w2 = new Weight(value2, WeightUnit.GRAM);
+
+        final var result = Weight.addAndReturnNew(w1, w2, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.GRAM, w2.getUnit());
+        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that adding a primitive value returns a new weight in the result unit.
+     */
+    @Test
+    void addAndReturnNew_whenDoubleValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+
+        final var result = w1.addAndReturnNew(value2, WeightUnit.GRAM, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that adding a BigDecimal value returns a new weight in the result unit.
+     */
+    @Test
+    void addAndReturnNew_whenBigDecimalValueAndUnits_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+
+        final var result = w1.addAndReturnNew(new BigDecimal(value2), WeightUnit.GRAM, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that adding a weight returns a new weight in the result unit.
+     */
+    @Test
+    void addAndReturnNew_whenWeightAndResultUnit_returnsNewSum() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+        final var w2 = new Weight(value2, WeightUnit.GRAM);
+
+        final var result = w1.addAndReturnNew(w2, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.GRAM, w2.getUnit());
+        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 + value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that subtracting two primitive values returns the difference in the result unit.
+     */
+    @Test
+    void subtract_whenTwoDoublesAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -342,11 +509,14 @@ class WeightTest {
         final var result = Weight.subtract(value1, WeightUnit.GRAM, value2, WeightUnit.GRAM, WeightUnit.MILLIGRAM);
 
         // check
-        assertEquals((value1 - value2) * 1000.0, result, ERROR);
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result, ERROR);
     }
 
+    /**
+     * Checks that subtracting two BigDecimal values returns the difference in the result unit.
+     */
     @Test
-    void testSubtract2() {
+    void subtract_whenTwoBigDecimalsAndResultUnit_returnsDifference() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -355,11 +525,14 @@ class WeightTest {
                 WeightUnit.GRAM, WeightUnit.MILLIGRAM);
 
         // check
-        assertEquals((value1 - value2) * 1000.0, result.doubleValue(), ERROR);
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting two weights stores the difference in the result and leaves the operands unchanged.
+     */
     @Test
-    void testSubtract3() {
+    void subtract_whenTwoWeightsAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -378,92 +551,14 @@ class WeightTest {
         assertEquals(value2, w2.getValue().doubleValue(), 0.0);
 
         assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that subtracting a primitive value updates the instance.
+     */
     @Test
-    void testSubtractAndReturnNew1() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-        final var w2 = new Weight(value2, WeightUnit.GRAM);
-
-        final var result = Weight.subtractAndReturnNew(w1, w2, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.GRAM, w2.getUnit());
-        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew2() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-
-        final var result = w1.subtractAndReturnNew(value2, WeightUnit.GRAM, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew3() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-
-        final var result = w1.subtractAndReturnNew(new BigDecimal(value2),
-                WeightUnit.GRAM, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtractAndReturnNew4() {
-        final var r = new Random();
-        final var value1 = r.nextDouble();
-        final var value2 = r.nextDouble();
-
-        final var w1 = new Weight(value1, WeightUnit.GRAM);
-        final var w2 = new Weight(value2, WeightUnit.GRAM);
-
-        final var result = w1.subtractAndReturnNew(w2, WeightUnit.MILLIGRAM);
-
-        // check
-        assertEquals(WeightUnit.GRAM, w1.getUnit());
-        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.GRAM, w2.getUnit());
-        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
-
-        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
-    }
-
-    @Test
-    void testSubtract4() {
+    void subtract_whenDoubleValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -477,8 +572,11 @@ class WeightTest {
         assertEquals(value1 - value2, w1.getValue().doubleValue(),  ERROR);
     }
 
+    /**
+     * Checks that subtracting a BigDecimal value updates the instance.
+     */
     @Test
-    void testSubtract5() {
+    void subtract_whenBigDecimalValueAndUnit_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -492,8 +590,11 @@ class WeightTest {
         assertEquals(value1 - value2, w1.getValue().doubleValue(),  ERROR);
     }
 
+    /**
+     * Checks that subtracting a weight updates the instance and leaves the operand unchanged.
+     */
     @Test
-    void testSubtract6() {
+    void subtract_whenWeight_subtractsFromInstance() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -511,8 +612,11 @@ class WeightTest {
         assertEquals(value2, w2.getValue().doubleValue(), 0.0);
     }
 
+    /**
+     * Checks that subtracting a weight stores the difference in the result and leaves both operands unchanged.
+     */
     @Test
-    void testSubtract7() {
+    void subtract_whenWeightAndResult_storesDifferenceInResult() {
         final var r = new Random();
         final var value1 = r.nextDouble();
         final var value2 = r.nextDouble();
@@ -531,11 +635,107 @@ class WeightTest {
         assertEquals(value2, w2.getValue().doubleValue(), 0.0);
 
         assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
-        assertEquals((value1 - value2) * 1000.0, result.getValue().doubleValue(), ERROR);
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
     }
 
+    /**
+     * Checks that a new weight with the difference of two weights is returned in the result unit.
+     */
     @Test
-    void testSerializeDeserialize() throws IOException, ClassNotFoundException {
+    void subtractAndReturnNew_whenTwoWeightsAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+        final var w2 = new Weight(value2, WeightUnit.GRAM);
+
+        final var result = Weight.subtractAndReturnNew(w1, w2, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.GRAM, w2.getUnit());
+        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that subtracting a primitive value returns a new weight in the result unit.
+     */
+    @Test
+    void subtractAndReturnNew_whenDoubleValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+
+        final var result = w1.subtractAndReturnNew(value2, WeightUnit.GRAM, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that subtracting a BigDecimal value returns a new weight in the result unit.
+     */
+    @Test
+    void subtractAndReturnNew_whenBigDecimalValueAndUnits_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+
+        final var result = w1.subtractAndReturnNew(new BigDecimal(value2),
+                WeightUnit.GRAM, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that subtracting a weight returns a new weight in the result unit.
+     */
+    @Test
+    void subtractAndReturnNew_whenWeightAndResultUnit_returnsNewDifference() {
+        final var r = new Random();
+        final var value1 = r.nextDouble();
+        final var value2 = r.nextDouble();
+
+        final var w1 = new Weight(value1, WeightUnit.GRAM);
+        final var w2 = new Weight(value2, WeightUnit.GRAM);
+
+        final var result = w1.subtractAndReturnNew(w2, WeightUnit.MILLIGRAM);
+
+        // check
+        assertEquals(WeightUnit.GRAM, w1.getUnit());
+        assertEquals(value1, w1.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.GRAM, w2.getUnit());
+        assertEquals(value2, w2.getValue().doubleValue(), 0.0);
+
+        assertEquals(WeightUnit.MILLIGRAM, result.getUnit());
+        assertEquals((value1 - value2) * MILLIGRAMS_PER_GRAM, result.getValue().doubleValue(), ERROR);
+    }
+
+    /**
+     * Checks that a weight is equal to its deserialized copy.
+     */
+    @Test
+    void serializeDeserialize_whenSerialized_returnsEqualInstance() throws IOException, ClassNotFoundException {
         final var value = new Random().nextDouble();
         final var w1 = new Weight(value, WeightUnit.GRAM);
 

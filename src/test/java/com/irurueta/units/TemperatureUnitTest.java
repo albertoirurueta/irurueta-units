@@ -19,20 +19,34 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link TemperatureUnit}.
+ */
 class TemperatureUnitTest {
 
+    /**
+     * Checks that every unit maps to its expected unit system.
+     */
     @Test
-    void testGetUnitSystem() {
+    void getUnitSystem_whenValidUnit_returnsExpectedSystem() {
         assertEquals(UnitSystem.METRIC, TemperatureUnit.getUnitSystem(TemperatureUnit.CELSIUS));
         assertEquals(UnitSystem.METRIC, TemperatureUnit.getUnitSystem(TemperatureUnit.KELVIN));
         assertEquals(UnitSystem.IMPERIAL, TemperatureUnit.getUnitSystem(TemperatureUnit.FAHRENHEIT));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void getUnitSystem_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TemperatureUnit.getUnitSystem(null));
     }
 
+    /**
+     * Checks that metric units are metric and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetMetricUnits() {
+    void getMetricUnits_whenCalled_returnsOnlyMetricUnits() {
         final var metricUnits = TemperatureUnit.getMetricUnits();
         final var imperialUnits = TemperatureUnit.getImperialUnits();
 
@@ -44,8 +58,11 @@ class TemperatureUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, TemperatureUnit.values().length);
     }
 
+    /**
+     * Checks that imperial units are imperial and that metric and imperial units cover all units.
+     */
     @Test
-    void testGetImperialUnits() {
+    void getImperialUnits_whenCalled_returnsOnlyImperialUnits() {
         final var metricUnits = TemperatureUnit.getMetricUnits();
         final var imperialUnits = TemperatureUnit.getImperialUnits();
 
@@ -57,23 +74,39 @@ class TemperatureUnitTest {
         assertEquals(metricUnits.length + imperialUnits.length, TemperatureUnit.values().length);
     }
 
+    /**
+     * Checks metric detection for every unit.
+     */
     @Test
-    void testIsMetric() {
+    void isMetric_whenValidUnit_returnsExpectedResult() {
         assertTrue(TemperatureUnit.isMetric(TemperatureUnit.CELSIUS));
         assertTrue(TemperatureUnit.isMetric(TemperatureUnit.KELVIN));
         assertFalse(TemperatureUnit.isMetric(TemperatureUnit.FAHRENHEIT));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isMetric_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TemperatureUnit.isMetric(null));
     }
 
+    /**
+     * Checks imperial detection for every unit.
+     */
     @Test
-    void testIsImperial() {
+    void isImperial_whenValidUnit_returnsExpectedResult() {
         assertFalse(TemperatureUnit.isImperial(TemperatureUnit.CELSIUS));
         assertFalse(TemperatureUnit.isImperial(TemperatureUnit.KELVIN));
         assertTrue(TemperatureUnit.isImperial(TemperatureUnit.FAHRENHEIT));
+    }
 
-        // Force IllegalArgumentException
+    /**
+     * Checks that a null unit is rejected.
+     */
+    @Test
+    void isImperial_whenNullUnit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> TemperatureUnit.isImperial(null));
     }
 }

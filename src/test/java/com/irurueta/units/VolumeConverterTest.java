@@ -22,23 +22,71 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for {@link VolumeConverter}.
+ */
 class VolumeConverterTest {
 
+    /**
+     * Cubic meters in one cubic centimeter.
+     */
     private static final double CUBIC_METER_PER_CUBIC_CENTIMETER = 1e-6;
+
+    /**
+     * Cubic meters in one milliliter.
+     */
     private static final double CUBIC_METER_PER_MILLILITER = 1e-6;
+
+    /**
+     * Cubic meters in one cubic decimeter.
+     */
     private static final double CUBIC_METER_PER_CUBIC_DECIMETER = 1e-3;
+
+    /**
+     * Cubic meters in one liter.
+     */
     private static final double CUBIC_METER_PER_LITER = 1e-3;
+
+    /**
+     * Cubic meters in one hectoliter.
+     */
     private static final double CUBIC_METER_PER_HECTOLITER = 1e-1;
+
+    /**
+     * Cubic meters in one cubic inch.
+     */
     private static final double CUBIC_METER_PER_CUBIC_INCH = 0.000016387064;
+
+    /**
+     * Cubic meters in one pint.
+     */
     private static final double CUBIC_METER_PER_PINT = 0.000473176473;
+
+    /**
+     * Cubic meters in one gallon.
+     */
     private static final double CUBIC_METER_PER_GALLON = 0.003785411784;
+
+    /**
+     * Cubic meters in one cubic foot.
+     */
     private static final double CUBIC_METER_PER_CUBIC_FOOT = 0.028316846592;
+
+    /**
+     * Cubic meters in one barrel.
+     */
     private static final double CUBIC_METER_PER_BARREL = 0.158987294928;
 
+    /**
+     * Absolute tolerance used when comparing floating point values.
+     */
     private static final double ERROR = 1e-6;
 
+    /**
+     * Checks conversion between cubic meters and cubic centimeters in both directions.
+     */
     @Test
-    void testCubicMeterCubicCentimeter() {
+    void cubicMeterToCubicCentimeter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_CUBIC_CENTIMETER,
@@ -47,8 +95,11 @@ class VolumeConverterTest {
                 VolumeConverter.cubicCentimeterToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and milliliters in both directions.
+     */
     @Test
-    void testCubicMeterMilliliter() {
+    void cubicMeterToMilliliter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_MILLILITER,
@@ -57,8 +108,11 @@ class VolumeConverterTest {
                 VolumeConverter.milliliterToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and cubic decimeters in both directions.
+     */
     @Test
-    void testCubicMeterCubicDecimeter() {
+    void cubicMeterToCubicDecimeter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_CUBIC_DECIMETER,
@@ -67,16 +121,22 @@ class VolumeConverterTest {
                 VolumeConverter.cubicDecimeterToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and liters in both directions.
+     */
     @Test
-    void testCubicMeterLiter() {
+    void cubicMeterToLiter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_LITER, VolumeConverter.cubicMeterToLiter(inputValue), ERROR);
         assertEquals(inputValue * CUBIC_METER_PER_LITER, VolumeConverter.literToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and hectoliters in both directions.
+     */
     @Test
-    void testCubicMeterHectoliter() {
+    void cubicMeterToHectoliter_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_HECTOLITER,
@@ -85,8 +145,11 @@ class VolumeConverterTest {
                 VolumeConverter.hectoliterToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and cubic inchs in both directions.
+     */
     @Test
-    void testCubicMeterCubicInch() {
+    void cubicMeterToCubicInch_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_CUBIC_INCH,
@@ -95,24 +158,33 @@ class VolumeConverterTest {
                 VolumeConverter.cubicInchToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and pints in both directions.
+     */
     @Test
-    void testCubicMeterPint() {
+    void cubicMeterToPint_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(inputValue / CUBIC_METER_PER_PINT, VolumeConverter.cubicMeterToPint(inputValue), ERROR);
         assertEquals(inputValue * CUBIC_METER_PER_PINT, VolumeConverter.pintToCubicMeter(inputValue), ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and gallons in both directions.
+     */
     @Test
-    void testCubicMeterGallon() {
+    void cubicMeterToGallon_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.cubicMeterToGallon(inputValue), inputValue / CUBIC_METER_PER_GALLON, ERROR);
         assertEquals(VolumeConverter.gallonToCubicMeter(inputValue), inputValue * CUBIC_METER_PER_GALLON, ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and cubic foots in both directions.
+     */
     @Test
-    void testCubicMeterCubicFoot() {
+    void cubicMeterToCubicFoot_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.cubicMeterToCubicFoot(inputValue), inputValue / CUBIC_METER_PER_CUBIC_FOOT,
@@ -121,16 +193,22 @@ class VolumeConverterTest {
                 ERROR);
     }
 
+    /**
+     * Checks conversion between cubic meters and barrels in both directions.
+     */
     @Test
-    void testCubicMeterBarrel() {
+    void cubicMeterToBarrel_whenValue_convertsInBothDirections() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.cubicMeterToBarrel(inputValue), inputValue / CUBIC_METER_PER_BARREL, ERROR);
         assertEquals(VolumeConverter.barrelToCubicMeter(inputValue), inputValue * CUBIC_METER_PER_BARREL, ERROR);
     }
 
+    /**
+     * Checks that converting a volume into an output volume stores the converted value and leaves the input unchanged.
+     */
     @Test
-    void testConvertVolume() {
+    void convert_whenInputAndOutputVolume_storesConvertedValueInOutput() {
         final var inputValue = new Random().nextDouble();
         final var inputVolume = new Volume(inputValue, VolumeUnit.CUBIC_CENTIMETER);
         final var outputVolume = new Volume(0.0, VolumeUnit.MILLILITER);
@@ -146,8 +224,11 @@ class VolumeConverterTest {
         assertEquals(VolumeUnit.MILLILITER, outputVolume.getUnit());
     }
 
+    /**
+     * Checks that a new converted volume is returned and the input is left unchanged.
+     */
     @Test
-    void testConvertAndReturnVolume() {
+    void convertAndReturnNew_whenVolumeAndUnit_returnsNewConvertedVolume() {
         final var inputValue = new Random().nextDouble();
         final var inputVolume = new Volume(inputValue, VolumeUnit.CUBIC_CENTIMETER);
 
@@ -162,8 +243,11 @@ class VolumeConverterTest {
         assertEquals(VolumeUnit.MILLILITER, outputVolume.getUnit());
     }
 
+    /**
+     * Checks that converting a volume in place updates its value and unit.
+     */
     @Test
-    void testConvertAndUpdateVolume() {
+    void convert_whenVolumeAndUnit_updatesVolumeInPlace() {
         final var inputValue = new Random().nextDouble();
         final var volume = new Volume(inputValue, VolumeUnit.CUBIC_CENTIMETER);
 
@@ -175,8 +259,12 @@ class VolumeConverterTest {
         assertEquals(VolumeUnit.MILLILITER, volume.getUnit());
     }
 
+    /**
+     * Checks that converting a volume into an output volume with a unit stores the converted value and
+     * leaves the input unchanged.
+     */
     @Test
-    void testConvertAndReturnVolume2() {
+    void convert_whenVolumeUnitAndOutputVolume_storesConvertedValueInOutput() {
         final var inputValue = new Random().nextDouble();
         final var inputVolume = new Volume(inputValue, VolumeUnit.CUBIC_CENTIMETER);
         final var outputVolume = new Volume(0.0, VolumeUnit.HECTOLITER);
@@ -192,8 +280,11 @@ class VolumeConverterTest {
         assertEquals(VolumeUnit.MILLILITER, outputVolume.getUnit());
     }
 
+    /**
+     * Checks conversion of a BigDecimal value from cubic centimeter to every unit.
+     */
     @Test
-    void testConvertNumber() {
+    void convert_whenNumberValueFromCubicCentimeter_returnsConvertedValue() {
         final var value = new Random().nextDouble();
         final var inputValue = new BigDecimal(value);
 
@@ -224,6 +315,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.cubicCentimeterToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_CENTIMETER, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicCentimeterToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from milliliter to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromMilliliter_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.MILLILITER, VolumeUnit.CUBIC_CENTIMETER)
                         .doubleValue(),
@@ -249,6 +349,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.milliliterToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.MILLILITER, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.milliliterToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from cubic decimeter to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromCubicDecimeter_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_DECIMETER, VolumeUnit.CUBIC_CENTIMETER)
                         .doubleValue(),
@@ -277,6 +386,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.cubicDecimeterToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_DECIMETER, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicDecimeterToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from liter to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromLiter_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.LITER, VolumeUnit.CUBIC_CENTIMETER).doubleValue(),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.literToCubicMeter(value)), ERROR);
@@ -300,6 +418,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.literToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.LITER, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.literToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from hectoliter to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromHectoliter_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.CUBIC_CENTIMETER)
                         .doubleValue(),
@@ -325,6 +452,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.hectoliterToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.hectoliterToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from cubic meter to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromCubicMeter_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_METER, VolumeUnit.CUBIC_CENTIMETER)
                         .doubleValue(), VolumeConverter.cubicMeterToCubicCentimeter(value), ERROR);
@@ -348,6 +484,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(value), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_METER, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(value), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from cubic inch to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromCubicInch_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_INCH, VolumeUnit.CUBIC_CENTIMETER)
                         .doubleValue(),
@@ -373,6 +518,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.cubicInchToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_INCH, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicInchToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from pint to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromPint_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.PINT, VolumeUnit.CUBIC_CENTIMETER).doubleValue(),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.pintToCubicMeter(value)), ERROR);
@@ -395,6 +549,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.pintToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.PINT, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.pintToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from gallon to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromGallon_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.GALLON, VolumeUnit.CUBIC_CENTIMETER).doubleValue(),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.gallonToCubicMeter(value)), ERROR);
@@ -418,6 +581,15 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.gallonToCubicMeter(value)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.GALLON, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.gallonToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from cubic foot to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromCubicFoot_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_FOOT, VolumeUnit.CUBIC_CENTIMETER)
                         .doubleValue(),
@@ -443,6 +615,15 @@ class VolumeConverterTest {
                 value, ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_FOOT, VolumeUnit.BARREL).doubleValue(),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicFootToCubicMeter(value)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a BigDecimal value from barrel to every unit.
+     */
+    @Test
+    void convert_whenNumberValueFromBarrel_returnsConvertedValue() {
+        final var value = new Random().nextDouble();
+        final var inputValue = new BigDecimal(value);
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.BARREL, VolumeUnit.CUBIC_CENTIMETER).doubleValue(),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.barrelToCubicMeter(value)), ERROR);
@@ -468,8 +649,11 @@ class VolumeConverterTest {
                 ERROR);
     }
 
+    /**
+     * Checks conversion of a primitive value from cubic centimeter to every unit.
+     */
     @Test
-    void testConvertDouble() {
+    void convert_whenDoubleValueFromCubicCentimeter_returnsConvertedValue() {
         final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_CENTIMETER, VolumeUnit.CUBIC_CENTIMETER),
@@ -495,6 +679,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.cubicCentimeterToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_CENTIMETER, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicCentimeterToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from milliliter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromMilliliter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.MILLILITER, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.milliliterToCubicMeter(inputValue)), ERROR);
@@ -518,6 +710,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.milliliterToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.MILLILITER, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.milliliterToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from cubic decimeter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCubicDecimeter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_DECIMETER, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.cubicDecimeterToCubicMeter(inputValue)),
@@ -542,6 +742,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.cubicDecimeterToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_DECIMETER, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicDecimeterToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from liter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromLiter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.LITER, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.literToCubicMeter(inputValue)), ERROR);
@@ -564,6 +772,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.literToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.LITER, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.literToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from hectoliter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromHectoliter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.hectoliterToCubicMeter(inputValue)), ERROR);
@@ -573,7 +789,8 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicDecimeter(VolumeConverter.hectoliterToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.LITER),
                 VolumeConverter.cubicMeterToLiter(VolumeConverter.hectoliterToCubicMeter(inputValue)), ERROR);
-        assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.HECTOLITER), inputValue, ERROR);
+        assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.HECTOLITER),
+                inputValue, ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.CUBIC_METER),
                 VolumeConverter.hectoliterToCubicMeter(inputValue), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.CUBIC_INCH),
@@ -586,6 +803,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.hectoliterToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.HECTOLITER, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.hectoliterToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from cubic meter to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCubicMeter_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_METER, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(inputValue), ERROR);
@@ -609,6 +834,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(inputValue), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_METER, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(inputValue), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from cubic inch to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCubicInch_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_INCH, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.cubicInchToCubicMeter(inputValue)), ERROR);
@@ -632,6 +865,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.cubicInchToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_INCH, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicInchToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from pint to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromPint_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.PINT, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.pintToCubicMeter(inputValue)), ERROR);
@@ -654,6 +895,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.pintToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.PINT, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.pintToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from gallon to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromGallon_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.GALLON, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.gallonToCubicMeter(inputValue)), ERROR);
@@ -676,6 +925,14 @@ class VolumeConverterTest {
                 VolumeConverter.cubicMeterToCubicFoot(VolumeConverter.gallonToCubicMeter(inputValue)), ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.GALLON, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.gallonToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from cubic foot to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromCubicFoot_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_FOOT, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.cubicFootToCubicMeter(inputValue)), ERROR);
@@ -699,6 +956,14 @@ class VolumeConverterTest {
                 ERROR);
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.CUBIC_FOOT, VolumeUnit.BARREL),
                 VolumeConverter.cubicMeterToBarrel(VolumeConverter.cubicFootToCubicMeter(inputValue)), ERROR);
+    }
+
+    /**
+     * Checks conversion of a primitive value from barrel to every unit.
+     */
+    @Test
+    void convert_whenDoubleValueFromBarrel_returnsConvertedValue() {
+        final var inputValue = new Random().nextDouble();
 
         assertEquals(VolumeConverter.convert(inputValue, VolumeUnit.BARREL, VolumeUnit.CUBIC_CENTIMETER),
                 VolumeConverter.cubicMeterToCubicCentimeter(VolumeConverter.barrelToCubicMeter(inputValue)), ERROR);

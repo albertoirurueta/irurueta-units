@@ -58,6 +58,31 @@ class PressureConverterTest {
     private static final double ERROR = 1e-6;
 
     /**
+     * Arbitrary value of 1.01325 used by the tests.
+     */
+    private static final double VALUE_1_01325 = 1.01325;
+
+    /**
+     * Arbitrary value of 101.325 used by the tests.
+     */
+    private static final double VALUE_101_325 = 101.325;
+
+    /**
+     * Arbitrary value of 14.69594878 used by the tests.
+     */
+    private static final double VALUE_14_69594878 = 14.69594878;
+
+    /**
+     * Arbitrary value of 100.0 used by the tests.
+     */
+    private static final double VALUE_100_0 = 100.0;
+
+    /**
+     * Arbitrary value of 1000.0 used by the tests.
+     */
+    private static final double VALUE_1000_0 = 1000.0;
+
+    /**
      * Checks pascal to/from kilopascal conversions.
      */
     @Test
@@ -99,12 +124,13 @@ class PressureConverterTest {
     @Test
     void convert_whenKnownValues_returnsExpectedResult() {
         assertEquals(1.0, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.ATMOSPHERE), ERROR);
-        assertEquals(1.01325, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.BAR), ERROR);
-        assertEquals(101.325, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.KILOPASCAL),
+        assertEquals(VALUE_1_01325, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.BAR), ERROR);
+        assertEquals(VALUE_101_325, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.KILOPASCAL),
                 ERROR);
-        assertEquals(14.69594878, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.PSI), 1e-6);
-        assertEquals(100.0, PressureConverter.convert(1.0, PressureUnit.BAR, PressureUnit.KILOPASCAL), ERROR);
-        assertEquals(1000.0, PressureConverter.convert(1.0, PressureUnit.KILOPASCAL, PressureUnit.PASCAL), ERROR);
+        assertEquals(VALUE_14_69594878, PressureConverter.convert(1.0, PressureUnit.ATMOSPHERE, PressureUnit.PSI),
+                ERROR);
+        assertEquals(VALUE_100_0, PressureConverter.convert(1.0, PressureUnit.BAR, PressureUnit.KILOPASCAL), ERROR);
+        assertEquals(VALUE_1000_0, PressureConverter.convert(1.0, PressureUnit.KILOPASCAL, PressureUnit.PASCAL), ERROR);
     }
 
     /**
@@ -151,7 +177,7 @@ class PressureConverterTest {
         final var result = PressureConverter.convert(BigDecimal.valueOf(VALUE), PressureUnit.BAR,
                 PressureUnit.KILOPASCAL);
 
-        assertEquals(VALUE * 100.0, result.doubleValue(), ERROR);
+        assertEquals(VALUE * VALUE_100_0, result.doubleValue(), ERROR);
     }
 
     /**
@@ -190,7 +216,7 @@ class PressureConverterTest {
         PressureConverter.convert(pressure, PressureUnit.KILOPASCAL);
 
         assertEquals(PressureUnit.KILOPASCAL, pressure.getUnit());
-        assertEquals(VALUE * 100.0, pressure.getValue().doubleValue(), ERROR);
+        assertEquals(VALUE * VALUE_100_0, pressure.getValue().doubleValue(), ERROR);
     }
 
     /**

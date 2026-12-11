@@ -127,6 +127,18 @@ public class MagneticFluxDensityFormatter extends MeasureFormatter<MagneticFluxD
     }
 
     /**
+     * Returns unit system this instance will use based on its assigned locale.
+     * Notice that if no locale was assigned, then the default system locale
+     * will be used.
+     *
+     * @return unit system this instance will use.
+     */
+    @Override
+    public UnitSystem getUnitSystem() {
+        return UnitSystem.METRIC;
+    }
+
+    /**
      * Parses provided string and tries to determine a magnetic flux density
      * value and unit.
      *
@@ -261,17 +273,5 @@ public class MagneticFluxDensityFormatter extends MeasureFormatter<MagneticFluxD
             case GIGATESLA -> GIGATESLA;
             default -> TESLA;
         };
-    }
-
-    /**
-     * Returns unit system this instance will use based on its assigned locale.
-     * Notice that if no locale was assigned, then the default system locale
-     * will be used.
-     *
-     * @return unit system this instance will use.
-     */
-    @Override
-    public UnitSystem getUnitSystem() {
-        return UnitSystem.METRIC;
     }
 }

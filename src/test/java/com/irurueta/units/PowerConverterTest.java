@@ -57,6 +57,21 @@ class PowerConverterTest {
     private static final double ERROR = 1e-6;
 
     /**
+     * Arbitrary value of 1000.0 used by the tests.
+     */
+    private static final double VALUE_1000_0 = 1000.0;
+
+    /**
+     * Arbitrary value of 1.0e-3 used by the tests.
+     */
+    private static final double VALUE_1_0E_MINUS_3 = 1.0e-3;
+
+    /**
+     * Arbitrary value of 745.69987158227022 used by the tests.
+     */
+    private static final double VALUE_745_69987158227022 = 745.69987158227022;
+
+    /**
      * Checks kilowatt to watt conversions.
      */
     @Test
@@ -97,11 +112,12 @@ class PowerConverterTest {
      */
     @Test
     void convert_whenKnownValues_returnsExpectedResult() {
-        assertEquals(1000.0, PowerConverter.convert(1.0, PowerUnit.KILOWATT, PowerUnit.WATT), ERROR);
-        assertEquals(1000.0, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.KILOWATT), ERROR);
-        assertEquals(1000.0, PowerConverter.convert(1.0, PowerUnit.GIGAWATT, PowerUnit.MEGAWATT), ERROR);
-        assertEquals(1.0e-3, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.GIGAWATT), ERROR);
-        assertEquals(745.69987158227022, PowerConverter.convert(1.0, PowerUnit.HORSEPOWER, PowerUnit.WATT), ERROR);
+        assertEquals(VALUE_1000_0, PowerConverter.convert(1.0, PowerUnit.KILOWATT, PowerUnit.WATT), ERROR);
+        assertEquals(VALUE_1000_0, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.KILOWATT), ERROR);
+        assertEquals(VALUE_1000_0, PowerConverter.convert(1.0, PowerUnit.GIGAWATT, PowerUnit.MEGAWATT), ERROR);
+        assertEquals(VALUE_1_0E_MINUS_3, PowerConverter.convert(1.0, PowerUnit.MEGAWATT, PowerUnit.GIGAWATT), ERROR);
+        assertEquals(VALUE_745_69987158227022, PowerConverter.convert(1.0, PowerUnit.HORSEPOWER, PowerUnit.WATT),
+                ERROR);
     }
 
     /**

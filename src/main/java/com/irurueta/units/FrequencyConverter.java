@@ -64,19 +64,6 @@ public final class FrequencyConverter {
     }
 
     /**
-     * Converts a frequency to requested output unit.
-     *
-     * @param input      input frequency to be converted.
-     * @param outputUnit requested output unit.
-     * @return converted frequency.
-     */
-    public static Frequency convertAndReturnNew(final Frequency input, final FrequencyUnit outputUnit) {
-        final var result = new Frequency();
-        convert(input, outputUnit, result);
-        return result;
-    }
-
-    /**
      * Converts and updates a frequency to requested output unit.
      *
      * @param frequency  input frequency to be converted and updated.
@@ -137,6 +124,19 @@ public final class FrequencyConverter {
             case TERAHERTZ -> hertzToTeraHertz(hertz);
             default -> hertz;
         };
+    }
+
+    /**
+     * Converts a frequency to requested output unit.
+     *
+     * @param input      input frequency to be converted.
+     * @param outputUnit requested output unit.
+     * @return converted frequency.
+     */
+    public static Frequency convertAndReturnNew(final Frequency input, final FrequencyUnit outputUnit) {
+        final var result = new Frequency();
+        convert(input, outputUnit, result);
+        return result;
     }
 
     /**

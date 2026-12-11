@@ -113,6 +113,45 @@ public class Angle extends Measurement<AngleUnit> {
     }
 
     /**
+     * Adds provided angle value and unit and updates current angle instance.
+     *
+     * @param value angle value to be added.
+     * @param unit  unit of angle value.
+     */
+    public void add(final double value, final AngleUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided angle value and unit and updates current angle instance.
+     *
+     * @param value angle value to be added.
+     * @param unit  unit of angle value.
+     */
+    public void add(final Number value, final AngleUnit unit) {
+        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Adds provided angle and updates current angle.
+     *
+     * @param angle angle to be added.
+     */
+    public void add(final Angle angle) {
+        add(this, angle, this);
+    }
+
+    /**
+     * Adds provided angle and stores the result into provided angle.
+     *
+     * @param a      angle to be added.
+     * @param result instance where result will be stored.
+     */
+    public void add(final Angle a, final Angle result) {
+        add(this, a, result);
+    }
+
+    /**
      * Adds two angles.
      *
      * @param arg1 1st argument.
@@ -171,45 +210,6 @@ public class Angle extends Measurement<AngleUnit> {
     }
 
     /**
-     * Adds provided angle value and unit and updates current angle instance.
-     *
-     * @param value angle value to be added.
-     * @param unit  unit of angle value.
-     */
-    public void add(final double value, final AngleUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided angle value and unit and updates current angle instance.
-     *
-     * @param value angle value to be added.
-     * @param unit  unit of angle value.
-     */
-    public void add(final Number value, final AngleUnit unit) {
-        setValue(add(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Adds provided angle and updates current angle.
-     *
-     * @param angle angle to be added.
-     */
-    public void add(final Angle angle) {
-        add(this, angle, this);
-    }
-
-    /**
-     * Adds provided angle and stores the result into provided angle.
-     *
-     * @param a      angle to be added.
-     * @param result instance where result will be stored.
-     */
-    public void add(final Angle a, final Angle result) {
-        add(this, a, result);
-    }
-
-    /**
      * Subtracts two angle values and units and returns the result.
      *
      * @param value1     1st argument value.
@@ -254,6 +254,45 @@ public class Angle extends Measurement<AngleUnit> {
      */
     public static void subtract(final Angle arg1, final Angle arg2, final Angle result) {
         result.setValue(subtract(arg1.getValue(), arg1.getUnit(), arg2.getValue(), arg2.getUnit(), result.getUnit()));
+    }
+
+    /**
+     * Subtracts provided angle value and unit and updates current angle instance.
+     *
+     * @param value angle value to be subtracted.
+     * @param unit  unit of angle value.
+     */
+    public void subtract(final double value, final AngleUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided angle value and unit and updates current angle instance.
+     *
+     * @param value angle value to be subtracted.
+     * @param unit  unit of angle value.
+     */
+    public void subtract(final Number value, final AngleUnit unit) {
+        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
+    }
+
+    /**
+     * Subtracts provided angle and updates current angle.
+     *
+     * @param angle angle to be subtracted.
+     */
+    public void subtract(final Angle angle) {
+        subtract(this, angle, this);
+    }
+
+    /**
+     * Subtracts provided angle and stores the result into provided angle.
+     *
+     * @param a      angle to be subtracted.
+     * @param result instance where result will be stored.
+     */
+    public void subtract(final Angle a, final Angle result) {
+        subtract(this, a, result);
     }
 
     /**
@@ -312,44 +351,5 @@ public class Angle extends Measurement<AngleUnit> {
      */
     public Angle subtractAndReturnNew(final Angle a, final AngleUnit unit) {
         return subtractAndReturnNew(this, a, unit);
-    }
-
-    /**
-     * Subtracts provided angle value and unit and updates current angle instance.
-     *
-     * @param value angle value to be subtracted.
-     * @param unit  unit of angle value.
-     */
-    public void subtract(final double value, final AngleUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided angle value and unit and updates current angle instance.
-     *
-     * @param value angle value to be subtracted.
-     * @param unit  unit of angle value.
-     */
-    public void subtract(final Number value, final AngleUnit unit) {
-        setValue(subtract(getValue(), getUnit(), value, unit, getUnit()));
-    }
-
-    /**
-     * Subtracts provided angle and updates current angle.
-     *
-     * @param angle angle to be subtracted.
-     */
-    public void subtract(final Angle angle) {
-        subtract(this, angle, this);
-    }
-
-    /**
-     * Subtracts provided angle and stores the result into provided angle.
-     *
-     * @param a      angle to be subtracted.
-     * @param result instance where result will be stored.
-     */
-    public void subtract(final Angle a, final Angle result) {
-        subtract(this, a, result);
     }
 }

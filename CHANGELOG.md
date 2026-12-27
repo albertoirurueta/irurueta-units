@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Maven now rejects `SNAPSHOT` dependencies in release builds. Projects with a `-SNAPSHOT` version can still
+  use them (GitHub issue #35).
+
 ## [1.4.2] - 2026-12-11
 
 ### Changed

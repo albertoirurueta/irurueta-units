@@ -21,6 +21,9 @@ mvn checkstyle:check                       # run checkstyle against checkstyle.x
 mvn com.github.spotbugs:spotbugs-maven-plugin:check   # run SpotBugs
 ```
 
+During `mvn validate`, Maven Enforcer's `requireReleaseDeps` rule rejects direct and transitive `SNAPSHOT`
+dependencies for release versions. A `-SNAPSHOT` project version skips this check (`onlyWhenRelease`).
+
 Docs (Antora 3.2, under `docs/`) build separately with Node 20+. The toolchain is pinned in `docs/package.json`
 and `docs/package-lock.json` (install with `npm ci`, never per-package); search uses Pagefind:
 
